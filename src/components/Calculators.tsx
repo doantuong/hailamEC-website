@@ -14,8 +14,8 @@ function VoltageDropTool({ lang }: { lang: 'vi' | 'en' }) {
   const vDropPercent = (vDrop / voltage) * 100;
 
   return (
-    <div className="bg-white p-6 rounded-lg border border-slate-200">
-      <h3 className="text-xl font-bold mb-4">Voltage Drop Calculator</h3>
+    <div className="bg-white p-4 sm:p-6 rounded-lg border border-slate-200 text-slate-800">
+      <h3 className="text-lg sm:text-xl font-bold mb-4">Voltage Drop Calculator</h3>
       <div className="space-y-4">
         <div>
           <label className="block text-sm font-medium mb-1">System Voltage (V)</label>
@@ -53,9 +53,9 @@ function AnalogScalingTool({ lang }: { lang: 'vi' | 'en' }) {
   const scaledVal = ((rawVal - rawMin) / (rawMax - rawMin)) * (euMax - euMin) + euMin;
 
   return (
-    <div className="bg-white p-6 rounded-lg border border-slate-200">
-      <h3 className="text-xl font-bold mb-4">PLC Analog Scaling (Raw to EU)</h3>
-      <div className="grid grid-cols-2 gap-4">
+    <div className="bg-white p-4 sm:p-6 rounded-lg border border-slate-200 text-slate-800">
+      <h3 className="text-lg sm:text-xl font-bold mb-4">PLC Analog Scaling (Raw to EU)</h3>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-sm font-medium mb-1">Raw Min</label>
           <input type="number" value={rawMin} onChange={e => setRawMin(Number(e.target.value))} className="w-full p-2 border rounded" />
@@ -93,9 +93,9 @@ function MotorCurrentTool({ lang }: { lang: 'vi' | 'en' }) {
   const ratedCurrent = (powerKw * 1000) / (Math.sqrt(3) * voltage * efficiency * cosPhi);
 
   return (
-    <div className="bg-white p-6 rounded-lg border border-slate-200">
-      <h3 className="text-xl font-bold mb-4">Motor Rated Current Calculator</h3>
-      <div className="grid grid-cols-2 gap-4">
+    <div className="bg-white p-4 sm:p-6 rounded-lg border border-slate-200 text-slate-800">
+      <h3 className="text-lg sm:text-xl font-bold mb-4">Motor Rated Current Calculator</h3>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-sm font-medium mb-1">Motor Power (kW)</label>
           <input type="number" value={powerKw} onChange={e => setPowerKw(Number(e.target.value))} className="w-full p-2 border rounded" />
@@ -124,41 +124,46 @@ export default function Calculators({ lang }: { lang: 'vi' | 'en' }) {
   const [activeTab, setActiveTab] = useState('voltage');
 
   return (
-    <div className="max-w-5xl mx-auto my-12 px-4 shadow-sm pb-10 bg-white rounded-lg">
-      <div className="mb-8 pt-8">
-        <h2 className="text-3xl font-bold text-[#2F423B] mb-2 px-8">Engineering SaaS Tools</h2>
-        <p className="text-slate-600 px-8">
-          {lang === 'vi' 
-            ? 'Các công cụ tính toán chạy trực tiếp trên trình duyệt. Website không lưu dữ liệu kỹ thuật của người dùng trên server.'
-            : 'Calculation tools run directly in the browser. Client data is not stored on any server.'}
-        </p>
-      </div>
+    <div className="max-w-5xl mx-auto my-6 sm:my-12 px-3 sm:px-4">
+      <div className="shadow-sm pb-8 sm:pb-10 bg-white rounded-lg text-slate-800">
+        <div className="mb-6 sm:mb-8 pt-6 sm:pt-8">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#2F423B] mb-2 px-4 sm:px-8">Engineering SaaS Tools</h2>
+          <p className="text-sm sm:text-base text-slate-600 px-4 sm:px-8">
+            {lang === 'vi' 
+              ? 'Các công cụ tính toán chạy trực tiếp trên trình duyệt. Website không lưu dữ liệu kỹ thuật của người dùng trên server.'
+              : 'Calculation tools run directly in the browser. Client data is not stored on any server.'}
+          </p>
+        </div>
 
-      <div className="flex border-b border-slate-200 mb-8 px-8 flex-wrap overflow-x-auto">
-        <button 
-          className={`whitespace-nowrap py-3 px-6 font-medium transition-colors border-b-2 ${activeTab === 'voltage' ? 'border-[#D32F2F] text-[#D32F2F]' : 'border-transparent text-slate-600 hover:text-slate-900'}`}
-          onClick={() => setActiveTab('voltage')}
-        >
-          {lang === 'vi' ? 'Độ sụt áp (Voltage Drop)' : 'Voltage Drop'}
-        </button>
-        <button 
-          className={`whitespace-nowrap py-3 px-6 font-medium transition-colors border-b-2 ${activeTab === 'scaling' ? 'border-[#D32F2F] text-[#D32F2F]' : 'border-transparent text-slate-600 hover:text-slate-900'}`}
-          onClick={() => setActiveTab('scaling')}
-        >
-          {lang === 'vi' ? 'PLC Scaling (Analog)' : 'PLC Scaling'}
-        </button>
-        <button 
-          className={`whitespace-nowrap py-3 px-6 font-medium transition-colors border-b-2 ${activeTab === 'motor' ? 'border-[#D32F2F] text-[#D32F2F]' : 'border-transparent text-slate-600 hover:text-slate-900'}`}
-          onClick={() => setActiveTab('motor')}
-        >
-          {lang === 'vi' ? 'Dòng điện động cơ (Motor FLA)' : 'Motor FLA'}
-        </button>
-      </div>
+        <div className="flex border-b border-slate-200 mb-6 sm:mb-8 px-4 sm:px-8 flex-wrap gap-1">
+          <button 
+            type="button"
+            className={`py-3 px-3 sm:px-6 min-h-[44px] text-sm sm:text-base font-medium transition-colors border-b-2 ${activeTab === 'voltage' ? 'border-[#D32F2F] text-[#D32F2F]' : 'border-transparent text-slate-600 hover:text-slate-900'}`}
+            onClick={() => setActiveTab('voltage')}
+          >
+            {lang === 'vi' ? 'Độ sụt áp (Voltage Drop)' : 'Voltage Drop'}
+          </button>
+          <button 
+            type="button"
+            className={`py-3 px-3 sm:px-6 min-h-[44px] text-sm sm:text-base font-medium transition-colors border-b-2 ${activeTab === 'scaling' ? 'border-[#D32F2F] text-[#D32F2F]' : 'border-transparent text-slate-600 hover:text-slate-900'}`}
+            onClick={() => setActiveTab('scaling')}
+          >
+            {lang === 'vi' ? 'PLC Scaling (Analog)' : 'PLC Scaling'}
+          </button>
+          <button 
+            type="button"
+            className={`py-3 px-3 sm:px-6 min-h-[44px] text-sm sm:text-base font-medium transition-colors border-b-2 ${activeTab === 'motor' ? 'border-[#D32F2F] text-[#D32F2F]' : 'border-transparent text-slate-600 hover:text-slate-900'}`}
+            onClick={() => setActiveTab('motor')}
+          >
+            {lang === 'vi' ? 'Dòng điện động cơ (Motor FLA)' : 'Motor FLA'}
+          </button>
+        </div>
 
-      <div className="px-8">
-        {activeTab === 'voltage' && <VoltageDropTool lang={lang} />}
-        {activeTab === 'scaling' && <AnalogScalingTool lang={lang} />}
-        {activeTab === 'motor' && <MotorCurrentTool lang={lang} />}
+        <div className="px-4 sm:px-8">
+          {activeTab === 'voltage' && <VoltageDropTool lang={lang} />}
+          {activeTab === 'scaling' && <AnalogScalingTool lang={lang} />}
+          {activeTab === 'motor' && <MotorCurrentTool lang={lang} />}
+        </div>
       </div>
     </div>
   );
