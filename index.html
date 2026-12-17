@@ -1404,71 +1404,118 @@
                     </div>
                 </div>
                 <div class="col">
-                    <form id="contactForm" class="contact-form" style="background: white; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border: 1px solid var(--border);">
-                        <!-- Static-friendly form: Opens email client via mailto -->
-                        <h3 style="color: var(--primary); margin-bottom: 5px; font-size: 1.5rem;">Yêu cầu Tư vấn Kỹ thuật</h3>
-                        <p style="margin-bottom: 25px; color: var(--text-light); font-size: 0.95rem;">Gửi thông tin dự án của bạn. Đội ngũ kỹ sư sẽ khảo sát và liên hệ trong vòng 24 giờ.</p>
-                        
-                        <div class="contact-form-row">
-                            <input type="text" name="name" placeholder="Họ và Tên *" required style="margin-bottom: 0;">
-                            <input type="text" name="company" placeholder="Tên Công Ty *" required style="margin-bottom: 0;">
-                        </div>
-                        <div class="contact-form-row">
-                            <input type="tel" name="phone" placeholder="Số điện thoại *" required style="margin-bottom: 0;">
-                            <input type="email" name="email" placeholder="Email dự án / công ty *" required style="margin-bottom: 0;">
-                        </div>
-                        <input type="text" name="location" placeholder="Địa điểm Nhà máy / Dự án (ví dụ: KCN VSIP, Bình Dương)">
-                        <select name="service" required>
-                            <option value="">Lựa chọn Yêu cầu Kỹ thuật *</option>
-                            <option value="Annual Maintenance Contract (AMC)">Hợp đồng Bảo trì Thường niên (AMC)</option>
-                            <option value="Emergency System Troubleshooting">Xử lý Sự cố Khẩn cấp 24/7</option>
-                            <option value="Global Remote Engineering / BIM">Dịch vụ Thuê ngoài CAD/BIM Quốc tế</option>
-                            <option value="PLC / SCADA Programming">Lập trình PLC / Hệ thống SCADA</option>
-                            <option value="Turnkey EPC Project">Thi công Cơ Điện Trọn Gói (EPC)</option>
-                            <option value="Electrical Panel Design">Gia công & Thiết kế Tủ Điều Khiển / Lắp Đặt Tủ Bảng</option>
-                            <option value="Instrumentation & Control">Giải pháp I&C / Quan Trắc CEMS</option>
-                            <option value="Other Technical Support">Hỗ trợ Kỹ thuật / Mua Sắm Vật Tư</option>
-                        </select>
-                        <textarea name="message" rows="5" placeholder="Mô tả sơ bộ dự án hoặc yêu cầu kỹ thuật... *" required></textarea>
-                        
-                        <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 5px;">Khi bấm gửi, hệ thống sẽ mở email của bạn với nội dung đã điền sẵn. Website không lưu dữ liệu khách hàng trên server.</p>
-                        <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 15px;"><em>*Bạn có thể đính kèm bản vẽ/tài liệu trong email sau khi ứng dụng email mở ra.</em></p>
-                        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1rem;">Gửi yêu cầu kỹ thuật qua Email →</button>
-                    </form>
-                    <div id="emailFallback" style="display: none; margin-top: 15px; padding: 15px; background-color: #f8fafc; border-left: 4px solid var(--accent); border-radius: 4px; font-size: 0.9rem;">
-                        <p style="margin-bottom: 15px;">Nếu ứng dụng email không tự mở, bạn có thể gửi yêu cầu bằng Gmail hoặc liên hệ trực tiếp qua các kênh bên dưới.</p>
-                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                            <a id="gmailLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 8px 15px; font-size: 0.85rem;">Mở Gmail để gửi</a>
-                            <a href="mailto:info@hailamec.com" class="btn btn-outline" style="color: var(--primary); border-color: var(--primary); padding: 8px 15px; font-size: 0.85rem;">Gửi Email</a>
-                            <a href="tel:+84364518980" class="btn btn-outline" style="color: var(--primary); border-color: var(--primary); padding: 8px 15px; font-size: 0.85rem;">Gọi Hotline</a>
-                            <a href="https://zalo.me/84364518980" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="color: var(--primary); border-color: var(--primary); padding: 8px 15px; font-size: 0.85rem;">Zalo</a>
-                            <a href="https://m.me/hailamengineering" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="color: var(--primary); border-color: var(--primary); padding: 8px 15px; font-size: 0.85rem;">Messenger</a>
-                            <a href="https://wa.me/84364518980" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="color: var(--primary); border-color: var(--primary); padding: 8px 15px; font-size: 0.85rem;">WhatsApp</a>
+                    <div id="rfqStaticFallback" class="rfq-static-fallback">
+                        <h3 class="rfq-heading">Yêu cầu kỹ thuật &amp; Báo giá</h3>
+                        <p class="rfq-intro">Bảng yêu cầu báo giá chưa sẵn sàng. Vui lòng liên hệ trực tiếp qua email hoặc các kênh hỗ trợ bên dưới.</p>
+                        <p class="rfq-recipient-row">Email nhận yêu cầu: <a href="mailto:info@hailamec.com" class="rfq-recipient-email">info@hailamec.com</a></p>
+                        <div class="rfq-action-group">
+                            <a href="mailto:info@hailamec.com" class="btn btn-primary rfq-action-btn">Mở ứng dụng email</a>
+                            <a href="tel:+84364518980" class="btn btn-outline rfq-action-btn rfq-action-outline">Gọi Hotline</a>
+                            <a href="https://zalo.me/84364518980" target="_blank" rel="noopener noreferrer" class="btn btn-outline rfq-action-btn rfq-action-outline">Zalo</a>
+                            <a href="https://m.me/hailamengineering" target="_blank" rel="noopener noreferrer" class="btn btn-outline rfq-action-btn rfq-action-outline">Messenger</a>
+                            <a href="https://wa.me/84364518980" target="_blank" rel="noopener noreferrer" class="btn btn-outline rfq-action-btn rfq-action-outline">WhatsApp</a>
                         </div>
                     </div>
-                    <script>
-                        document.getElementById('contactForm').addEventListener('submit', function(e) {
-                            e.preventDefault();
-                            try {
-                                const form = e.target;
-                                const subject = encodeURIComponent("Yêu cầu tư vấn kỹ thuật từ website HAILAMEC");
-                                const body = encodeURIComponent(`Kính gửi Hải Lam Engineering & Construction,\n\nTôi muốn gửi yêu cầu tư vấn kỹ thuật với thông tin sau:\n\nHọ và tên: ${form.name.value}\nTên công ty: ${form.company.value}\nEmail: ${form.email.value}\nĐịa điểm nhà máy / dự án: ${form.location.value}\nLoại yêu cầu kỹ thuật: ${form.service.value}\n\nNội dung yêu cầu:\n${form.message.value}\n\nTrân trọng.`);
-                                
-                                // Set up Gmail link
-                                const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=info@hailamec.com&su=${subject}&body=${body}`;
-                                document.getElementById('gmailLink').href = gmailHref;
 
-                                // Attempt to open mailto link
-                                window.location.href = `mailto:info@hailamec.com?subject=${subject}&body=${body}`;
-                                
-                                // Show fallback options immediately after submit
-                                document.getElementById('emailFallback').style.display = 'block';
-                            } catch (err) {
-                                console.error("Form submission error", err);
-                                document.getElementById('emailFallback').style.display = 'block';
-                            }
-                        });
-                    </script>
+                    <form id="contactForm" class="contact-form" data-lang="vi" hidden>
+                        <!-- Fail-safe static RFQ form: disabled and hidden until JS initialization succeeds -->
+                        <h3 class="rfq-heading">Yêu cầu kỹ thuật &amp; Báo giá</h3>
+                        <p class="rfq-intro">Chia sẻ yêu cầu kỹ thuật, thông tin thiết bị hoặc phạm vi dự án để đội ngũ Hải Lam E&amp;C xem xét và đề xuất giải pháp phù hợp.</p>
+
+                        <fieldset id="rfqFieldset" class="rfq-fieldset" disabled>
+                            <div class="contact-form-row">
+                                <div class="rfq-field">
+                                    <label for="rfq-name" class="rfq-label">Họ và tên<span class="rfq-required" aria-hidden="true">*</span></label>
+                                    <input id="rfq-name" type="text" name="name" autocomplete="name" placeholder="Nguyễn Văn A" required>
+                                    <p id="rfq-name-error" class="rfq-field-error" role="alert" hidden></p>
+                                </div>
+                                <div class="rfq-field">
+                                    <label for="rfq-company" class="rfq-label">Công ty / Đơn vị<span class="rfq-required" aria-hidden="true">*</span></label>
+                                    <input id="rfq-company" type="text" name="company" autocomplete="organization" placeholder="Tên công ty hoặc nhà máy" required>
+                                    <p id="rfq-company-error" class="rfq-field-error" role="alert" hidden></p>
+                                </div>
+                            </div>
+
+                            <div class="contact-form-row">
+                                <div class="rfq-field">
+                                    <label for="rfq-phone" class="rfq-label">Số điện thoại<span class="rfq-required" aria-hidden="true">*</span></label>
+                                    <input id="rfq-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+84 364 518 980 hoặc 0900 000 000" required>
+                                    <p id="rfq-phone-error" class="rfq-field-error" role="alert" hidden></p>
+                                </div>
+                                <div class="rfq-field">
+                                    <label for="rfq-email" class="rfq-label">Email liên hệ<span class="rfq-required" aria-hidden="true">*</span></label>
+                                    <input id="rfq-email" type="email" name="email" autocomplete="email" placeholder="ten@congty.com" required>
+                                    <p id="rfq-email-error" class="rfq-field-error" role="alert" hidden></p>
+                                </div>
+                            </div>
+
+                            <div class="rfq-field">
+                                <label for="rfq-location" class="rfq-label">Địa điểm dự án / Nhà máy <span class="rfq-optional">(không bắt buộc)</span></label>
+                                <input id="rfq-location" type="text" name="location" placeholder="Ví dụ: KCN VSIP, Bình Dương">
+                            </div>
+
+                            <div class="rfq-field">
+                                <label for="rfq-service" class="rfq-label">Dịch vụ cần tư vấn<span class="rfq-required" aria-hidden="true">*</span></label>
+                                <select id="rfq-service" name="service" required>
+                                    <option value="">Chọn dịch vụ cần tư vấn...</option>
+                                    <option value="Annual Maintenance Contract (AMC)">Hợp đồng Bảo trì Thường niên (AMC)</option>
+                                    <option value="Emergency System Troubleshooting">Xử lý Sự cố Khẩn cấp 24/7</option>
+                                    <option value="Global Remote Engineering / BIM">Dịch vụ Thuê ngoài CAD/BIM Quốc tế</option>
+                                    <option value="PLC / SCADA Programming">Lập trình PLC / Hệ thống SCADA</option>
+                                    <option value="Turnkey EPC Project">Thi công Cơ Điện Trọn Gói (EPC)</option>
+                                    <option value="Electrical Panel Design">Gia công &amp; Thiết kế Tủ Điều Khiển / Lắp Đặt Tủ Bảng</option>
+                                    <option value="Instrumentation & Control">Giải pháp I&amp;C / Quan Trắc CEMS</option>
+                                    <option value="Other Technical Support">Hỗ trợ Kỹ thuật / Mua Sắm Vật Tư</option>
+                                </select>
+                                <p id="rfq-service-error" class="rfq-field-error" role="alert" hidden></p>
+                            </div>
+
+                            <div class="rfq-field">
+                                <label for="rfq-message" class="rfq-label">Nội dung yêu cầu kỹ thuật<span class="rfq-required" aria-hidden="true">*</span></label>
+                                <textarea id="rfq-message" name="message" rows="5" placeholder="Vui lòng mô tả phạm vi công việc, thông số kỹ thuật, hãng/model thiết bị, số lượng và tiến độ mong muốn (nếu có)." required></textarea>
+                                <p id="rfq-message-error" class="rfq-field-error" role="alert" hidden></p>
+                            </div>
+
+                            <div class="rfq-notes">
+                                <p class="rfq-note-text">Website sẽ tạo email với thông tin bạn đã nhập. Vui lòng kiểm tra nội dung, đính kèm tài liệu nếu cần và nhấn Gửi trong ứng dụng email để hoàn tất.</p>
+                                <p class="rfq-note-text">Bạn có thể đính kèm bản vẽ, P&amp;ID, BOQ, datasheet, hình ảnh thiết bị hoặc tài liệu RFQ trong email.</p>
+                            </div>
+
+                            <button id="rfqSubmitBtn" type="submit" class="btn btn-primary rfq-submit-btn" disabled>Soạn email yêu cầu báo giá</button>
+                        </fieldset>
+
+                        <div id="rfqStatus" class="rfq-status" role="status" aria-live="polite" hidden></div>
+                    </form>
+
+                    <div id="emailFallback" class="rfq-fallback" hidden>
+                        <h4 class="rfq-fallback-title">Chọn cách gửi yêu cầu</h4>
+                        <p class="rfq-recipient-row">Email nhận yêu cầu: <a href="mailto:info@hailamec.com" class="rfq-recipient-email">info@hailamec.com</a></p>
+
+                        <div id="rfqLongNotice" class="rfq-long-notice" role="alert" hidden></div>
+
+                        <div id="rfqDraftActions" class="rfq-action-group" hidden>
+                            <a id="gmailLink" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40hailamec.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary rfq-action-btn" aria-disabled="true">Mở Gmail</a>
+                            <a id="mailtoFallbackLink" href="mailto:info@hailamec.com" class="btn btn-outline rfq-action-btn rfq-action-outline" aria-disabled="true">Mở ứng dụng email</a>
+                            <button id="copyEnquiryBtn" type="button" class="btn btn-outline rfq-action-btn rfq-action-outline" disabled>Sao chép nội dung yêu cầu</button>
+                        </div>
+
+                        <div id="rfqCopyStatus" class="rfq-copy-status" role="status" aria-live="polite" hidden></div>
+
+                        <div id="rfqManualCopyPanel" class="rfq-manual-panel" hidden>
+                            <label for="rfqManualCopyText" class="rfq-manual-label">Nội dung yêu cầu đầy đủ (chọn toàn bộ và sao chép thủ công):</label>
+                            <textarea id="rfqManualCopyText" class="rfq-manual-textarea" readonly rows="8"></textarea>
+                        </div>
+
+                        <div class="rfq-direct-channels">
+                            <p class="rfq-direct-label">Hoặc liên hệ trực tiếp:</p>
+                            <div class="rfq-action-group">
+                                <a href="tel:+84364518980" class="btn btn-outline rfq-action-btn rfq-action-outline">Gọi Hotline</a>
+                                <a href="https://zalo.me/84364518980" target="_blank" rel="noopener noreferrer" class="btn btn-outline rfq-action-btn rfq-action-outline">Zalo</a>
+                                <a href="https://m.me/hailamengineering" target="_blank" rel="noopener noreferrer" class="btn btn-outline rfq-action-btn rfq-action-outline">Messenger</a>
+                                <a href="https://wa.me/84364518980" target="_blank" rel="noopener noreferrer" class="btn btn-outline rfq-action-btn rfq-action-outline">WhatsApp</a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

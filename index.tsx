@@ -5,6 +5,7 @@ import FAQSection from './src/components/FAQSection';
 import ProjectsSection from './src/components/ProjectsSection';
 import Calculators from './src/components/Calculators';
 import { companyProfile } from './src/config/company';
+import { initContactForm } from './src/utils/contactForm';
 
 // Helper to determine language from path
 function getLang(): 'vi' | 'en' {
@@ -140,6 +141,7 @@ function initMobileNavigation() {
 
 function initializeAll() {
   initMobileNavigation();
+  initContactForm(getLang());
   initCompanyProfileLinks();
   initFloatingContact();
   initReactComponents();
