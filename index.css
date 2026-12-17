@@ -74,8 +74,27 @@ body {
    ========================================= */
 section[id],
 #react-projects-root,
-#react-faq-root {
+#react-faq-root,
+#service-instrumentation,
+#service-epc,
+#technical-plc,
+#technical-electrical {
   scroll-margin-top: 88px;
+}
+
+/* PHASE 04B.1: FOOTER SERVICE ANCHOR SCROLL POSITION FIX */
+#service-epc.service-card:target,
+#service-instrumentation.service-card:target {
+  overflow: clip;
+  transform: none;
+  transition-property: opacity;
+}
+
+@media (max-height: 500px) {
+  #service-epc.service-card:target,
+  #service-instrumentation.service-card:target {
+    scroll-margin-top: calc(88px - 220px);
+  }
 }
 
 .container {
@@ -905,4 +924,9 @@ section[id],
   #contact .rfq-direct-channels .rfq-action-btn {
     flex: 1 1 100%;
   }
+}
+
+/* PHASE 04C.1: RESTORE TECHNICAL ARTICLE EXPANSION */
+#technical .blog-post details[open] > .blog-content {
+  display: block;
 }

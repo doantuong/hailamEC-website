@@ -844,9 +844,9 @@
 
             <div class="header-controls">
                 <div class="lang-switcher">
-                    <a href="#" onclick="switchLang('vi'); return false;" id="lang-vi" class="active">VI</a>
+                    <a href="%BASE_URL%vi/" id="lang-vi" class="active" hreflang="vi" lang="vi" aria-label="Tiếng Việt" aria-current="page">VI</a>
                     <span>|</span>
-                    <a href="#" onclick="switchLang('en'); return false;" id="lang-en">EN</a>
+                    <a href="%BASE_URL%en/" id="lang-en" hreflang="en" lang="en" aria-label="English">EN</a>
                 </div>
 
                 <button type="button" class="mobile-menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Mở menu điều hướng">
@@ -963,7 +963,7 @@
                 </div>
 
                 <!-- Service 2 -->
-                <div class="service-card">
+                <div id="service-epc" class="service-card">
                     <div class="service-img" data-label="Turnkey EPC"></div>
                     <div class="service-body">
                         <h3 class="service-title">Tổng Thầu Thi Công Cơ Điện (EPC)</h3>
@@ -982,7 +982,7 @@
                 </div>
 
                 <!-- Service 3 -->
-                <div class="service-card">
+                <div id="service-instrumentation" class="service-card">
                     <div class="service-img" data-label="I&C and CEMS"></div>
                     <div class="service-body">
                         <h3 class="service-title">Hệ Thống Đo Lường, Điều Khiển & Giám Sát</h3>
@@ -1053,7 +1053,7 @@
                             </ul>
                             <span class="service-highlight">👉 Tu sửa kịp thời, giảm thiểu thiệt hại downtime của dây chuyền lớn.</span>
                         </div>
-                        <a href="#contact" class="service-link">Gọi Trợ giúp Khẩn cấp &rarr;</a>
+                        <a href="tel:+84364518980" class="service-link">Gọi Trợ giúp Khẩn cấp &rarr;</a>
                     </div>
                 </div>
             </div>
@@ -1165,7 +1165,9 @@
     </section>
 
     <!-- PROJECTS (React Controlled) -->
-    <div id="react-projects-root"></div>
+    <section id="projects">
+        <div id="react-projects-root"></div>
+    </section>
 
     <!-- FAQ (React Controlled) -->
     <div id="react-faq-root"></div>
@@ -1219,7 +1221,7 @@
                 <div class="blog-main">
                     
                     <!-- POST 1 -->
-                    <article class="blog-post">
+                    <article id="technical-plc" class="blog-post">
                         <div class="blog-meta">Tự động hóa • Cơ bản</div>
                         <h3 class="blog-title">1. PLC là gì? Ứng dụng PLC trong nhà máy công nghiệp</h3>
                         <p class="blog-excerpt">PLC (Programmable Logic Controller) là bộ não của dây chuyền sản xuất hiện đại. Bài viết giải thích nguyên lý hoạt động và vai trò không thể thay thế của nó.</p>
@@ -1257,7 +1259,7 @@
                     </article>
 
                     <!-- POST 3 -->
-                    <article class="blog-post">
+                    <article id="technical-electrical" class="blog-post">
                         <div class="blog-meta">Điện công nghiệp</div>
                         <h3 class="blog-title">3. Cấu tạo và tiêu chuẩn thiết kế tủ điện điều khiển</h3>
                         <p class="blog-excerpt">Tủ điện điều khiển là nơi chứa đựng các thiết bị đóng cắt và điều khiển. Thiết kế tủ điện cần tuân thủ về tản nhiệt, bố trí layout và tiêu chuẩn IP.</p>
@@ -1297,16 +1299,16 @@
                     <div class="widget">
                         <h4>Danh Mục Kỹ Thuật</h4>
                         <ul>
-                            <li><a href="#">Điện Công Nghiệp (12)</a></li>
-                            <li><a href="#">Tự Động Hóa PLC/SCADA (10)</a></li>
-                            <li><a href="#">Quan Trắc Môi Trường (5)</a></li>
-                            <li><a href="#">Kiến Thức M&E (3)</a></li>
+                            <li><a href="#technical-electrical">Điện Công Nghiệp (12)</a></li>
+                            <li><a href="#technical-plc">Tự Động Hóa PLC/SCADA (10)</a></li>
+                            <li><span>Quan Trắc Môi Trường (5)</span></li>
+                            <li><span>Kiến Thức M&E (3)</span></li>
                         </ul>
                     </div>
                     <div class="widget section-dark" style="text-align: center; border-radius: 4px; background-color: var(--primary);">
                         <h4 style="color: white; border-color: var(--brand-green);">Cần Tư Vấn Ngay?</h4>
                         <p style="margin-bottom: 20px; font-size: 0.9rem; color: #e2e8f0;">Liên hệ kỹ sư của chúng tôi để được hỗ trợ miễn phí.</p>
-                        <a href="#contact" class="btn btn-primary" style="width: 100%; background-color: var(--brand-green); border-color: var(--brand-green); color: var(--primary-dark);">GỌI: 0364 518 980</a>
+                        <a href="tel:+84364518980" class="btn btn-primary" style="width: 100%; background-color: var(--brand-green); border-color: var(--brand-green); color: var(--primary-dark);">GỌI: 0364 518 980</a>
                     </div>
                 </aside>
             </div>
@@ -1552,10 +1554,10 @@
                 <div class="footer-col">
                     <h3>Dịch Vụ Chính</h3>
                     <ul>
-                        <li><a href="#">Instrumentation & Control</a></li>
-                        <li><a href="#">Electrical & ELV Systems</a></li>
-                        <li><a href="#">Quan trắc môi trường</a></li>
-                        <li><a href="#">Tổng thầu M&E</a></li>
+                        <li><a href="#service-instrumentation">Instrumentation & Control</a></li>
+                        <li><a href="#service-epc">Electrical & ELV Systems</a></li>
+                        <li><a href="#service-instrumentation">Quan trắc môi trường</a></li>
+                        <li><a href="#service-epc">Tổng thầu M&E</a></li>
                     </ul>
                 </div>
             </div>
@@ -1569,11 +1571,6 @@
 
 
 <script>
-function switchLang(lang) {
-    const currentHash = window.location.hash;
-    window.location.href = '%BASE_URL%' + lang + '/' + currentHash;
-}
-
 document.addEventListener("DOMContentLoaded", function() {
     const observerOptions = {
         threshold: 0.1,
