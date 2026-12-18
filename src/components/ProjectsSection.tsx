@@ -59,7 +59,10 @@ export default function ProjectsSection({ lang }: { lang: 'vi' | 'en' }) {
                <img 
                  src={getProjectImage(project)}
                  alt={lang === 'vi' ? project.titleVi : project.titleEn}
+                 width={800}
+                 height={533}
                  loading="lazy"
+                 decoding="async"
                  onError={handleImageError}
                  className="group-hover:scale-105 transition-transform duration-500 project-card-image"
                />

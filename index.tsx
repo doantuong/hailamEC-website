@@ -1,17 +1,65 @@
 /// <reference types="vite/client" />
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
-import FloatingContact from './components/FloatingContact';
-import FAQSection from './src/components/FAQSection';
-import ProjectsSection from './src/components/ProjectsSection';
-import Calculators from './src/components/Calculators';
 import { companyProfile } from './src/config/company';
 import { initContactForm } from './src/utils/contactForm';
+
+const FloatingContact = lazy(() => import('./components/FloatingContact'));
+const FAQSection = lazy(() => import('./src/components/FAQSection'));
+const ProjectsSection = lazy(() => import('./src/components/ProjectsSection'));
+const Calculators = lazy(() => import('./src/components/Calculators'));
 
 // Helper to determine language from path
 function getLang(): 'vi' | 'en' {
   if (window.location.pathname.startsWith('/en')) return 'en';
   return 'vi'; // Default to vietnamese for root / and /vi/
+}
+
+function scheduleIdle(task: () => void, timeoutMs = 400): void {
+  const win = window as Window & {
+    requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+  };
+  if (typeof win.requestIdleCallback === 'function') {
+    win.requestIdleCallback(task, { timeout: timeoutMs });
+  } else {
+    window.setTimeout(task, 120);
+  }
+}
+
+function mountDeferredSection(
+  el: HTMLElement,
+  renderNode: () => React.ReactNode
+): void {
+  if (el.hasAttribute('data-mounted')) return;
+  let mounted = false;
+  const mount = () => {
+    if (mounted || el.hasAttribute('data-mounted')) return;
+    mounted = true;
+    el.setAttribute('data-mounted', 'true');
+    createRoot(el).render(
+      <Suspense fallback={null}>{renderNode()}</Suspense>
+    );
+  };
+
+  if (typeof IntersectionObserver !== 'undefined') {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          mount();
+        }
+      },
+      { rootMargin: '600px 0px' }
+    );
+    observer.observe(el);
+    // Ensure interactive readiness shortly after initial load even without scroll
+    scheduleIdle(() => {
+      observer.disconnect();
+      mount();
+    }, 1500);
+  } else {
+    scheduleIdle(mount, 250);
+  }
 }
 
 function initCompanyProfileLinks() {
@@ -31,34 +79,41 @@ function initFloatingContact() {
   if (document.getElementById(CONTAINER_ID)) return;
   if (!document.body) return;
 
+  const lang = getLang();
   const rootEl = document.createElement('div');
   rootEl.id = CONTAINER_ID;
   document.body.appendChild(rootEl);
 
-  const root = createRoot(rootEl);
-  root.render(<FloatingContact />);
+  scheduleIdle(() => {
+    createRoot(rootEl).render(
+      <Suspense fallback={null}>
+        <FloatingContact lang={lang} />
+      </Suspense>
+    );
+  }, 800);
 }
 
 function initReactComponents() {
   const lang = getLang();
 
-  const projectsRoot = document.getElementById('react-projects-root');
-  if (projectsRoot && !projectsRoot.hasAttribute('data-mounted')) {
-    projectsRoot.setAttribute('data-mounted', 'true');
-    createRoot(projectsRoot).render(<ProjectsSection lang={lang} />);
-  }
-
-  const faqRoot = document.getElementById('react-faq-root');
-  if (faqRoot && !faqRoot.hasAttribute('data-mounted')) {
-    faqRoot.setAttribute('data-mounted', 'true');
-    createRoot(faqRoot).render(<FAQSection lang={lang} />);
-  }
-  
   const calculatorsRoot = document.getElementById('react-calculators-root');
   if (calculatorsRoot && !calculatorsRoot.hasAttribute('data-mounted')) {
     calculatorsRoot.setAttribute('data-mounted', 'true');
-    // For tools page we default to english but can pass lang
-    createRoot(calculatorsRoot).render(<Calculators lang={lang} />);
+    createRoot(calculatorsRoot).render(
+      <Suspense fallback={null}>
+        <Calculators lang={lang} />
+      </Suspense>
+    );
+  }
+
+  const projectsRoot = document.getElementById('react-projects-root');
+  if (projectsRoot) {
+    mountDeferredSection(projectsRoot, () => <ProjectsSection lang={lang} />);
+  }
+
+  const faqRoot = document.getElementById('react-faq-root');
+  if (faqRoot) {
+    mountDeferredSection(faqRoot, () => <FAQSection lang={lang} />);
   }
 }
 
@@ -146,6 +201,7 @@ const SHARED_PUBLIC_ANCHORS = new Set<string>([
   'hero',
   'about',
   'services',
+  'service-epc',
   'service-instrumentation',
   'smart-dashboard',
   'why-us',
@@ -161,14 +217,10 @@ const SHARED_PUBLIC_ANCHORS = new Set<string>([
   'contact',
 ]);
 
-// Language-specific public anchors and cross-language fallbacks (update in Phase 07 if EN EPC page/section is added)
+// Language-specific public anchors and cross-language fallbacks
 const LANGUAGE_SPECIFIC_ANCHORS: Record<SupportedLang, Readonly<Record<string, string>>> = {
-  vi: {
-    'service-epc': 'service-epc',
-  },
-  en: {
-    'service-epc': 'about',
-  },
+  vi: {},
+  en: {},
 };
 
 function getSafeLanguageBasePath(targetLang: SupportedLang): string {
@@ -256,11 +308,130 @@ function initLanguageSwitcher() {
   window.addEventListener('pageshow', syncLanguageLinks);
 }
 
+function normalizeSearchText(raw: string): string {
+  return raw
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[đĐ]/g, 'd')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function initTechnicalArticleSearch() {
+  const technicalSection = document.getElementById('technical');
+  if (!technicalSection) return;
+
+  const searchInput =
+    technicalSection.querySelector<HTMLInputElement>('#technical-search-input') ||
+    technicalSection.querySelector<HTMLInputElement>('.technical-search-input');
+  if (!searchInput || searchInput.hasAttribute('data-search-initialized')) return;
+  searchInput.setAttribute('data-search-initialized', 'true');
+
+  const lang = getLang();
+  const articles = Array.from(technicalSection.querySelectorAll<HTMLElement>('article.blog-post'));
+  const moreTopicsBox = technicalSection.querySelector<HTMLElement>('.technical-more-topics');
+  const topicItems = moreTopicsBox
+    ? Array.from(moreTopicsBox.querySelectorAll<HTMLElement>('li'))
+    : [];
+  const statusEl = document.getElementById('technical-search-status');
+  const noResultsEl = document.getElementById('technical-no-results');
+
+  const articleIndex = articles.map((el) => ({
+    el,
+    text: normalizeSearchText(el.textContent || ''),
+  }));
+  const topicIndex = topicItems.map((el) => ({
+    el,
+    text: normalizeSearchText(el.textContent || ''),
+  }));
+
+  const applyFilter = () => {
+    const normalizedQuery = normalizeSearchText(searchInput.value);
+
+    if (!normalizedQuery) {
+      articleIndex.forEach(({ el }) => {
+        el.hidden = false;
+      });
+      topicIndex.forEach(({ el }) => {
+        el.hidden = false;
+      });
+      if (moreTopicsBox) {
+        moreTopicsBox.hidden = false;
+      }
+      if (noResultsEl) {
+        noResultsEl.hidden = true;
+      }
+      if (statusEl) {
+        statusEl.textContent = '';
+        statusEl.classList.remove('is-empty');
+        statusEl.hidden = true;
+      }
+      return;
+    }
+
+    const tokens = normalizedQuery.split(' ').filter(Boolean);
+    const matchesAll = (haystack: string) =>
+      tokens.every((token) => haystack.includes(token));
+
+    let matchedArticles = 0;
+    articleIndex.forEach(({ el, text }) => {
+      const matched = matchesAll(text);
+      el.hidden = !matched;
+      if (matched) matchedArticles += 1;
+    });
+
+    let matchedTopics = 0;
+    topicIndex.forEach(({ el, text }) => {
+      const matched = matchesAll(text);
+      el.hidden = !matched;
+      if (matched) matchedTopics += 1;
+    });
+
+    if (moreTopicsBox) {
+      moreTopicsBox.hidden = matchedTopics === 0;
+    }
+
+    const totalMatches = matchedArticles + matchedTopics;
+
+    if (noResultsEl) {
+      noResultsEl.hidden = totalMatches > 0;
+    }
+
+    if (statusEl) {
+      if (totalMatches === 0) {
+        statusEl.textContent =
+          lang === 'en'
+            ? 'No matching technical articles found.'
+            : 'Không tìm thấy bài viết phù hợp.';
+        statusEl.classList.add('is-empty');
+      } else {
+        statusEl.textContent =
+          lang === 'en'
+            ? `${totalMatches} matching result${totalMatches === 1 ? '' : 's'} found.`
+            : `Tìm thấy ${totalMatches} kết quả phù hợp.`;
+        statusEl.classList.remove('is-empty');
+      }
+      statusEl.hidden = false;
+    }
+  };
+
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('search', applyFilter);
+  searchInput.addEventListener('keydown', (event: KeyboardEvent) => {
+    if (event.key === 'Escape' && searchInput.value !== '') {
+      searchInput.value = '';
+      applyFilter();
+    }
+  });
+}
+
 function initializeAll() {
   initMobileNavigation();
   initLanguageSwitcher();
   initContactForm(getLang());
   initCompanyProfileLinks();
+  initTechnicalArticleSearch();
   initFloatingContact();
   initReactComponents();
 }

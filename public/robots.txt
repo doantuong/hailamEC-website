@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://doantuong.github.io/hailamEC-website/sitemap.xml
+Sitemap: https://hailamec.com/sitemap.xml

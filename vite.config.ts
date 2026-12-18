@@ -43,7 +43,16 @@ export default defineConfig(({ mode }) => {
         ...(allowedHosts ? { allowedHosts } : {}),
         hmr: process.env.DISABLE_HMR !== 'true',
       },
-      ...(allowedHosts ? { preview: { allowedHosts } } : {}),
+      preview: {
+        port: 3000,
+        host: '0.0.0.0',
+        allowedHosts: Array.from(new Set([
+          ...(allowedHosts ?? []),
+          'ais-pre-bvkzplnqwxdxab3szspcnf-708755115976.asia-southeast1.run.app',
+          'hailamec.com',
+          'www.hailamec.com',
+        ])),
+      },
       plugins: [
         react(),
         tailwindcss()

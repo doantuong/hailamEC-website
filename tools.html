@@ -1,20 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HAILAMEC | Engineering SaaS Platform</title>
-  
-  <!-- Google Fonts: Inter -->
+  <title>Công cụ tính điện, PLC Scaling và dòng động cơ | HAILAM E&amp;C</title>
+  <meta name="description" content="Công cụ tính độ sụt áp, chuyển đổi tín hiệu analog PLC và tính dòng điện động cơ ba pha trực tuyến dành cho kỹ sư điện và tự động hóa." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hailamec.com/tools.html" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HAILAM E&amp;C" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:url" content="https://hailamec.com/tools.html" />
+  <meta property="og:title" content="Công cụ tính điện, PLC Scaling và dòng động cơ | HAILAM E&amp;C" />
+  <meta property="og:description" content="Công cụ tính độ sụt áp, chuyển đổi tín hiệu analog PLC và tính dòng điện động cơ ba pha trực tuyến dành cho kỹ sư điện và tự động hóa." />
+  <meta property="og:image" content="https://hailamec.com/og-image.jpg" />
+  <meta property="og:image:secure_url" content="https://hailamec.com/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="HAILAM E&amp;C – Công cụ tính toán kỹ thuật điện công nghiệp và tự động hóa trực tuyến." />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://hailamec.com/tools.html" />
+  <meta name="twitter:title" content="Công cụ tính điện, PLC Scaling và dòng động cơ | HAILAM E&amp;C" />
+  <meta name="twitter:description" content="Công cụ tính độ sụt áp, chuyển đổi tín hiệu analog PLC và tính dòng điện động cơ ba pha trực tuyến dành cho kỹ sư điện và tự động hóa." />
+  <meta name="twitter:image" content="https://hailamec.com/og-image.jpg" />
+  <meta name="twitter:image:alt" content="HAILAM E&amp;C – Công cụ tính toán kỹ thuật điện công nghiệp và tự động hóa trực tuyến." />
+
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://hailamec.com/tools.html#webpage",
+        "url": "https://hailamec.com/tools.html",
+        "name": "Công cụ tính điện, PLC Scaling và dòng động cơ | HAILAM E&C",
+        "description": "Công cụ tính độ sụt áp, chuyển đổi tín hiệu analog PLC và tính dòng điện động cơ ba pha trực tuyến dành cho kỹ sư điện và tự động hóa.",
+        "inLanguage": "vi",
+        "isPartOf": {
+          "@id": "https://hailamec.com/#website"
+        },
+        "about": {
+          "@id": "https://hailamec.com/#organization"
+        },
+        "mainEntity": {
+          "@id": "https://hailamec.com/tools.html#webapp"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://hailamec.com/og-image.jpg"
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://hailamec.com/tools.html#webapp",
+        "name": "Công cụ tính kỹ thuật điện và PLC | HAILAM E&C",
+        "url": "https://hailamec.com/tools.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web Browser",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": "vi",
+        "description": "Bộ công cụ tính toán trực tuyến trên trình duyệt gồm: tính độ sụt áp cáp đồng ba pha (Voltage Drop), chuyển đổi tín hiệu analog PLC (PLC Analog Scaling) và tính dòng điện định mức động cơ (Motor Full Load Current).",
+        "featureList": [
+          "Voltage Drop Calculator (Độ sụt áp)",
+          "PLC Analog Scaling Calculator (Chuyển đổi tín hiệu analog Raw sang EU)",
+          "Motor Full Load Current Calculator (Dòng điện định mức động cơ FLA)"
+        ],
+        "creator": {
+          "@id": "https://hailamec.com/#organization"
+        },
+        "publisher": {
+          "@id": "https://hailamec.com/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono (non-render-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  </noscript>
 
   <link href="/index.css" rel="stylesheet">
 </head>
 <body class="bg-[#0a0f18] text-slate-200">
-  <div id="react-calculators-root"></div>
+  <main id="main-content">
+    <div id="react-calculators-root"></div>
+  </main>
   <script type="module" src="/index.tsx"></script>
 </body>
 </html>

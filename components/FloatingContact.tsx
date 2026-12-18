@@ -5,7 +5,7 @@ import React, { useState, useLayoutEffect, useRef } from 'react';
 const LIST_TOGGLE_GAP_PX = 16;
 const HEADER_CLEARANCE_PX = 8;
 
-export default function FloatingContact() {
+export default function FloatingContact({ lang = 'vi' }: { lang?: 'vi' | 'en' }) {
   const [isOpen, setIsOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
@@ -145,7 +145,7 @@ export default function FloatingContact() {
           tabIndex={linkTabIndex}
           className="flex items-center gap-3 px-4 h-12 shrink-0 bg-[#34a853] text-white rounded-full shadow-lg hover:bg-opacity-90 transition-[opacity,transform] hover:scale-105"
         >
-          <span className="font-semibold text-sm whitespace-nowrap">Gọi điện</span>
+          <span className="font-semibold text-sm whitespace-nowrap">{lang === 'en' ? 'Call Hotline' : 'Gọi điện'}</span>
           <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 shrink-0" aria-hidden="true"><path d="M6.62 10.79a15.15 15.15 0 006.59 6.59l2.2-2.2c.28-.28.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
         </a>
       </div>
