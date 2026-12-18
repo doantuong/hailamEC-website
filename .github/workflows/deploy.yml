@@ -34,6 +34,9 @@ jobs:
         run: npm ci
 
       - name: Build
+        env:
+          VITE_GA4_MEASUREMENT_ID: ${{ vars.VITE_GA4_MEASUREMENT_ID }}
+          VITE_ANALYTICS_REQUIRE_CONSENT: 'true'
         run: npm run build
 
       - name: Setup Pages

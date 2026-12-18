@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { CalculatorType, trackEvent } from '../utils/analytics';
 
 function isValidNumber(val: string): { valid: boolean; num: number } {
   if (val.trim() === '') return { valid: false, num: NaN };
@@ -6,7 +7,13 @@ function isValidNumber(val: string): { valid: boolean; num: number } {
   return { valid: Number.isFinite(num), num };
 }
 
-function VoltageDropTool({ lang }: { lang: 'vi' | 'en' }) {
+function VoltageDropTool({
+  lang,
+  onInteract,
+}: {
+  lang: 'vi' | 'en';
+  onInteract?: () => void;
+}) {
   const [voltageStr, setVoltageStr] = useState<string>('400');
   const [currentStr, setCurrentStr] = useState<string>('100');
   const [lengthStr, setLengthStr] = useState<string>('50');
@@ -36,19 +43,19 @@ function VoltageDropTool({ lang }: { lang: 'vi' | 'en' }) {
       <div className="space-y-4">
         <div>
           <label htmlFor="vd-voltage" className="block text-sm font-medium mb-1">System Voltage (V)</label>
-          <input id="vd-voltage" type="number" min="1" step="any" value={voltageStr} onChange={e => setVoltageStr(e.target.value)} className="w-full p-2 border rounded" />
+          <input id="vd-voltage" type="number" min="1" step="any" value={voltageStr} onChange={e => { onInteract?.(); setVoltageStr(e.target.value); }} className="w-full p-2 border rounded" />
         </div>
         <div>
           <label htmlFor="vd-current" className="block text-sm font-medium mb-1">Load Current (A)</label>
-          <input id="vd-current" type="number" min="0" step="any" value={currentStr} onChange={e => setCurrentStr(e.target.value)} className="w-full p-2 border rounded" />
+          <input id="vd-current" type="number" min="0" step="any" value={currentStr} onChange={e => { onInteract?.(); setCurrentStr(e.target.value); }} className="w-full p-2 border rounded" />
         </div>
         <div>
           <label htmlFor="vd-length" className="block text-sm font-medium mb-1">Cable Length (m)</label>
-          <input id="vd-length" type="number" min="0" step="any" value={lengthStr} onChange={e => setLengthStr(e.target.value)} className="w-full p-2 border rounded" />
+          <input id="vd-length" type="number" min="0" step="any" value={lengthStr} onChange={e => { onInteract?.(); setLengthStr(e.target.value); }} className="w-full p-2 border rounded" />
         </div>
         <div>
           <label htmlFor="vd-area" className="block text-sm font-medium mb-1">Cable Cross-Section (mm²)</label>
-          <input id="vd-area" type="number" min="0.1" step="any" value={areaStr} onChange={e => setAreaStr(e.target.value)} className="w-full p-2 border rounded" />
+          <input id="vd-area" type="number" min="0.1" step="any" value={areaStr} onChange={e => { onInteract?.(); setAreaStr(e.target.value); }} className="w-full p-2 border rounded" />
         </div>
       </div>
       <div className="mt-6 p-4 bg-slate-50 border border-slate-200 rounded" aria-live="polite">
@@ -66,7 +73,13 @@ function VoltageDropTool({ lang }: { lang: 'vi' | 'en' }) {
   );
 }
 
-function AnalogScalingTool({ lang }: { lang: 'vi' | 'en' }) {
+function AnalogScalingTool({
+  lang,
+  onInteract,
+}: {
+  lang: 'vi' | 'en';
+  onInteract?: () => void;
+}) {
   const [rawMinStr, setRawMinStr] = useState<string>('4000');
   const [rawMaxStr, setRawMaxStr] = useState<string>('20000');
   const [euMinStr, setEuMinStr] = useState<string>('0');
@@ -94,24 +107,24 @@ function AnalogScalingTool({ lang }: { lang: 'vi' | 'en' }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="sc-raw-min" className="block text-sm font-medium mb-1">Raw Min</label>
-          <input id="sc-raw-min" type="number" step="any" value={rawMinStr} onChange={e => setRawMinStr(e.target.value)} className="w-full p-2 border rounded" />
+          <input id="sc-raw-min" type="number" step="any" value={rawMinStr} onChange={e => { onInteract?.(); setRawMinStr(e.target.value); }} className="w-full p-2 border rounded" />
         </div>
         <div>
           <label htmlFor="sc-raw-max" className="block text-sm font-medium mb-1">Raw Max</label>
-          <input id="sc-raw-max" type="number" step="any" value={rawMaxStr} onChange={e => setRawMaxStr(e.target.value)} className="w-full p-2 border rounded" />
+          <input id="sc-raw-max" type="number" step="any" value={rawMaxStr} onChange={e => { onInteract?.(); setRawMaxStr(e.target.value); }} className="w-full p-2 border rounded" />
         </div>
         <div>
           <label htmlFor="sc-eu-min" className="block text-sm font-medium mb-1">EU Min</label>
-          <input id="sc-eu-min" type="number" step="any" value={euMinStr} onChange={e => setEuMinStr(e.target.value)} className="w-full p-2 border rounded" />
+          <input id="sc-eu-min" type="number" step="any" value={euMinStr} onChange={e => { onInteract?.(); setEuMinStr(e.target.value); }} className="w-full p-2 border rounded" />
         </div>
         <div>
           <label htmlFor="sc-eu-max" className="block text-sm font-medium mb-1">EU Max</label>
-          <input id="sc-eu-max" type="number" step="any" value={euMaxStr} onChange={e => setEuMaxStr(e.target.value)} className="w-full p-2 border rounded" />
+          <input id="sc-eu-max" type="number" step="any" value={euMaxStr} onChange={e => { onInteract?.(); setEuMaxStr(e.target.value); }} className="w-full p-2 border rounded" />
         </div>
       </div>
       <div className="mt-4">
         <label htmlFor="sc-raw-val" className="block text-sm font-medium mb-1">Input Raw Value</label>
-        <input id="sc-raw-val" type="number" step="any" value={rawValStr} onChange={e => setRawValStr(e.target.value)} className="w-full p-2 border rounded bg-slate-50" />
+        <input id="sc-raw-val" type="number" step="any" value={rawValStr} onChange={e => { onInteract?.(); setRawValStr(e.target.value); }} className="w-full p-2 border rounded bg-slate-50" />
       </div>
       <div className="mt-6 p-4 bg-slate-50 border border-slate-200 rounded" aria-live="polite">
         {errorMsg ? (
@@ -124,7 +137,13 @@ function AnalogScalingTool({ lang }: { lang: 'vi' | 'en' }) {
   );
 }
 
-function MotorCurrentTool({ lang }: { lang: 'vi' | 'en' }) {
+function MotorCurrentTool({
+  lang,
+  onInteract,
+}: {
+  lang: 'vi' | 'en';
+  onInteract?: () => void;
+}) {
   const [powerStr, setPowerStr] = useState<string>('55');
   const [voltageStr, setVoltageStr] = useState<string>('400');
   const [effStr, setEffStr] = useState<string>('0.92');
@@ -152,19 +171,19 @@ function MotorCurrentTool({ lang }: { lang: 'vi' | 'en' }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="mc-power" className="block text-sm font-medium mb-1">Motor Power (kW)</label>
-          <input id="mc-power" type="number" min="0" step="any" value={powerStr} onChange={e => setPowerStr(e.target.value)} className="w-full p-2 border rounded" />
+          <input id="mc-power" type="number" min="0" step="any" value={powerStr} onChange={e => { onInteract?.(); setPowerStr(e.target.value); }} className="w-full p-2 border rounded" />
         </div>
         <div>
           <label htmlFor="mc-voltage" className="block text-sm font-medium mb-1">Voltage (V)</label>
-          <input id="mc-voltage" type="number" min="1" step="any" value={voltageStr} onChange={e => setVoltageStr(e.target.value)} className="w-full p-2 border rounded" />
+          <input id="mc-voltage" type="number" min="1" step="any" value={voltageStr} onChange={e => { onInteract?.(); setVoltageStr(e.target.value); }} className="w-full p-2 border rounded" />
         </div>
         <div>
           <label htmlFor="mc-eff" className="block text-sm font-medium mb-1">Efficiency (0.01 - 1.0)</label>
-          <input id="mc-eff" type="number" min="0.01" max="1" step="0.01" value={effStr} onChange={e => setEffStr(e.target.value)} className="w-full p-2 border rounded" />
+          <input id="mc-eff" type="number" min="0.01" max="1" step="0.01" value={effStr} onChange={e => { onInteract?.(); setEffStr(e.target.value); }} className="w-full p-2 border rounded" />
         </div>
         <div>
           <label htmlFor="mc-cos" className="block text-sm font-medium mb-1">Power Factor (cos φ: 0.01 - 1.0)</label>
-          <input id="mc-cos" type="number" min="0.01" max="1" step="0.01" value={cosStr} onChange={e => setCosStr(e.target.value)} className="w-full p-2 border rounded" />
+          <input id="mc-cos" type="number" min="0.01" max="1" step="0.01" value={cosStr} onChange={e => { onInteract?.(); setCosStr(e.target.value); }} className="w-full p-2 border rounded" />
         </div>
       </div>
       <div className="mt-6 p-4 bg-slate-50 border border-slate-200 rounded" aria-live="polite">
@@ -179,7 +198,29 @@ function MotorCurrentTool({ lang }: { lang: 'vi' | 'en' }) {
 }
 
 export default function Calculators({ lang }: { lang: 'vi' | 'en' }) {
-  const [activeTab, setActiveTab] = useState('voltage');
+  const [activeTab, setActiveTab] = useState<'voltage' | 'scaling' | 'motor'>('voltage');
+  const trackedCalculatorsRef = useRef<Set<CalculatorType>>(new Set());
+
+  const tabToCalculatorType = (tab: 'voltage' | 'scaling' | 'motor'): CalculatorType => {
+    if (tab === 'scaling') return 'plc_analog_scaling';
+    if (tab === 'motor') return 'motor_rated_current';
+    return 'voltage_drop';
+  };
+
+  const markCalculatorUsed = (tab: 'voltage' | 'scaling' | 'motor') => {
+    const calculatorType = tabToCalculatorType(tab);
+    if (trackedCalculatorsRef.current.has(calculatorType)) return;
+    trackedCalculatorsRef.current.add(calculatorType);
+    trackEvent('calculator_used', {
+      page_language: lang,
+      calculator_type: calculatorType,
+    });
+  };
+
+  const handleTabSelect = (tab: 'voltage' | 'scaling' | 'motor') => {
+    setActiveTab(tab);
+    markCalculatorUsed(tab);
+  };
 
   return (
     <div className="max-w-5xl mx-auto my-6 sm:my-12 px-3 sm:px-4">
@@ -197,30 +238,30 @@ export default function Calculators({ lang }: { lang: 'vi' | 'en' }) {
           <button 
             type="button"
             className={`py-3 px-3 sm:px-6 min-h-[44px] text-sm sm:text-base font-medium transition-colors border-b-2 ${activeTab === 'voltage' ? 'border-[#124E40] text-[#124E40] font-semibold' : 'border-transparent text-slate-600 hover:text-slate-900'}`}
-            onClick={() => setActiveTab('voltage')}
+            onClick={() => handleTabSelect('voltage')}
           >
             {lang === 'vi' ? 'Độ sụt áp (Voltage Drop)' : 'Voltage Drop'}
           </button>
           <button 
             type="button"
             className={`py-3 px-3 sm:px-6 min-h-[44px] text-sm sm:text-base font-medium transition-colors border-b-2 ${activeTab === 'scaling' ? 'border-[#124E40] text-[#124E40] font-semibold' : 'border-transparent text-slate-600 hover:text-slate-900'}`}
-            onClick={() => setActiveTab('scaling')}
+            onClick={() => handleTabSelect('scaling')}
           >
             {lang === 'vi' ? 'PLC Scaling (Analog)' : 'PLC Scaling'}
           </button>
           <button 
             type="button"
             className={`py-3 px-3 sm:px-6 min-h-[44px] text-sm sm:text-base font-medium transition-colors border-b-2 ${activeTab === 'motor' ? 'border-[#124E40] text-[#124E40] font-semibold' : 'border-transparent text-slate-600 hover:text-slate-900'}`}
-            onClick={() => setActiveTab('motor')}
+            onClick={() => handleTabSelect('motor')}
           >
             {lang === 'vi' ? 'Dòng điện động cơ (Motor FLA)' : 'Motor FLA'}
           </button>
         </div>
 
         <div className="px-4 sm:px-8">
-          {activeTab === 'voltage' && <VoltageDropTool lang={lang} />}
-          {activeTab === 'scaling' && <AnalogScalingTool lang={lang} />}
-          {activeTab === 'motor' && <MotorCurrentTool lang={lang} />}
+          {activeTab === 'voltage' && <VoltageDropTool lang={lang} onInteract={() => markCalculatorUsed('voltage')} />}
+          {activeTab === 'scaling' && <AnalogScalingTool lang={lang} onInteract={() => markCalculatorUsed('scaling')} />}
+          {activeTab === 'motor' && <MotorCurrentTool lang={lang} onInteract={() => markCalculatorUsed('motor')} />}
         </div>
       </div>
     </div>

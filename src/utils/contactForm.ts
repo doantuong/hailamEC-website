@@ -1,3 +1,5 @@
+import { normalizeServiceCategory, trackEvent } from './analytics';
+
 export type RfqLang = 'vi' | 'en';
 
 export type RfqFieldName =
@@ -510,6 +512,18 @@ export function initContactForm(explicitLang?: RfqLang): void {
     let hasActiveDraft = false;
     let draftRevision = 0;
     let clipboardOpId = 0;
+    let rfqStarted = false;
+    let lastTrackedServiceCategory = '';
+
+    const emitRfqStart = (): void => {
+      if (rfqStarted) return;
+      rfqStarted = true;
+      trackEvent('rfq_start', { page_language: lang });
+    };
+
+    const getNormalizedFormService = (): string => {
+      return normalizeServiceCategory(readRfqFormInput(form).serviceValue);
+    };
 
     const getFieldControl = (
       fieldName: RfqFieldName
@@ -698,16 +712,35 @@ export function initContactForm(explicitLang?: RfqLang): void {
       fallbackEl.style.display = 'block';
     };
 
-    // 1. Form submission handler (prevents native GET/POST submission)
+    // 1. Form interaction start & submission handler (prevents native GET/POST submission)
+    form.addEventListener(
+      'focusin',
+      () => {
+        emitRfqStart();
+      },
+      { signal }
+    );
+
     form.addEventListener(
       'submit',
       (event: SubmitEvent) => {
         event.preventDefault();
+        emitRfqStart();
 
         const draft = validateAndBuildDraft(true);
         if (!draft) {
           return;
         }
+
+        const serviceCategory = getNormalizedFormService();
+        trackEvent('rfq_validation_success', {
+          page_language: lang,
+          service_category: serviceCategory,
+        });
+        trackEvent('rfq_draft_generated', {
+          page_language: lang,
+          service_category: serviceCategory,
+        });
 
         clearAllFieldErrors();
         revealFallbackArea(draft);
@@ -721,6 +754,7 @@ export function initContactForm(explicitLang?: RfqLang): void {
 
     // 2. Live validation, invalidation, and fresh draft synchronization on edits
     const handleFieldEdit = (event: Event) => {
+      emitRfqStart();
       const validation = validateLiveForm();
 
       const target = event.target;
@@ -730,6 +764,16 @@ export function initContactForm(explicitLang?: RfqLang): void {
         target instanceof HTMLTextAreaElement
       ) {
         const fieldName = target.name as RfqFieldName;
+        if (fieldName === 'service' && event.type === 'change' && target.value.trim() !== '') {
+          const category = normalizeServiceCategory(target.value);
+          if (category !== lastTrackedServiceCategory) {
+            lastTrackedServiceCategory = category;
+            trackEvent('service_interest', {
+              page_language: lang,
+              service_category: category,
+            });
+          }
+        }
         if (VALIDATED_FIELDS.includes(fieldName)) {
           if (!validation.errors[fieldName]) {
             setFieldError(fieldName, undefined);
@@ -770,6 +814,14 @@ export function initContactForm(explicitLang?: RfqLang): void {
         }
         applyDraftToFallbackUi(freshDraft);
         gmailLink.href = freshDraft.gmailUrl;
+        trackEvent(
+          'rfq_gmail_click',
+          {
+            page_language: lang,
+            service_category: getNormalizedFormService(),
+          },
+          { beacon: true }
+        );
       },
       { signal }
     );
@@ -784,6 +836,14 @@ export function initContactForm(explicitLang?: RfqLang): void {
         }
         applyDraftToFallbackUi(freshDraft);
         mailtoFallbackLink.href = freshDraft.mailtoUrl;
+        trackEvent(
+          'rfq_mailto_click',
+          {
+            page_language: lang,
+            service_category: getNormalizedFormService(),
+          },
+          { beacon: true }
+        );
       },
       { signal }
     );
@@ -798,6 +858,10 @@ export function initContactForm(explicitLang?: RfqLang): void {
         }
 
         applyDraftToFallbackUi(freshDraft);
+        trackEvent('rfq_copy_click', {
+          page_language: lang,
+          service_category: getNormalizedFormService(),
+        });
         const draftToCopy = currentDraft || freshDraft;
         const opRevision = draftRevision;
         const currentOpId = ++clipboardOpId;

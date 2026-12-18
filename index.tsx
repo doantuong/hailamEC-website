@@ -3,11 +3,13 @@ import React, { Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
 import { companyProfile } from './src/config/company';
 import { initContactForm } from './src/utils/contactForm';
+import { initAnalytics, trackEvent } from './src/utils/analytics';
 
 const FloatingContact = lazy(() => import('./components/FloatingContact'));
 const FAQSection = lazy(() => import('./src/components/FAQSection'));
 const ProjectsSection = lazy(() => import('./src/components/ProjectsSection'));
 const Calculators = lazy(() => import('./src/components/Calculators'));
+const ConsentBanner = lazy(() => import('./src/components/ConsentBanner'));
 
 // Helper to determine language from path
 function getLang(): 'vi' | 'en' {
@@ -91,6 +93,25 @@ function initFloatingContact() {
       </Suspense>
     );
   }, 800);
+}
+
+function initConsentBanner() {
+  const CONTAINER_ID = 'hailamec-consent-root';
+  if (document.getElementById(CONTAINER_ID)) return;
+  if (!document.body) return;
+
+  const lang = getLang();
+  const rootEl = document.createElement('div');
+  rootEl.id = CONTAINER_ID;
+  document.body.appendChild(rootEl);
+
+  scheduleIdle(() => {
+    createRoot(rootEl).render(
+      <Suspense fallback={null}>
+        <ConsentBanner lang={lang} />
+      </Suspense>
+    );
+  }, 600);
 }
 
 function initReactComponents() {
@@ -346,10 +367,31 @@ function initTechnicalArticleSearch() {
     text: normalizeSearchText(el.textContent || ''),
   }));
 
+  let searchTrackTimer: number | undefined;
+  let lastTrackedSearchKey = '';
+  let lastTotalMatches = articles.length + topicItems.length;
+
+  const emitSearchEvent = (normalizedQuery: string, totalMatches: number) => {
+    if (normalizedQuery.length < 2) return;
+    const dedupKey = `${normalizedQuery}:${totalMatches}`;
+    if (dedupKey === lastTrackedSearchKey) return;
+    lastTrackedSearchKey = dedupKey;
+    trackEvent('technical_article_search', {
+      page_language: lang,
+      search_result_count: totalMatches,
+    });
+  };
+
   const applyFilter = () => {
     const normalizedQuery = normalizeSearchText(searchInput.value);
 
     if (!normalizedQuery) {
+      if (searchTrackTimer !== undefined) {
+        window.clearTimeout(searchTrackTimer);
+        searchTrackTimer = undefined;
+      }
+      lastTrackedSearchKey = '';
+      lastTotalMatches = articles.length + topicItems.length;
       articleIndex.forEach(({ el }) => {
         el.hidden = false;
       });
@@ -393,6 +435,7 @@ function initTechnicalArticleSearch() {
     }
 
     const totalMatches = matchedArticles + matchedTopics;
+    lastTotalMatches = totalMatches;
 
     if (noResultsEl) {
       noResultsEl.hidden = totalMatches > 0;
@@ -414,12 +457,27 @@ function initTechnicalArticleSearch() {
       }
       statusEl.hidden = false;
     }
+
+    if (searchTrackTimer !== undefined) {
+      window.clearTimeout(searchTrackTimer);
+    }
+    if (normalizedQuery.length >= 2) {
+      searchTrackTimer = window.setTimeout(() => {
+        emitSearchEvent(normalizedQuery, totalMatches);
+      }, 600);
+    }
   };
 
   searchInput.addEventListener('input', applyFilter);
   searchInput.addEventListener('search', applyFilter);
   searchInput.addEventListener('keydown', (event: KeyboardEvent) => {
-    if (event.key === 'Escape' && searchInput.value !== '') {
+    if (event.key === 'Enter') {
+      if (searchTrackTimer !== undefined) {
+        window.clearTimeout(searchTrackTimer);
+        searchTrackTimer = undefined;
+      }
+      emitSearchEvent(normalizeSearchText(searchInput.value), lastTotalMatches);
+    } else if (event.key === 'Escape' && searchInput.value !== '') {
       searchInput.value = '';
       applyFilter();
     }
@@ -427,6 +485,8 @@ function initTechnicalArticleSearch() {
 }
 
 function initializeAll() {
+  initAnalytics();
+  initConsentBanner();
   initMobileNavigation();
   initLanguageSwitcher();
   initContactForm(getLang());
