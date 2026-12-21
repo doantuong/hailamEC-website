@@ -908,7 +908,7 @@
     <!-- HEADER -->
     <header class="site-header">
         <div class="container header-inner">
-            <a href="%BASE_URL%en" class="logo-box">
+            <a href="%BASE_URL%en/" class="logo-box">
                 <img src="/hailam-ec-logo.png" width="924" height="596" fetchpriority="high" decoding="sync" class="site-logo" alt="Hai Lam Engineering & Construction Logo" onerror="this.style.display='none'" />
             </a>
 
@@ -1029,7 +1029,10 @@
                             </ul>
                             <span class="service-highlight">Delivering reliable control logic for complex industrial production lines worldwide.</span>
                         </div>
-                        <a href="#contact" class="service-link">Discuss Your Project &rarr;</a>
+                        <div style="display:flex;flex-wrap:wrap;gap:0.75rem 1.25rem;align-items:center;">
+                            <a href="/en/services/industrial-automation/" class="service-link">Explore Industrial Automation &rarr;</a>
+                            <a href="#contact" class="service-link">Discuss Your Project &rarr;</a>
+                        </div>
                     </div>
                 </div>
 
@@ -1048,7 +1051,10 @@
                             </ul>
                             <span class="service-highlight">Construction quality control based on project requirements for FDI and industrial plants.</span>
                         </div>
-                        <a href="#contact" class="service-link">Discuss Your Project &rarr;</a>
+                        <div style="display:flex;flex-wrap:wrap;gap:0.75rem 1.25rem;align-items:center;">
+                            <a href="/en/services/industrial-electrical/" class="service-link">Explore Industrial Electrical &rarr;</a>
+                            <a href="#contact" class="service-link">Discuss Your Project &rarr;</a>
+                        </div>
                     </div>
                 </div>
 
@@ -1067,7 +1073,11 @@
                             </ul>
                             <span class="service-highlight">Protecting operational data integrity and environmental regulatory compliance.</span>
                         </div>
-                        <a href="#contact" class="service-link">Discuss Your Project &rarr;</a>
+                        <div style="display:flex;flex-wrap:wrap;gap:0.75rem 1.25rem;align-items:center;">
+                            <a href="/en/services/instrumentation-control/" class="service-link">Explore I&amp;C &rarr;</a>
+                            <a href="/en/services/environmental-monitoring/" class="service-link">Explore CEMS/WQMS &rarr;</a>
+                            <a href="#contact" class="service-link">Discuss Your Project &rarr;</a>
+                        </div>
                     </div>
                 </div>
 
@@ -1086,7 +1096,10 @@
                             </ul>
                             <span class="service-highlight">Reducing engineering overhead while following applicable international engineering standards.</span>
                         </div>
-                        <a href="#contact" class="service-link">Discuss Your Project &rarr;</a>
+                        <div style="display:flex;flex-wrap:wrap;gap:0.75rem 1.25rem;align-items:center;">
+                            <a href="/en/services/engineering-outsourcing/" class="service-link">Explore Engineering Outsourcing Services &rarr;</a>
+                            <a href="#contact" class="service-link">Discuss Your Project &rarr;</a>
+                        </div>
                     </div>
                 </div>
 
@@ -1105,7 +1118,10 @@
                             </ul>
                             <span class="service-highlight">Eliminating unplanned downtime risks and extending M&amp;E equipment service life.</span>
                         </div>
-                        <a href="#contact" class="service-link">Request Technical Audit &rarr;</a>
+                        <div style="display:flex;flex-wrap:wrap;gap:0.75rem 1.25rem;align-items:center;">
+                            <a href="/en/services/commissioning-troubleshooting/" class="service-link">Explore Commissioning &amp; Inspection &rarr;</a>
+                            <a href="#contact" class="service-link">Request Technical Audit &rarr;</a>
+                        </div>
                     </div>
                 </div>
 
@@ -1124,7 +1140,10 @@
                             </ul>
                             <span class="service-highlight">Timely intervention to minimize costly production line downtime.</span>
                         </div>
-                        <a href="tel:+84364518980" class="service-link">Call Emergency Support &rarr;</a>
+                        <div style="display:flex;flex-wrap:wrap;gap:0.75rem 1.25rem;align-items:center;">
+                            <a href="/en/services/commissioning-troubleshooting/" class="service-link">Explore Troubleshooting Support &rarr;</a>
+                            <a href="tel:+84364518980" class="service-link">Call Emergency Support &rarr;</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1532,11 +1551,14 @@
                                     <option value="">Select required service...</option>
                                     <option value="Annual Maintenance Contract (AMC)">Annual Maintenance Contract (AMC)</option>
                                     <option value="Emergency System Troubleshooting">Technical Troubleshooting Support Upon Request</option>
-                                    <option value="Global Remote Engineering / BIM">Global Remote Engineering / BIM</option>
+                                    <option value="Global Remote Engineering / BIM">Engineering Outsourcing (E&amp;I, I&amp;C, CAD/BIM)</option>
                                     <option value="PLC / SCADA Programming">PLC / SCADA Programming Outsourcing</option>
                                     <option value="Turnkey EPC Project">Turnkey EPC Project</option>
                                     <option value="Electrical Panel Design">Electrical Panel Design</option>
                                     <option value="Instrumentation & Control">Instrumentation &amp; Control</option>
+                                    <option value="Industrial Electrical Engineering">Industrial Electrical Engineering</option>
+                                    <option value="Environmental Monitoring (CEMS/WQMS)">Environmental Monitoring (CEMS/WQMS)</option>
+                                    <option value="Commissioning & Troubleshooting">Commissioning &amp; Troubleshooting</option>
                                     <option value="Other Technical Support">Other Technical Support</option>
                                 </select>
                                 <p id="rfq-service-error" class="rfq-field-error" role="alert" hidden></p>
@@ -1625,10 +1647,12 @@
                 <div class="footer-col">
                     <h3>Core Services</h3>
                     <ul>
-                        <li><a href="#service-instrumentation">Instrumentation & Control</a></li>
-                        <li><a href="#service-epc">Electrical & ELV Systems</a></li>
-                        <li><a href="#service-instrumentation">Environmental Monitoring</a></li>
-                        <li><a href="#service-epc">M&E General Contractor</a></li>
+                        <li><a href="/en/services/engineering-outsourcing/">Engineering Outsourcing</a></li>
+                        <li><a href="/en/services/instrumentation-control/">Instrumentation &amp; Control</a></li>
+                        <li><a href="/en/services/industrial-automation/">Industrial Automation</a></li>
+                        <li><a href="/en/services/industrial-electrical/">Industrial Electrical Engineering</a></li>
+                        <li><a href="/en/services/environmental-monitoring/">Environmental Monitoring (CEMS/WQMS)</a></li>
+                        <li><a href="/en/services/commissioning-troubleshooting/">Commissioning &amp; Troubleshooting</a></li>
                     </ul>
                 </div>
             </div>

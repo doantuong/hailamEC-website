@@ -86,4 +86,66 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/knowledge/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/knowledge/" />
   </url>
+  <!-- hailam-services:start -->
+  <url>
+    <loc>https://hailamec.com/vi/services/engineering-outsourcing/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/services/engineering-outsourcing/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/services/engineering-outsourcing/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/en/services/engineering-outsourcing/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/services/engineering-outsourcing/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/services/engineering-outsourcing/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/vi/services/instrumentation-control/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/services/instrumentation-control/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/services/instrumentation-control/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/en/services/instrumentation-control/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/services/instrumentation-control/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/services/instrumentation-control/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/vi/services/industrial-automation/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/services/industrial-automation/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/services/industrial-automation/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/en/services/industrial-automation/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/services/industrial-automation/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/services/industrial-automation/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/vi/services/industrial-electrical/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/services/industrial-electrical/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/services/industrial-electrical/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/en/services/industrial-electrical/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/services/industrial-electrical/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/services/industrial-electrical/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/vi/services/environmental-monitoring/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/services/environmental-monitoring/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/services/environmental-monitoring/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/en/services/environmental-monitoring/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/services/environmental-monitoring/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/services/environmental-monitoring/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/vi/services/commissioning-troubleshooting/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/services/commissioning-troubleshooting/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/services/commissioning-troubleshooting/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/en/services/commissioning-troubleshooting/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/services/commissioning-troubleshooting/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/services/commissioning-troubleshooting/" />
+  </url>
+  <!-- hailam-services:end -->
 </urlset>

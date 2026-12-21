@@ -28,6 +28,20 @@ import type {
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
+export const GENERATED_ARTICLE_MARKER = '<!-- hailam-generated:knowledge-article -->';
+const SITEMAP_MANAGED_START = '<!-- hailam-knowledge-articles:start -->';
+const SITEMAP_MANAGED_END = '<!-- hailam-knowledge-articles:end -->';
+
+function isGeneratorOwnedArticleHtml(html: string): boolean {
+  if (html.includes(GENERATED_ARTICLE_MARKER)) return true;
+  // Safe legacy signature for pages emitted by generate-knowledge-pages.ts before the marker existed
+  return (
+    html.includes('<script type="module" src="/src/knowledge-entry.tsx"></script>') &&
+    html.includes('class="knowledge-article-prose mx-auto rounded-md border border-slate-200 bg-white') &&
+    html.includes('aria-label="Breadcrumb"')
+  );
+}
+
 function escapeHtml(raw: string): string {
   return raw
     .replace(/&/g, '&amp;')
@@ -431,8 +445,10 @@ export function buildArticleDetailHtml(
 
   const robotsMeta = isPreview ? 'noindex, nofollow' : 'index, follow';
 
+  const ownershipMarker = isPreview ? '' : `${GENERATED_ARTICLE_MARKER}\n`;
+
   return `<!DOCTYPE html>
-<html lang="${lang}">
+${ownershipMarker}<html lang="${lang}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -643,10 +659,72 @@ function writeOut(relPath: string, content: string): void {
   fs.writeFileSync(fullPath, content, 'utf-8');
 }
 
-function updateSitemapWithKnowledgeUrls(published: KnowledgeArticle[]): void {
-  const sitemapPath = path.join(ROOT, 'public/sitemap.xml');
-  const existing = fs.readFileSync(sitemapPath, 'utf-8');
-  const entriesToEnsure: Array<{ loc: string; vi: string; en: string }> = [
+export function cleanupObsoleteKnowledgeArticlePages(
+  published: readonly KnowledgeArticle[],
+  rootDir: string = ROOT
+): { removedFiles: string[]; removedUrls: Set<string> } {
+  const activeSlugs = new Set(published.map((a) => a.slug));
+  const removedFiles: string[] = [];
+  const removedUrls = new Set<string>();
+
+  for (const lang of ['vi', 'en'] as const) {
+    const knowledgeDir = path.join(rootDir, lang, 'knowledge');
+    if (!fs.existsSync(knowledgeDir)) continue;
+    for (const entry of fs.readdirSync(knowledgeDir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      if (activeSlugs.has(entry.name)) continue;
+
+      const articleDir = path.join(knowledgeDir, entry.name);
+      const htmlPath = path.join(articleDir, 'index.html');
+      if (!fs.existsSync(htmlPath)) continue;
+
+      const html = fs.readFileSync(htmlPath, 'utf-8');
+      if (!isGeneratorOwnedArticleHtml(html)) continue;
+
+      fs.unlinkSync(htmlPath);
+      removedFiles.push(`${lang}/knowledge/${entry.name}/index.html`);
+      removedUrls.add(`https://hailamec.com/${lang}/knowledge/${entry.name}/`);
+
+      // Remove directory only if no manually authored/unrelated files remain inside
+      if (fs.readdirSync(articleDir).length === 0) {
+        fs.rmdirSync(articleDir);
+      }
+    }
+  }
+
+  return { removedFiles, removedUrls };
+}
+
+function stripManagedSitemapBlock(xml: string): string {
+  const startIdx = xml.indexOf(SITEMAP_MANAGED_START);
+  const endIdx = xml.indexOf(SITEMAP_MANAGED_END);
+  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) return xml;
+  const before = xml.slice(0, startIdx).replace(/[ \t]*$/, '').replace(/\r?\n$/, '');
+  const after = xml.slice(endIdx + SITEMAP_MANAGED_END.length).replace(/^\r?\n/, '');
+  return `${before}\n${after}`;
+}
+
+function removeSitemapUrlsByLoc(xml: string, locSet: ReadonlySet<string>): string {
+  if (locSet.size === 0) return xml;
+  return xml.replace(/[ \t]*<url>[\s\S]*?<loc>([^<]+)<\/loc>[\s\S]*?<\/url>\r?\n?/g, (block, loc: string) =>
+    locSet.has(loc.trim()) ? '' : block
+  );
+}
+
+export function reconcileSitemapWithKnowledgeUrls(
+  published: readonly KnowledgeArticle[],
+  rootDir: string = ROOT,
+  removedOwnedUrls: ReadonlySet<string> = new Set()
+): void {
+  const sitemapPath = path.join(rootDir, 'public/sitemap.xml');
+  let xml = fs.readFileSync(sitemapPath, 'utf-8');
+
+  // 1. Clear previously managed dynamic article block & any legacy removed generator-owned URLs
+  xml = stripManagedSitemapBlock(xml);
+  xml = removeSitemapUrlsByLoc(xml, removedOwnedUrls);
+
+  // 2. Ensure static hub URLs exist outside the managed article block
+  const hubEntries = [
     {
       loc: 'https://hailamec.com/vi/knowledge/',
       vi: 'https://hailamec.com/vi/knowledge/',
@@ -658,15 +736,8 @@ function updateSitemapWithKnowledgeUrls(published: KnowledgeArticle[]): void {
       en: 'https://hailamec.com/en/knowledge/',
     },
   ];
-
-  for (const article of published) {
-    const vi = `https://hailamec.com/vi/knowledge/${article.slug}/`;
-    const en = `https://hailamec.com/en/knowledge/${article.slug}/`;
-    entriesToEnsure.push({ loc: vi, vi, en }, { loc: en, vi, en });
-  }
-
-  const additions = entriesToEnsure
-    .filter((e) => !existing.includes(`<loc>${e.loc}</loc>`))
+  const missingHubs = hubEntries
+    .filter((e) => !xml.includes(`<loc>${e.loc}</loc>`))
     .map(
       (e) => `  <url>
     <loc>${e.loc}</loc>
@@ -675,12 +746,38 @@ function updateSitemapWithKnowledgeUrls(published: KnowledgeArticle[]): void {
   </url>`
     );
 
-  if (additions.length === 0) return;
-  const updated = existing.replace(
-    '</urlset>',
-    `${additions.join('\n')}\n</urlset>`
-  );
-  fs.writeFileSync(sitemapPath, updated, 'utf-8');
+  // 3. Build current managed article block (omitting any loc already authored outside the block)
+  const articleEntries: Array<{ loc: string; vi: string; en: string }> = [];
+  for (const article of published) {
+    const vi = `https://hailamec.com/vi/knowledge/${article.slug}/`;
+    const en = `https://hailamec.com/en/knowledge/${article.slug}/`;
+    if (!xml.includes(`<loc>${vi}</loc>`)) articleEntries.push({ loc: vi, vi, en });
+    if (!xml.includes(`<loc>${en}</loc>`)) articleEntries.push({ loc: en, vi, en });
+  }
+
+  const managedBlock =
+    articleEntries.length > 0
+      ? [
+          `  ${SITEMAP_MANAGED_START}`,
+          ...articleEntries.map(
+            (e) => `  <url>
+    <loc>${e.loc}</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="${e.vi}" />
+    <xhtml:link rel="alternate" hreflang="en" href="${e.en}" />
+  </url>`
+          ),
+          `  ${SITEMAP_MANAGED_END}`,
+        ].join('\n')
+      : '';
+
+  const insertParts = [...missingHubs, ...(managedBlock ? [managedBlock] : [])];
+  const normalizedBase = xml.replace(/\s*<\/urlset>\s*$/, '\n</urlset>\n');
+  const finalXml =
+    insertParts.length > 0
+      ? normalizedBase.replace('</urlset>', `${insertParts.join('\n')}\n</urlset>`)
+      : normalizedBase;
+
+  fs.writeFileSync(sitemapPath, finalXml, 'utf-8');
 }
 
 function runCli(): void {
@@ -690,19 +787,21 @@ function runCli(): void {
     process.exit(1);
   }
 
+  const publishedStandalone = getPublishedStandaloneArticles();
+  const { removedFiles, removedUrls } = cleanupObsoleteKnowledgeArticlePages(publishedStandalone);
+
   writeOut('vi/knowledge/index.html', buildHubPageHtml('vi'));
   writeOut('en/knowledge/index.html', buildHubPageHtml('en'));
 
-  const publishedStandalone = getPublishedStandaloneArticles();
   for (const article of publishedStandalone) {
     writeOut(`vi/knowledge/${article.slug}/index.html`, buildArticleDetailHtml(article, 'vi'));
     writeOut(`en/knowledge/${article.slug}/index.html`, buildArticleDetailHtml(article, 'en'));
   }
 
-  updateSitemapWithKnowledgeUrls(publishedStandalone);
+  reconcileSitemapWithKnowledgeUrls(publishedStandalone, ROOT, removedUrls);
 
   console.log(
-    `Generated 2 Knowledge Hub pages + ${publishedStandalone.length * 2} standalone article detail pages + verified public/sitemap.xml`
+    `Generated 2 Knowledge Hub pages + ${publishedStandalone.length * 2} standalone article detail pages + removed ${removedFiles.length} obsolete generated page(s) + reconciled public/sitemap.xml`
   );
 }
 

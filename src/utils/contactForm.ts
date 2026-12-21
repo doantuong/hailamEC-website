@@ -65,6 +65,427 @@ export const RFQ_GMAIL_URL_THRESHOLD = 3500;
  */
 export const RFQ_SUBJECT_MAX_LENGTH = 180;
 
+export type RfqQueryService =
+  | 'engineering-outsourcing'
+  | 'instrumentation-control'
+  | 'industrial-automation'
+  | 'industrial-electrical'
+  | 'environmental-monitoring'
+  | 'commissioning-troubleshooting';
+export type RfqIntent = 'quote' | 'sample' | 'consultation';
+
+export interface RfqQueryPrefill {
+  serviceKey: RfqQueryService;
+  serviceOptionValue: string;
+  intent: RfqIntent | null;
+  messageTemplate: string | null;
+}
+
+export const ALLOWED_RFQ_SERVICE_MAP: Readonly<Record<RfqQueryService, string>> = {
+  'engineering-outsourcing': 'Global Remote Engineering / BIM',
+  'instrumentation-control': 'Instrumentation & Control',
+  'industrial-automation': 'PLC / SCADA Programming',
+  'industrial-electrical': 'Industrial Electrical Engineering',
+  'environmental-monitoring': 'Environmental Monitoring (CEMS/WQMS)',
+  'commissioning-troubleshooting': 'Commissioning & Troubleshooting',
+};
+
+const ALLOWED_RFQ_INTENTS = new Set<RfqIntent>(['quote', 'sample', 'consultation']);
+
+/**
+ * Existing engineering-outsourcing templates preserved verbatim from Phase 10A.1.
+ */
+export const RFQ_PREFILL_TEMPLATES: Readonly<
+  Record<RfqIntent, Readonly<Record<RfqLang, string>>>
+> = {
+  quote: {
+    vi: [
+      'Tôi muốn nhận báo giá dịch vụ thuê ngoài kỹ thuật.',
+      '',
+      'Phạm vi công việc:',
+      'Danh mục hồ sơ cần thực hiện:',
+      'Khối lượng dự kiến:',
+      'Thời gian mong muốn:',
+    ].join('\n'),
+    en: [
+      'I would like to request a quotation for engineering outsourcing services.',
+      '',
+      'Scope of work:',
+      'Required deliverables:',
+      'Estimated workload:',
+      'Preferred schedule:',
+    ].join('\n'),
+  },
+  sample: {
+    vi: [
+      'Tôi muốn tham khảo hồ sơ kỹ thuật mẫu của HAILAM E&C.',
+      '',
+      'Loại hồ sơ quan tâm:',
+      'Yêu cầu cụ thể:',
+    ].join('\n'),
+    en: [
+      'I would like to request a sample engineering document from HAILAM E&C.',
+      '',
+      'Document type of interest:',
+      'Specific requirements:',
+    ].join('\n'),
+  },
+  consultation: {
+    vi: [
+      'Tôi muốn trao đổi với HAILAM E&C về nhu cầu hỗ trợ kỹ thuật cho dự án của mình.',
+      '',
+      'Nội dung cần hỗ trợ:',
+    ].join('\n'),
+    en: [
+      'I would like to discuss engineering support for my project with HAILAM E&C.',
+      '',
+      'Support required:',
+    ].join('\n'),
+  },
+};
+
+export const RFQ_SERVICE_PREFILL_TEMPLATES: Readonly<
+  Record<RfqQueryService, Readonly<Record<RfqIntent, Readonly<Record<RfqLang, string>>>>>
+> = {
+  'engineering-outsourcing': RFQ_PREFILL_TEMPLATES,
+  'instrumentation-control': {
+    quote: {
+      vi: [
+        'Tôi muốn nhận báo giá dịch vụ kỹ thuật Đo lường & Điều khiển (I&C).',
+        '',
+        'Phạm vi công việc / thiết bị đo:',
+        'Số lượng tag hoặc I/O dự kiến:',
+        'Danh mục hồ sơ cần lập (Index, Datasheet, I/O, Loop, Hook-up...):',
+        'Thời gian mong muốn:',
+      ].join('\n'),
+      en: [
+        'I would like to request a quotation for Instrumentation & Control (I&C) engineering.',
+        '',
+        'Scope of work / field instruments:',
+        'Estimated tag or I/O count:',
+        'Required deliverables (Index, Datasheet, I/O, Loop, Hook-up...):',
+        'Preferred schedule:',
+      ].join('\n'),
+    },
+    sample: {
+      vi: [
+        'Tôi muốn tham khảo hồ sơ kỹ thuật I&C mẫu của HAILAM E&C.',
+        '',
+        'Loại hồ sơ quan tâm (Instrument Index, Datasheet, Loop Diagram...):',
+        'Yêu cầu cụ thể:',
+      ].join('\n'),
+      en: [
+        'I would like to request sample I&C engineering documentation from HAILAM E&C.',
+        '',
+        'Document type of interest (Instrument Index, Datasheet, Loop Diagram...):',
+        'Specific requirements:',
+      ].join('\n'),
+    },
+    consultation: {
+      vi: [
+        'Tôi muốn trao đổi với HAILAM E&C về yêu cầu kỹ thuật đo lường & điều khiển (I&C).',
+        '',
+        'Tình trạng hồ sơ hiện có (P&ID / thông số công nghệ):',
+        'Nội dung cần tư vấn:',
+      ].join('\n'),
+      en: [
+        'I would like to discuss Instrumentation & Control (I&C) requirements with HAILAM E&C.',
+        '',
+        'Available inputs (P&ID / process data):',
+        'Support required:',
+      ].join('\n'),
+    },
+  },
+  'industrial-automation': {
+    quote: {
+      vi: [
+        'Tôi muốn nhận báo giá dịch vụ tự động hóa PLC / HMI / SCADA.',
+        '',
+        'Nền tảng PLC/HMI/SCADA dự kiến:',
+        'Số lượng điểm I/O và thiết bị truyền thông (VFD, đồng hồ...):',
+        'Danh mục hồ sơ & phạm vi (lập trình, SCADA, FDS, FAT/SAT):',
+        'Thời gian mong muốn:',
+      ].join('\n'),
+      en: [
+        'I would like to request a quotation for PLC / HMI / SCADA automation engineering.',
+        '',
+        'Target PLC/HMI/SCADA platform:',
+        'Estimated I/O count and networked devices (VFDs, meters...):',
+        'Required deliverables & scope (coding, SCADA, FDS, FAT/SAT):',
+        'Preferred schedule:',
+      ].join('\n'),
+    },
+    sample: {
+      vi: [
+        'Tôi muốn tham khảo hồ sơ kỹ thuật tự động hóa mẫu của HAILAM E&C.',
+        '',
+        'Loại hồ sơ quan tâm (FDS, Tag Database, Register Map, FAT/SAT...):',
+        'Yêu cầu cụ thể:',
+      ].join('\n'),
+      en: [
+        'I would like to request sample automation engineering documentation from HAILAM E&C.',
+        '',
+        'Document type of interest (FDS, Tag Database, Register Map, FAT/SAT...):',
+        'Specific requirements:',
+      ].join('\n'),
+    },
+    consultation: {
+      vi: [
+        'Tôi muốn trao đổi với HAILAM E&C về giải pháp PLC, HMI, SCADA hoặc nâng cấp hệ thống.',
+        '',
+        'Hiện trạng hệ thống / giao thức truyền thông:',
+        'Nội dung cần hỗ trợ:',
+      ].join('\n'),
+      en: [
+        'I would like to discuss PLC, HMI, SCADA or modernization support with HAILAM E&C.',
+        '',
+        'Current system / communication protocols:',
+        'Support required:',
+      ].join('\n'),
+    },
+  },
+  'industrial-electrical': {
+    quote: {
+      vi: [
+        'Tôi muốn nhận báo giá dịch vụ kỹ thuật điện công nghiệp.',
+        '',
+        'Phạm vi hệ thống / tủ điện (MDB, DB, MCC, động cơ, tuyến cáp):',
+        'Số lượng lộ tải hoặc thiết bị chính dự kiến:',
+        'Danh mục hồ sơ cần thực hiện (Load List, SLD, Panel GA, Cable Schedule, BOM):',
+        'Thời gian mong muốn:',
+      ].join('\n'),
+      en: [
+        'I would like to request a quotation for Industrial Electrical Engineering.',
+        '',
+        'System / panel scope (MDB, DB, MCC, motor feeders, cable routes):',
+        'Estimated feeder or equipment quantity:',
+        'Required deliverables (Load List, SLD, Panel GA, Cable Schedule, BOM):',
+        'Preferred schedule:',
+      ].join('\n'),
+    },
+    sample: {
+      vi: [
+        'Tôi muốn tham khảo hồ sơ kỹ thuật điện mẫu của HAILAM E&C.',
+        '',
+        'Loại hồ sơ quan tâm (SLD, Load List, Panel Schedule, Cable Schedule...):',
+        'Yêu cầu cụ thể:',
+      ].join('\n'),
+      en: [
+        'I would like to request sample electrical engineering documentation from HAILAM E&C.',
+        '',
+        'Document type of interest (SLD, Load List, Panel Schedule, Cable Schedule...):',
+        'Specific requirements:',
+      ].join('\n'),
+    },
+    consultation: {
+      vi: [
+        'Tôi muốn trao đổi với HAILAM E&C về nhu cầu thiết kế điện công nghiệp / tủ điện.',
+        '',
+        'Thông tin tải / nguồn điện hiện có:',
+        'Nội dung cần tư vấn:',
+      ].join('\n'),
+      en: [
+        'I would like to discuss industrial electrical or panel engineering with HAILAM E&C.',
+        '',
+        'Available load / supply information:',
+        'Support required:',
+      ].join('\n'),
+    },
+  },
+  'environmental-monitoring': {
+    quote: {
+      vi: [
+        'Tôi muốn nhận báo giá hỗ trợ kỹ thuật hệ thống quan trắc môi trường (CEMS/WQMS).',
+        '',
+        'Loại trạm (CEMS khí thải / WQMS nước thải):',
+        'Danh sách thiết bị phân tích, thông số và số lượng kênh:',
+        'Phạm vi cần hỗ trợ (cấu hình Data Logger, truyền dữ liệu, SCADA, kiểm tra, đào tạo):',
+        'Thời gian mong muốn:',
+      ].join('\n'),
+      en: [
+        'I would like to request a quotation for CEMS / WQMS monitoring engineering support.',
+        '',
+        'Station type (CEMS emissions / WQMS water quality):',
+        'Analyzers, monitored parameters and channel count:',
+        'Required scope (Data Logger config, transmission, SCADA, testing, training):',
+        'Preferred schedule:',
+      ].join('\n'),
+    },
+    sample: {
+      vi: [
+        'Tôi muốn tham khảo tài liệu mẫu hệ thống quan trắc CEMS/WQMS của HAILAM E&C.',
+        '',
+        'Loại hồ sơ quan tâm (Kiến trúc trạm, Data Register Map, Checklist bảo trì...):',
+        'Yêu cầu cụ thể:',
+      ].join('\n'),
+      en: [
+        'I would like to request sample CEMS / WQMS documentation from HAILAM E&C.',
+        '',
+        'Document type of interest (Architecture, Data Register Map, Maintenance Checklist...):',
+        'Specific requirements:',
+      ].join('\n'),
+    },
+    consultation: {
+      vi: [
+        'Tôi muốn trao đổi với HAILAM E&C về cấu hình Data Logger, truyền dữ liệu hoặc vận hành trạm CEMS/WQMS.',
+        '',
+        'Hiện trạng thiết bị phân tích / Data Logger:',
+        'Nội dung cần hỗ trợ:',
+      ].join('\n'),
+      en: [
+        'I would like to discuss Data Logger config, data transmission or CEMS/WQMS support with HAILAM E&C.',
+        '',
+        'Current analyzers / Data Logger status:',
+        'Support required:',
+      ].join('\n'),
+    },
+  },
+  'commissioning-troubleshooting': {
+    quote: {
+      vi: [
+        'Tôi muốn nhận báo giá hỗ trợ chạy thử, kiểm tra hoặc xử lý sự cố công nghiệp.',
+        '',
+        'Phạm vi hệ thống / thiết bị cần kiểm tra:',
+        'Số lượng vòng đo / kênh I/O hoặc mô tả hạng mục FAT/SAT:',
+        'Hình thức hỗ trợ (từ xa / tại công trường theo lịch) & hồ sơ bàn giao:',
+        'Thời gian dự kiến:',
+      ].join('\n'),
+      en: [
+        'I would like to request a quotation for commissioning or troubleshooting support.',
+        '',
+        'System / equipment scope:',
+        'Estimated loop / I/O count or FAT/SAT activities:',
+        'Support mode (remote / scheduled onsite) & required records:',
+        'Target schedule:',
+      ].join('\n'),
+    },
+    sample: {
+      vi: [
+        'Tôi muốn tham khảo biểu mẫu chạy thử & kiểm tra mẫu của HAILAM E&C.',
+        '',
+        'Loại biểu mẫu quan tâm (Loop Check Sheet, I/O Record, FAT/SAT Protocol, Punch List...):',
+        'Yêu cầu cụ thể:',
+      ].join('\n'),
+      en: [
+        'I would like to request sample commissioning templates from HAILAM E&C.',
+        '',
+        'Template of interest (Loop Check Sheet, I/O Record, FAT/SAT Protocol, Punch List...):',
+        'Specific requirements:',
+      ].join('\n'),
+    },
+    consultation: {
+      vi: [
+        'Tôi muốn trao đổi với HAILAM E&C về kế hoạch chạy thử hoặc chẩn đoán sự cố hệ thống.',
+        '',
+        'Hiện tượng lỗi / thiết bị liên quan (không gửi thông tin nhạy cảm chưa được phép):',
+        'Nội dung cần hỗ trợ:',
+      ].join('\n'),
+      en: [
+        'I would like to discuss commissioning or troubleshooting assistance with HAILAM E&C.',
+        '',
+        'Observed symptoms / affected equipment:',
+        'Support required:',
+      ].join('\n'),
+    },
+  },
+};
+
+const ALL_NORMALIZED_TEMPLATES = new Set<string>(
+  Object.values(RFQ_SERVICE_PREFILL_TEMPLATES).flatMap((byIntent) =>
+    Object.values(byIntent).flatMap((byLang) => [
+      byLang.vi.replace(/\r\n?/g, '\n').trim(),
+      byLang.en.replace(/\r\n?/g, '\n').trim(),
+    ])
+  )
+);
+
+export function isUntouchedRfqTemplate(message: string): boolean {
+  const normalized = sanitizeMultiline(message);
+  if (!normalized) return false;
+  return ALL_NORMALIZED_TEMPLATES.has(normalized);
+}
+
+/**
+ * Strictly parses URL query parameters using URLSearchParams and explicit allowlists.
+ * Ignores unrecognized, empty, or duplicated parameters safely.
+ */
+export function resolveRfqQueryPrefill(
+  search: string,
+  lang: RfqLang
+): RfqQueryPrefill | null {
+  if (!search || search === '?') return null;
+  let params: URLSearchParams;
+  try {
+    params = new URLSearchParams(search);
+  } catch {
+    return null;
+  }
+
+  const serviceValues = params.getAll('service').map((v) => v.trim());
+  if (serviceValues.length !== 1) return null;
+  const rawService = serviceValues[0];
+  if (!Object.prototype.hasOwnProperty.call(ALLOWED_RFQ_SERVICE_MAP, rawService)) {
+    return null;
+  }
+
+  const serviceKey = rawService as RfqQueryService;
+  const serviceOptionValue = ALLOWED_RFQ_SERVICE_MAP[serviceKey];
+
+  const intentValues = params.getAll('intent').map((v) => v.trim());
+  let intent: RfqIntent | null = null;
+  let messageTemplate: string | null = null;
+  if (intentValues.length === 1 && ALLOWED_RFQ_INTENTS.has(intentValues[0] as RfqIntent)) {
+    intent = intentValues[0] as RfqIntent;
+    messageTemplate = RFQ_SERVICE_PREFILL_TEMPLATES[serviceKey][intent][lang];
+  }
+
+  return {
+    serviceKey,
+    serviceOptionValue,
+    intent,
+    messageTemplate,
+  };
+}
+
+/**
+ * Idempotently prefills empty RFQ service and message fields from allowlisted query params.
+ * Never overwrites visitor-entered or browser-restored values and emits no analytics events.
+ */
+export function applyRfqQueryPrefill(
+  form: HTMLFormElement,
+  lang: RfqLang,
+  search: string = typeof window !== 'undefined' ? window.location.search : ''
+): boolean {
+  if (form.getAttribute('data-rfq-prefill-applied') === 'true') return false;
+  const prefill = resolveRfqQueryPrefill(search, lang);
+  form.setAttribute('data-rfq-prefill-applied', 'true');
+  if (!prefill) return false;
+
+  let changed = false;
+  const serviceControl = form.elements.namedItem('service');
+  if (serviceControl instanceof HTMLSelectElement && serviceControl.value.trim() === '') {
+    const hasOption = Array.from(serviceControl.options).some(
+      (opt) => opt.value === prefill.serviceOptionValue
+    );
+    if (hasOption) {
+      serviceControl.value = prefill.serviceOptionValue;
+      changed = true;
+    }
+  }
+
+  const messageControl = form.elements.namedItem('message');
+  if (
+    prefill.messageTemplate &&
+    messageControl instanceof HTMLTextAreaElement &&
+    messageControl.value.trim() === ''
+  ) {
+    messageControl.value = prefill.messageTemplate;
+    changed = true;
+  }
+
+  return changed;
+}
+
 const STRINGS = {
   vi: {
     defaultLocation: 'Chưa cung cấp',
@@ -88,6 +509,8 @@ const STRINGS = {
       emailInvalid: 'Địa chỉ email chưa đúng định dạng (ví dụ: ten@congty.com).',
       serviceRequired: 'Vui lòng chọn dịch vụ cần tư vấn.',
       messageRequired: 'Vui lòng nhập nội dung yêu cầu kỹ thuật.',
+      messageIncompleteTemplate:
+        'Vui lòng bổ sung thông tin cụ thể cho yêu cầu kỹ thuật trước khi tạo email.',
     },
   },
   en: {
@@ -112,6 +535,8 @@ const STRINGS = {
       emailInvalid: 'Please enter a valid email address (e.g., name@company.com).',
       serviceRequired: 'Please select a required service.',
       messageRequired: 'Please enter your technical requirements.',
+      messageIncompleteTemplate:
+        'Please add specific project details to your enquiry before preparing the email.',
     },
   },
 } as const;
@@ -215,6 +640,8 @@ export function validateRfqInput(
 
   if (!sanitized.message) {
     errors.message = t.messageRequired;
+  } else if (isUntouchedRfqTemplate(sanitized.message)) {
+    errors.message = t.messageIncompleteTemplate;
   }
 
   return {
@@ -906,7 +1333,10 @@ export function initContactForm(explicitLang?: RfqLang): void {
       { signal }
     );
 
-    // 5. Initialize clean baseline fallback state, enable form, hide static fallback
+    // 5. Apply allowlisted query-parameter prefill only to empty fields (no analytics events)
+    applyRfqQueryPrefill(form, lang);
+
+    // 6. Initialize clean baseline fallback state, enable form, hide static fallback
     invalidateRfqDraft();
     form.noValidate = true;
     fieldsetEl.disabled = false;

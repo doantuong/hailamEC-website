@@ -4,17 +4,67 @@ import { defineConfig, loadEnv } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 
+const GENERATED_ARTICLE_MARKER = '<!-- hailam-generated:knowledge-article -->';
+
+function loadPublishedKnowledgeSlugs(): Set<string> | null {
+  const catalogPath = path.resolve(__dirname, 'src/knowledge/generated-video-catalog.ts');
+  if (!fs.existsSync(catalogPath)) return null;
+  const source = fs.readFileSync(catalogPath, 'utf-8');
+  const marker = 'export const PUBLISHED_VIDEO_CATALOG: readonly KnowledgeArticle[] = ';
+  const idx = source.indexOf(marker);
+  if (idx === -1) return null;
+  const jsonText = source.slice(idx + marker.length).trim().replace(/;\s*$/, '');
+  try {
+    const entries = JSON.parse(jsonText) as Array<{ slug?: string; publicationStatus?: string }>;
+    return new Set(
+      entries
+        .filter((e) => e && typeof e.slug === 'string' && (!e.publicationStatus || e.publicationStatus === 'published'))
+        .map((e) => e.slug as string)
+    );
+  } catch {
+    return null;
+  }
+}
+
+function isGeneratorOwnedArticleHtml(html: string): boolean {
+  if (html.includes(GENERATED_ARTICLE_MARKER)) return true;
+  return (
+    html.includes('<script type="module" src="/src/knowledge-entry.tsx"></script>') &&
+    html.includes('class="knowledge-article-prose mx-auto rounded-md border border-slate-200 bg-white') &&
+    html.includes('aria-label="Breadcrumb"')
+  );
+}
+
 function discoverKnowledgeDetailInputs(): Record<string, string> {
   const inputs: Record<string, string> = {};
+  const publishedSlugs = loadPublishedKnowledgeSlugs();
   for (const lang of ['vi', 'en'] as const) {
     const dir = path.resolve(__dirname, lang, 'knowledge');
     if (!fs.existsSync(dir)) continue;
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       if (!entry.isDirectory()) continue;
       const htmlPath = path.join(dir, entry.name, 'index.html');
-      if (fs.existsSync(htmlPath)) {
-        inputs[`${lang}Knowledge_${entry.name}`] = htmlPath;
+      if (!fs.existsSync(htmlPath)) continue;
+      const html = fs.readFileSync(htmlPath, 'utf-8');
+      if (publishedSlugs && isGeneratorOwnedArticleHtml(html) && !publishedSlugs.has(entry.name)) {
+        continue;
       }
+      inputs[`${lang}Knowledge_${entry.name}`] = htmlPath;
+    }
+  }
+  return inputs;
+}
+
+function discoverServiceInputs(): Record<string, string> {
+  const inputs: Record<string, string> = {};
+  for (const lang of ['vi', 'en'] as const) {
+    const dir = path.resolve(__dirname, lang, 'services');
+    if (!fs.existsSync(dir)) continue;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const htmlPath = path.join(dir, entry.name, 'index.html');
+      if (!fs.existsSync(htmlPath)) continue;
+      inputs[`${lang}Service_${entry.name}`] = htmlPath;
     }
   }
   return inputs;
@@ -100,6 +150,7 @@ export default defineConfig(({ mode }) => {
             enLoop420: path.resolve(__dirname, 'en/tools/4-20ma-loop-scaling/index.html'),
             viKnowledge: path.resolve(__dirname, 'vi/knowledge/index.html'),
             enKnowledge: path.resolve(__dirname, 'en/knowledge/index.html'),
+            ...discoverServiceInputs(),
             ...discoverKnowledgeDetailInputs(),
           }
         }

@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+:root {
+  --hl-graphite: #101B1A;
+  --hl-forest: #124E40;
+  --hl-green: #087F65;
+  --hl-mint: #55E6C1;
+  --hl-light: #F5F8F7;
+  --hl-white: #FFFFFF;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--hl-light);
+  color: #172322;
+}
+
+.svc-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.svc-grid-surface {
+  background-image:
+    linear-gradient(to right, rgba(85, 230, 193, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(85, 230, 193, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.svc-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(16, 27, 26, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 27, 26, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.svc-balance {
+  text-wrap: balance;
+}
+
+.svc-faq-item summary {
+  list-style: none;
+}
+
+.svc-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.svc-faq-chevron {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.svc-faq-item[open] .svc-faq-chevron {
+  transform: rotate(180deg);
+}
+
+.svc-dialog-open {
+  overflow: hidden;
+}
+
+.svc-diagram-dialog {
+  width: min(96vw, 1200px);
+  max-width: 96vw;
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(85, 230, 193, 0.35);
+  border-radius: 0.5rem;
+  background-color: #0C1514;
+  color: #F5F8F7;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+
+.svc-diagram-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.svc-diagram-dialog::backdrop {
+  background: rgba(6, 12, 11, 0.84);
+  backdrop-filter: blur(2px);
+}
+
+.svc-diagram-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(85, 230, 193, 0.2);
+  background-color: #101B1A;
+}
+
+.svc-diagram-dialog-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #F5F8F7;
+}
+
+.svc-diagram-dialog-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.875rem;
+  border: 1px solid rgba(85, 230, 193, 0.45);
+  border-radius: 0.375rem;
+  background-color: #124E40;
+  color: #FFFFFF;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.svc-diagram-dialog-close:hover {
+  background-color: #087F65;
+}
+
+.svc-diagram-dialog-close:focus-visible {
+  outline: 2px solid #55E6C1;
+  outline-offset: 2px;
+}
+
+.svc-diagram-dialog-body {
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.75rem 1rem 1rem;
+  flex: 1 1 auto;
+}
+
+.svc-diagram-dialog-hint {
+  margin: 0 0 0.625rem;
+  font-size: 0.75rem;
+  color: #94A3B8;
+}
+
+@media (min-width: 1024px) {
+  .svc-diagram-dialog-hint {
+    display: none;
+  }
+}
+
+.svc-diagram-dialog-canvas {
+  display: block;
+}
+
+.svc-diagram-dialog-canvas svg {
+  width: 100%;
+  min-width: 820px;
+  max-width: 1140px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+@media (min-width: 960px) {
+  .svc-diagram-dialog-canvas svg {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-faq-chevron,
+  .svc-interactive {
+    transition: none !important;
+    animation: none !important;
+  }
+}
