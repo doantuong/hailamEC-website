@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #F5F8F7;
+  color: #172322;
+}
+
+.knowledge-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.knowledge-article-prose {
+  max-width: 780px;
+}
+
+.knowledge-article-prose h2 {
+  scroll-margin-top: 24px;
+}
+
+.knowledge-article-prose h3 {
+  scroll-margin-top: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knowledge-card,
+  .knowledge-interactive {
+    transition: none !important;
+    animation: none !important;
+  }
+}

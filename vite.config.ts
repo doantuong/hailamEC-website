@@ -1,7 +1,24 @@
+import fs from 'fs';
 import path from 'path';
 import { defineConfig, loadEnv } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+
+function discoverKnowledgeDetailInputs(): Record<string, string> {
+  const inputs: Record<string, string> = {};
+  for (const lang of ['vi', 'en'] as const) {
+    const dir = path.resolve(__dirname, lang, 'knowledge');
+    if (!fs.existsSync(dir)) continue;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const htmlPath = path.join(dir, entry.name, 'index.html');
+      if (fs.existsSync(htmlPath)) {
+        inputs[`${lang}Knowledge_${entry.name}`] = htmlPath;
+      }
+    }
+  }
+  return inputs;
+}
 
 function getAllowedHosts(env: Record<string, string>): string[] | undefined {
     const hosts = new Set<string>();
@@ -68,7 +85,22 @@ export default defineConfig(({ mode }) => {
             main: path.resolve(__dirname, 'index.html'),
             vi: path.resolve(__dirname, 'vi/index.html'),
             en: path.resolve(__dirname, 'en/index.html'),
-            tools: path.resolve(__dirname, 'tools.html')
+            tools: path.resolve(__dirname, 'tools.html'),
+            viTools: path.resolve(__dirname, 'vi/tools/index.html'),
+            enTools: path.resolve(__dirname, 'en/tools/index.html'),
+            viVoltageDrop: path.resolve(__dirname, 'vi/tools/voltage-drop/index.html'),
+            enVoltageDrop: path.resolve(__dirname, 'en/tools/voltage-drop/index.html'),
+            viPlcScaling: path.resolve(__dirname, 'vi/tools/plc-analog-scaling/index.html'),
+            enPlcScaling: path.resolve(__dirname, 'en/tools/plc-analog-scaling/index.html'),
+            viMotorCurrent: path.resolve(__dirname, 'vi/tools/motor-rated-current/index.html'),
+            enMotorCurrent: path.resolve(__dirname, 'en/tools/motor-rated-current/index.html'),
+            viPlcIo: path.resolve(__dirname, 'vi/tools/plc-io-estimator/index.html'),
+            enPlcIo: path.resolve(__dirname, 'en/tools/plc-io-estimator/index.html'),
+            viLoop420: path.resolve(__dirname, 'vi/tools/4-20ma-loop-scaling/index.html'),
+            enLoop420: path.resolve(__dirname, 'en/tools/4-20ma-loop-scaling/index.html'),
+            viKnowledge: path.resolve(__dirname, 'vi/knowledge/index.html'),
+            enKnowledge: path.resolve(__dirname, 'en/knowledge/index.html'),
+            ...discoverKnowledgeDetailInputs(),
           }
         }
       }

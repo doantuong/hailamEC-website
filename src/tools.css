@@ -1,0 +1,618 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+@media screen {
+  .calc-print-sheet {
+    display: none !important;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 12mm 13mm 12mm 13mm;
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 7.5pt;
+    color: #52615E;
+  }
+}
+
+@media print {
+  .print\:hidden,
+  .calc-screen-only,
+  #hailamec-floating-contact-root,
+  #hailam-consent-root,
+  body > div > header,
+  body > div > main > div.mb-6 {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #172322 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+    font-size: 9pt;
+    line-height: 1.38;
+  }
+
+  body > div,
+  body > div > main,
+  #react-calculators-root {
+    display: block !important;
+    background: #FFFFFF !important;
+    max-width: none !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .calc-print-sheet {
+    display: block !important;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+    color: #172322;
+    font-size: 9pt;
+    line-height: 1.38;
+  }
+
+  .calc-print-sheet *,
+  .calc-print-sheet *::before,
+  .calc-print-sheet *::after {
+    box-sizing: border-box;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .pcs-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pcs-strong {
+    font-weight: 700;
+  }
+
+  .pcs-nowrap {
+    white-space: nowrap;
+  }
+
+  .pcs-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* HEADER */
+  .pcs-header {
+    border-bottom: 2pt solid #124E40;
+    padding-bottom: 3.5mm;
+    margin-bottom: 4.5mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .pcs-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5mm;
+    margin-bottom: 3mm;
+  }
+
+  .pcs-brand {
+    display: flex;
+    align-items: center;
+    gap: 3.5mm;
+    min-width: 0;
+  }
+
+  .pcs-logo {
+    height: 12.5mm;
+    width: auto;
+    max-width: 24mm;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .pcs-brand-text {
+    min-width: 0;
+    border-left: 0.75pt solid #CBD8D2;
+    padding-left: 3mm;
+  }
+
+  .pcs-company-legal {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #124E40;
+    letter-spacing: 0.03em;
+    line-height: 1.25;
+  }
+
+  .pcs-company-short {
+    font-size: 8pt;
+    font-weight: 600;
+    color: #172322;
+    margin-top: 0.4mm;
+  }
+
+  .pcs-discipline {
+    font-size: 8pt;
+    color: #41514E;
+    margin-top: 0.4mm;
+  }
+
+  .pcs-title-block {
+    text-align: right;
+    min-width: 0;
+    max-width: 52%;
+  }
+
+  .pcs-doc-title {
+    font-size: 13.5pt;
+    font-weight: 800;
+    color: #172322;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+  }
+
+  .pcs-calc-title {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #124E40;
+    margin-top: 1mm;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+  }
+
+  .pcs-meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.2pt;
+    border: 0.75pt solid #CBD8D2;
+  }
+
+  .pcs-meta-table th,
+  .pcs-meta-table td {
+    border: 0.6pt solid #CBD8D2;
+    padding: 1.4mm 2.2mm;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .pcs-meta-table th {
+    width: 19%;
+    background: #F5F8F7;
+    color: #172322;
+    font-weight: 600;
+  }
+
+  .pcs-meta-table td {
+    width: 31%;
+    color: #172322;
+  }
+
+  .pcs-meta-footnote {
+    font-size: 7.4pt;
+    color: #52615E;
+    margin-top: 1.2mm;
+    font-style: italic;
+  }
+
+  /* SECTIONS */
+  .pcs-section {
+    margin-bottom: 4.5mm;
+  }
+
+  .pcs-section-heading {
+    font-size: 9.2pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #124E40;
+    border-bottom: 1.25pt solid #124E40;
+    padding-bottom: 1mm;
+    margin: 0 0 2.4mm 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .pcs-sub-heading {
+    font-size: 8.8pt;
+    font-weight: 700;
+    color: #172322;
+    border-bottom: 0.9pt solid #CBD8D2;
+    padding-bottom: 0.9mm;
+    margin: 0 0 2mm 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* TABLES */
+  .pcs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.8pt;
+    border: 0.75pt solid #CBD8D2;
+  }
+
+  .pcs-table thead {
+    display: table-header-group;
+  }
+
+  .pcs-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .pcs-table th,
+  .pcs-table td {
+    border: 0.6pt solid #CBD8D2;
+    padding: 1.6mm 2.4mm;
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+
+  .pcs-table thead th {
+    background: #F5F8F7;
+    color: #172322;
+    font-weight: 700;
+    text-align: left;
+    border-bottom: 1pt solid #124E40;
+  }
+
+  .pcs-result-table thead th {
+    border-bottom: 1.5pt solid #124E40;
+    color: #124E40;
+  }
+
+  .pcs-result-table tbody td {
+    padding: 2mm 2.4mm;
+  }
+
+  .pcs-col-no {
+    width: 9%;
+    text-align: center !important;
+  }
+
+  .pcs-col-param {
+    width: 51%;
+    text-align: left !important;
+  }
+
+  .pcs-col-value {
+    width: 24%;
+    text-align: right !important;
+  }
+
+  .pcs-col-unit {
+    width: 16%;
+    text-align: left !important;
+  }
+
+  .pcs-col-io-type {
+    width: 14%;
+  }
+
+  .pcs-col-num {
+    width: 17.2%;
+    text-align: right !important;
+  }
+
+  .pcs-col-band {
+    width: 27%;
+  }
+
+  .pcs-col-active {
+    width: 19%;
+    text-align: center !important;
+  }
+
+  .pcs-primary-row td {
+    background: #F5F8F7;
+    border-top: 1.1pt solid #124E40;
+    border-bottom: 1.1pt solid #124E40;
+    font-weight: 700;
+  }
+
+  .pcs-primary-value {
+    color: #124E40;
+    font-size: 10.2pt;
+    font-weight: 800;
+  }
+
+  .pcs-text-result-value {
+    color: #124E40;
+    font-size: 8.6pt;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .pcs-inline-status {
+    font-size: 7.9pt;
+    font-weight: 600;
+    margin-top: 0.7mm;
+    line-height: 1.25;
+  }
+
+  .pcs-tone-nominal {
+    color: #087F65;
+  }
+
+  .pcs-tone-caution {
+    color: #172322;
+  }
+
+  .pcs-tone-warning {
+    color: #172322;
+    font-weight: 700;
+  }
+
+  /* METHOD / FORMULA */
+  .pcs-formula-box {
+    background: #F5F8F7;
+    border: 0.75pt solid #CBD8D2;
+    border-left: 3pt solid #124E40;
+    padding: 2mm 3mm;
+    margin-bottom: 2mm;
+  }
+
+  .pcs-formula-expr {
+    font-size: 9pt;
+    font-weight: 700;
+    color: #124E40;
+    overflow-wrap: break-word;
+  }
+
+  .pcs-body-text {
+    font-size: 8.8pt;
+    margin: 0 0 1.4mm 0;
+    color: #172322;
+    overflow-wrap: break-word;
+  }
+
+  .pcs-example-text {
+    font-size: 8.1pt;
+    color: #41514E;
+    margin: 0;
+    padding-top: 1.2mm;
+    border-top: 0.5pt dashed #CBD8D2;
+    overflow-wrap: break-word;
+  }
+
+  /* ALERTS & STATUS STRIPS */
+  .pcs-alert-box,
+  .pcs-status-strip {
+    margin-top: 2.5mm;
+    padding: 2.2mm 3mm;
+    border: 0.9pt solid #172322;
+    border-left: 3pt solid #172322;
+    font-size: 8.4pt;
+    line-height: 1.35;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .pcs-alert-nominal {
+    border-color: #CBD8D2;
+    border-left: 3pt solid #124E40;
+    background: #F5F8F7;
+  }
+
+  .pcs-alert-caution {
+    border-color: #172322;
+    border-left: 3pt solid #172322;
+    background: #F5F8F7;
+  }
+
+  .pcs-alert-warning {
+    border-color: #172322;
+    border-left: 3.5pt solid #172322;
+    background: #F5F8F7;
+  }
+
+  .pcs-alert-title {
+    font-weight: 700;
+    font-size: 8.8pt;
+    color: #172322;
+    margin-bottom: 0.8mm;
+  }
+
+  .pcs-alert-message {
+    margin: 0.6mm 0 0 0;
+    color: #172322;
+  }
+
+  /* NAMUR TABLE */
+  .pcs-namur-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    padding: 2.2mm 2.5mm;
+    border: 0.75pt solid #CBD8D2;
+  }
+
+  .pcs-namur-abnormal-note {
+    font-size: 8.2pt;
+    font-weight: 600;
+    color: #172322;
+    margin: 0 0 1.8mm 0;
+    padding: 1.4mm 2mm;
+    border: 0.75pt solid #172322;
+    border-left: 2.5pt solid #172322;
+  }
+
+  .pcs-namur-table {
+    font-size: 8.2pt;
+  }
+
+  .pcs-namur-table td,
+  .pcs-namur-table th {
+    padding: 1.25mm 2mm;
+  }
+
+  .pcs-namur-active-row td {
+    background: #F5F8F7;
+    font-weight: 700;
+    border-top: 1.2pt solid #124E40;
+    border-bottom: 1.2pt solid #124E40;
+    color: #124E40;
+  }
+
+  /* NOTES GRID */
+  .pcs-notes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.8mm;
+  }
+
+  .pcs-note-card {
+    border: 0.75pt solid #CBD8D2;
+    padding: 2.2mm 2.6mm;
+  }
+
+  .pcs-note-heading {
+    font-size: 8.3pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #124E40;
+    border-bottom: 0.6pt solid #CBD8D2;
+    padding-bottom: 0.8mm;
+    margin: 0 0 1.4mm 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .pcs-note-body {
+    font-size: 8.2pt;
+    line-height: 1.35;
+    margin: 0;
+    color: #172322;
+    overflow-wrap: break-word;
+  }
+
+  .pcs-note-spacing {
+    margin-top: 1.4mm;
+  }
+
+  .pcs-disclaimer-box {
+    margin-top: 1.8mm;
+    padding: 1.5mm 2mm;
+    border: 0.85pt solid #172322;
+    border-left: 2.5pt solid #172322;
+    font-size: 8pt;
+    line-height: 1.32;
+    color: #172322;
+  }
+
+  /* FOOTER */
+  .pcs-footer {
+    margin-top: 4.5mm;
+    padding-top: 2mm;
+    border-top: 1.25pt solid #124E40;
+    font-size: 7.8pt;
+    color: #41514E;
+  }
+
+  .pcs-footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4mm;
+  }
+
+  .pcs-footer-brand {
+    color: #172322;
+  }
+
+  .pcs-footer-sep {
+    margin: 0 1.6mm;
+    color: #CBD8D2;
+  }
+
+  .pcs-footer-ref {
+    color: #124E40;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .pcs-footer-note {
+    font-size: 7.4pt;
+    color: #52615E;
+    margin-top: 0.8mm;
+    font-style: italic;
+  }
+
+  /* Balanced spacing for 1-page compact sheets (Voltage Drop, Motor FLA, Analog Scaling) */
+  .pcs-compact .pcs-header {
+    padding-bottom: 2.5mm;
+    margin-bottom: 3.2mm;
+  }
+
+  .pcs-compact .pcs-header-top {
+    margin-bottom: 2.2mm;
+  }
+
+  .pcs-compact .pcs-section {
+    margin-bottom: 3.2mm;
+  }
+
+  .pcs-compact .pcs-section-heading {
+    margin-bottom: 1.8mm;
+  }
+
+  .pcs-compact .pcs-table th,
+  .pcs-compact .pcs-table td {
+    padding: 1.35mm 2.2mm;
+  }
+
+  .pcs-compact .pcs-result-table tbody td {
+    padding: 1.6mm 2.2mm;
+  }
+
+  .pcs-compact .pcs-formula-box {
+    padding: 1.6mm 2.6mm;
+    margin-bottom: 1.5mm;
+  }
+
+  .pcs-compact .pcs-notes-grid {
+    gap: 2.2mm;
+  }
+
+  .pcs-compact .pcs-note-card {
+    padding: 1.8mm 2.2mm;
+  }
+
+  .pcs-compact .pcs-note-body {
+    font-size: 8pt;
+    line-height: 1.3;
+  }
+
+  .pcs-compact .pcs-disclaimer-box {
+    margin-top: 1.4mm;
+    padding: 1.2mm 1.8mm;
+    font-size: 7.8pt;
+  }
+
+  .pcs-compact .pcs-footer {
+    margin-top: 3mm;
+    padding-top: 1.6mm;
+  }
+}
+

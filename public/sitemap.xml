@@ -16,4 +16,74 @@
   <url>
     <loc>https://hailamec.com/tools.html</loc>
   </url>
+  <url>
+    <loc>https://hailamec.com/vi/tools/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/tools/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/tools/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/en/tools/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/tools/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/tools/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/vi/tools/voltage-drop/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/tools/voltage-drop/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/tools/voltage-drop/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/en/tools/voltage-drop/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/tools/voltage-drop/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/tools/voltage-drop/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/vi/tools/motor-rated-current/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/tools/motor-rated-current/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/tools/motor-rated-current/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/en/tools/motor-rated-current/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/tools/motor-rated-current/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/tools/motor-rated-current/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/vi/tools/plc-analog-scaling/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/tools/plc-analog-scaling/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/tools/plc-analog-scaling/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/en/tools/plc-analog-scaling/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/tools/plc-analog-scaling/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/tools/plc-analog-scaling/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/vi/tools/plc-io-estimator/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/tools/plc-io-estimator/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/tools/plc-io-estimator/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/en/tools/plc-io-estimator/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/tools/plc-io-estimator/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/tools/plc-io-estimator/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/vi/tools/4-20ma-loop-scaling/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/tools/4-20ma-loop-scaling/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/tools/4-20ma-loop-scaling/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/en/tools/4-20ma-loop-scaling/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/tools/4-20ma-loop-scaling/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/tools/4-20ma-loop-scaling/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/vi/knowledge/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/knowledge/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/knowledge/" />
+  </url>
+  <url>
+    <loc>https://hailamec.com/en/knowledge/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/knowledge/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hailamec.com/en/knowledge/" />
+  </url>
 </urlset>

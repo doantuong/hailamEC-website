@@ -34,7 +34,9 @@ export type ContactChannel = 'phone' | 'zalo' | 'whatsapp' | 'messenger' | 'emai
 export type CalculatorType =
   | 'voltage_drop'
   | 'plc_analog_scaling'
-  | 'motor_rated_current';
+  | 'motor_rated_current'
+  | 'plc_io_estimation'
+  | 'loop_4_20ma_scaling';
 
 export type ConsentChoice = 'granted' | 'denied' | null;
 
@@ -111,6 +113,8 @@ const ALLOWED_CALCULATOR_TYPES = new Set<CalculatorType>([
   'voltage_drop',
   'plc_analog_scaling',
   'motor_rated_current',
+  'plc_io_estimation',
+  'loop_4_20ma_scaling',
 ]);
 
 /**
@@ -162,9 +166,12 @@ let domListenersBound = false;
 const recentEventTimestamps = new Map<string, number>();
 const statusListeners = new Set<(status: AnalyticsStatus) => void>();
 
+const DISABLED_SENTINEL_PATTERN = /^(disabled|off|none|false|null|unset)$/i;
+
 export function isValidMeasurementId(rawId: unknown): rawId is string {
   if (typeof rawId !== 'string') return false;
   const trimmed = rawId.trim();
+  if (!trimmed || DISABLED_SENTINEL_PATTERN.test(trimmed)) return false;
   if (!GA4_ID_PATTERN.test(trimmed)) return false;
   if (GA4_PLACEHOLDER_PATTERN.test(trimmed)) return false;
   return true;

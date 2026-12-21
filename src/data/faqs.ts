@@ -18,9 +18,9 @@ export const faqs = [
     answerEn: "No. The website is deployed as a static site. Contact requests are handled through email, Zalo, Messenger, WhatsApp, or direct contact links. Calculation tools run directly in your browser."
   },
   {
-    questionVi: "Website có các công cụ phần mềm kỹ thuật nào?",
-    answerVi: "Chúng tôi cung cấp các công cụ như Voltage Drop Calculator, Motor Current Calculator, Scaling Tool, PLC I/O List Tool chạy hoàn toàn miễn phí trên trình duyệt tại trang Công Cụ Kỹ Thuật (SaaS).",
-    questionEn: "What engineering software tools are available on the website?",
-    answerEn: "We provide tools such as Voltage Drop Calculator, Motor Current Calculator, Scaling Tool, PLC I/O List Tool running entirely free in your browser on the Engineering Tools (SaaS) page."
+    questionVi: "Website có các công cụ tính toán và tra cứu kỹ thuật nào?",
+    answerVi: "Mục Công cụ tính toán và tra cứu kỹ thuật cung cấp miễn phí trên trình duyệt 5 công cụ tính sơ bộ: Độ sụt áp (Voltage Drop), Dòng điện động cơ định mức, Quy đổi Analog PLC, Ước tính PLC I/O và Vòng dòng 4–20 mA.",
+    questionEn: "What engineering calculators and reference tools are available on the website?",
+    answerEn: "Our Engineering Calculators & Reference Tools section provides five free browser-based calculation tools: Three-Phase Voltage Drop, Motor Rated Current, PLC Analog Scaling, PLC I/O Estimator, and 4–20 mA Loop Scaling."
   }
 ];

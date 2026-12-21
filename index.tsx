@@ -8,7 +8,6 @@ import { initAnalytics, trackEvent } from './src/utils/analytics';
 const FloatingContact = lazy(() => import('./components/FloatingContact'));
 const FAQSection = lazy(() => import('./src/components/FAQSection'));
 const ProjectsSection = lazy(() => import('./src/components/ProjectsSection'));
-const Calculators = lazy(() => import('./src/components/Calculators'));
 const ConsentBanner = lazy(() => import('./src/components/ConsentBanner'));
 
 // Helper to determine language from path
@@ -116,16 +115,6 @@ function initConsentBanner() {
 
 function initReactComponents() {
   const lang = getLang();
-
-  const calculatorsRoot = document.getElementById('react-calculators-root');
-  if (calculatorsRoot && !calculatorsRoot.hasAttribute('data-mounted')) {
-    calculatorsRoot.setAttribute('data-mounted', 'true');
-    createRoot(calculatorsRoot).render(
-      <Suspense fallback={null}>
-        <Calculators lang={lang} />
-      </Suspense>
-    );
-  }
 
   const projectsRoot = document.getElementById('react-projects-root');
   if (projectsRoot) {

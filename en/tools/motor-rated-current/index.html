@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three-Phase Motor Rated Current Calculator | HAILAM E&amp;C</title>
+  <meta name="description" content="Estimate 3-phase induction motor rated current (A) from shaft power kW, line voltage, efficiency, and power factor." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hailamec.com/en/tools/motor-rated-current/" />
+  <link rel="alternate" hreflang="vi" href="https://hailamec.com/vi/tools/motor-rated-current/" />
+  <link rel="alternate" hreflang="en" href="https://hailamec.com/en/tools/motor-rated-current/" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HAILAM E&amp;C" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://hailamec.com/en/tools/motor-rated-current/" />
+  <meta property="og:title" content="Three-Phase Motor Rated Current Calculator | HAILAM E&amp;C" />
+  <meta property="og:description" content="Estimate 3-phase induction motor rated current (A) from shaft power kW, line voltage, efficiency, and power factor." />
+  <meta property="og:image" content="https://hailamec.com/og-image-en.jpg" />
+  <meta property="og:image:secure_url" content="https://hailamec.com/og-image-en.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://hailamec.com/en/tools/motor-rated-current/" />
+  <meta name="twitter:title" content="Three-Phase Motor Rated Current Calculator | HAILAM E&amp;C" />
+  <meta name="twitter:description" content="Estimate 3-phase induction motor rated current (A) from shaft power kW, line voltage, efficiency, and power factor." />
+  <meta name="twitter:image" content="https://hailamec.com/og-image-en.jpg" />
+
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://hailamec.com/en/tools/motor-rated-current/#webpage",
+      "url": "https://hailamec.com/en/tools/motor-rated-current/",
+      "name": "Three-Phase Motor Rated Current Calculator | HAILAM E&C",
+      "description": "Estimate 3-phase induction motor rated current (A) from shaft power kW, line voltage, efficiency, and power factor.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://hailamec.com/#website"
+      },
+      "about": {
+        "@id": "https://hailamec.com/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://hailamec.com/en/tools/motor-rated-current/#webapp"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://hailamec.com/og-image-en.jpg"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://hailamec.com/en/tools/motor-rated-current/#webapp",
+      "name": "Three-Phase Motor Rated Current Calculator",
+      "url": "https://hailamec.com/en/tools/motor-rated-current/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web Browser",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "en",
+      "description": "Estimate 3-phase induction motor rated current (A) from shaft power kW, line voltage, efficiency, and power factor.",
+      "featureList": [
+        "Three-Phase Motor Rated Current Calculator"
+      ],
+      "creator": {
+        "@id": "https://hailamec.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://hailamec.com/#organization"
+      }
+    }
+  ]
+}
+  </script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono (non-render-blocking) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  </noscript>
+</head>
+<body class="bg-[#F5F8F7] text-[#172322]">
+  <div class="min-h-screen bg-[#F5F8F7] text-[#172322]">
+    <header class="bg-[#101B1A] text-[#F5F8F7] border-b border-[#55E6C1]/20 print:hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+        <a href="/en/" class="text-base sm:text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 hover:text-[#55E6C1] transition-colors">
+          HAILAM E&amp;C
+        </a>
+        <nav class="hidden md:flex items-center md:gap-4 lg:gap-6 text-sm font-medium text-slate-300">
+          <a href="/en/" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Home</a>
+          <a href="/en/tools/" title="Engineering Calculators &amp; Reference Tools" aria-label="Engineering Calculators &amp; Reference Tools" class="text-[#55E6C1] whitespace-nowrap shrink-0">Calculators &amp; Tools</a>
+          <a href="/en/#services" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Services</a>
+          <a href="/vi/tools/motor-rated-current/" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Tiếng Việt</a>
+        </nav>
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="/vi/tools/motor-rated-current/" class="md:hidden text-xs font-semibold text-[#55E6C1] whitespace-nowrap shrink-0">VI</a>
+          <a href="/en/#contact" class="px-4 py-2 min-h-[38px] inline-flex items-center text-xs font-semibold text-white bg-[#C81010] hover:bg-[#A30E0E] rounded transition-colors whitespace-nowrap shrink-0">Request Quote</a>
+        </div>
+      </div>
+    </header>
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+      <div class="mb-6">
+        <div class="flex items-center gap-2 text-xs text-slate-600 mb-2">
+          <span>Electrical Engineering</span>
+          <span aria-hidden="true">·</span>
+          <span>Browser-Side Engineering Calculators &amp; Reference Tools</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-[#101B1A] tracking-tight">Three-Phase Motor Rated Current Calculator</h1>
+        <p class="text-sm sm:text-base text-slate-600 mt-1.5 max-w-3xl">Estimate steady-state rated operating current from shaft power for preliminary MCC panel evaluation. Worked example: P = 55 kW, V = 400 V, η = 0.92, cos φ = 0.85 → I = 101.52 A (S ≈ 70.33 kVA).</p>
+      </div>
+      <div id="react-calculators-root" data-tool="motor-rated-current" data-dedicated="true" data-static-chrome="true">
+        <noscript>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <a href="/en/tools/voltage-drop/" class="p-3.5 bg-white border border-slate-200 rounded-md text-sm font-semibold text-[#101B1A]">Three-Phase Copper Voltage Drop Calculator</a>
+        <a href="/en/tools/motor-rated-current/" class="p-3.5 bg-white border border-slate-200 rounded-md text-sm font-semibold text-[#101B1A]">Three-Phase Motor Rated Current Calculator</a>
+        <a href="/en/tools/plc-analog-scaling/" class="p-3.5 bg-white border border-slate-200 rounded-md text-sm font-semibold text-[#101B1A]">PLC Analog Scaling Calculator (Raw to EU)</a>
+        <a href="/en/tools/plc-io-estimator/" class="p-3.5 bg-white border border-slate-200 rounded-md text-sm font-semibold text-[#101B1A]">PLC I/O &amp; Module Architecture Estimator</a>
+        <a href="/en/tools/4-20ma-loop-scaling/" class="p-3.5 bg-white border border-slate-200 rounded-md text-sm font-semibold text-[#101B1A]">4–20 mA Instrument Loop Scaling (NAMUR NE 43)</a>
+          </div>
+        </noscript>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/src/tools-entry.tsx"></script>
+</body>
+</html>

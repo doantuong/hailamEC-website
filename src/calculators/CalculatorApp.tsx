@@ -64,7 +64,7 @@ export default function CalculatorApp() {
                     </div>
                     <div>
                         <h1 className="font-bold text-sm tracking-widest text-white uppercase">HAILAMEC</h1>
-                        <p className="text-[10px] text-slate-500 uppercase tracking-widest">Engineering SaaS</p>
+                        <p className="text-[10px] text-slate-500 uppercase tracking-widest">Calculators &amp; Reference Tools</p>
                     </div>
                 </div>
 
