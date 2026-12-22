@@ -22,6 +22,13 @@ import {
   getNamurNe43Label,
 } from '../engineering/formulas';
 import { CalcSheetRow, downloadCalcSheetCsv, printCalcSheet } from '../utils/exportCalcSheet';
+import { getArticleHref, getVisibleArticles } from '../knowledge/articles';
+import {
+  buildRfqHref,
+  getRelatedArticlesForCalculator,
+  getServiceLinkInfo,
+  mapCalculatorCategoryToServiceSlug,
+} from '../knowledge/service-mapping';
 import CalculationPrintSheet, {
   CalculationPrintMeta,
   NamurPrintBandRow,
@@ -1829,28 +1836,79 @@ export default function Calculators({
             </div>
           </div>
 
-          <div className="mt-5 pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="text-xs text-slate-600">
-              <span className="font-semibold text-slate-800">
-                {lang === 'vi' ? 'Tài liệu tham chiếu:' : 'Reference:'}{' '}
-              </span>
-              <span>{spec.authoritativeRef}</span>
-            </div>
-            <div className="print:hidden">
-              <a
-                href={`/${lang}/#contact`}
-                onClick={() =>
-                  trackEvent('service_interest', {
-                    page_language: lang,
-                    service_category: spec.serviceCategory,
-                  })
-                }
-                className="px-4 py-2.5 min-h-[42px] inline-flex items-center justify-center text-xs font-semibold text-white bg-[#124E40] hover:bg-[#196654] rounded transition-colors whitespace-nowrap shrink-0"
-              >
-                {lang === 'vi' ? 'Tư vấn thiết kế chi tiết' : 'Request Detailed Engineering'}
-              </a>
-            </div>
-          </div>
+          {(() => {
+            const serviceSlug = mapCalculatorCategoryToServiceSlug(spec.serviceCategory);
+            const serviceInfo = getServiceLinkInfo(serviceSlug, lang);
+            const rfqHref = buildRfqHref(lang, serviceSlug, 'consultation');
+            const relatedArticles = getRelatedArticlesForCalculator(
+              activeSlug,
+              getVisibleArticles(),
+              3
+            );
+            return (
+              <>
+                <div className="mt-5 pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="text-xs text-slate-600">
+                    <span className="font-semibold text-slate-800">
+                      {lang === 'vi' ? 'Tài liệu tham chiếu:' : 'Reference:'}{' '}
+                    </span>
+                    <span>{spec.authoritativeRef}</span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 print:hidden">
+                    {serviceInfo && (
+                      <a
+                        href={serviceInfo.href}
+                        className="px-3.5 py-2.5 min-h-[42px] inline-flex items-center justify-center text-xs font-semibold text-[#124E40] bg-[#F5F8F7] hover:bg-[#E8F5F0] border border-[#CBD8D2] rounded transition-colors whitespace-nowrap shrink-0"
+                      >
+                        {serviceInfo.label} &rarr;
+                      </a>
+                    )}
+                    <a
+                      href={rfqHref}
+                      onClick={() =>
+                        trackEvent('service_interest', {
+                          page_language: lang,
+                          service_category: spec.serviceCategory,
+                        })
+                      }
+                      className="px-4 py-2.5 min-h-[42px] inline-flex items-center justify-center text-xs font-semibold text-white bg-[#124E40] hover:bg-[#196654] rounded transition-colors whitespace-nowrap shrink-0"
+                    >
+                      {lang === 'vi' ? 'Tư vấn thiết kế chi tiết' : 'Request Detailed Engineering'}
+                    </a>
+                  </div>
+                </div>
+
+                {relatedArticles.length > 0 && (
+                  <div className="mt-4 pt-4 border-t border-slate-100 print:hidden">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                        {lang === 'vi'
+                          ? 'Tài liệu & hướng dẫn kỹ thuật liên quan'
+                          : 'Related Technical Guides'}
+                      </h3>
+                      <a
+                        href={`/${lang}/knowledge/`}
+                        className="text-xs font-semibold text-[#124E40] hover:underline"
+                      >
+                        {lang === 'vi' ? 'Xem thư viện kiến thức' : 'Open Knowledge Hub'} &rarr;
+                      </a>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      {relatedArticles.map((art) => (
+                        <a
+                          key={art.id}
+                          href={getArticleHref(art, lang)}
+                          className="rounded border border-slate-200 bg-[#F9FBFA] px-3 py-2 text-xs font-semibold text-[#172322] hover:border-[#124E40] hover:text-[#124E40] transition-colors"
+                        >
+                          {art.title[lang]} &rarr;
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </>
+            );
+          })()}
         </section>
 
         {/* Static Indexable Links to Dedicated Bilingual Calculator Routes */}

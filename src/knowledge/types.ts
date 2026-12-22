@@ -176,6 +176,10 @@ export interface KnowledgeArticleCardData {
   videoDurationLabel?: string;
   videoProviderLabel?: string;
   videoPlatforms?: VideoPlatformKey[];
+  /** Verified local thumbnail URL when available. Never populated with decorative covers. */
+  verifiedThumbnailUrl?: string;
+  /** Internal identifier used only for featured sorting — never rendered in public UI. */
+  topicId?: string;
   image?: {
     src: string;
     alt: string;

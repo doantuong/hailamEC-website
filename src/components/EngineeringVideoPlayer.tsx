@@ -1,6 +1,12 @@
-import React, { useMemo, useState } from 'react';
-import { ExternalLink, FileText, Play } from 'lucide-react';
-import type { KnowledgeVideoMetadata, Lang, VideoPlatformKey } from '../knowledge/types';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { AlertCircle, ExternalLink, FileText, Play, RotateCcw } from 'lucide-react';
+import type {
+  KnowledgeCategoryId,
+  KnowledgeVideoMetadata,
+  Lang,
+  VideoPlatformKey,
+  VideoProvider,
+} from '../knowledge/types';
 import {
   formatIsoDuration,
   getPlatformDisplayName,
@@ -11,11 +17,30 @@ import {
   selectPrimaryVideoSource,
   validateVideoSource,
 } from '../knowledge/video';
+import TechnicalCover from './TechnicalCover';
 
 export interface EngineeringVideoPlayerProps {
   video: KnowledgeVideoMetadata;
   lang: Lang;
   className?: string;
+  coverArticle?: {
+    slug: string;
+    title: string;
+    category: KnowledgeCategoryId;
+    categoryLabel: string;
+  };
+}
+
+type EmbedLoadStatus = 'idle' | 'loading' | 'loaded' | 'slow' | 'error';
+
+const IFRAME_SLOW_TIMEOUT_MS = 9000;
+
+interface PlayablePlatformSource {
+  platform: VideoPlatformKey;
+  provider: VideoProvider;
+  url: string;
+  videoId: string | null;
+  label: string;
 }
 
 function PlatformIcon({ platform }: { platform: VideoPlatformKey }) {
@@ -66,12 +91,21 @@ function getPlatformAccentClass(platform: VideoPlatformKey): string {
   }
 }
 
+function mapProviderToPlatform(provider: VideoProvider): VideoPlatformKey | null {
+  if (provider === 'youtube' || provider === 'youtube_shorts') return 'youtube';
+  if (provider === 'tiktok') return 'tiktok';
+  if (provider === 'facebook_video' || provider === 'facebook_reels') return 'facebook';
+  return null;
+}
+
 export default function EngineeringVideoPlayer({
   video,
   lang,
   className = '',
+  coverArticle,
 }: EngineeringVideoPlayerProps) {
-  const [isLoaded, setIsLoaded] = useState(false);
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const gridPatternId = `vid-grid-${uid}`;
 
   // Deterministic priority: YouTube > TikTok > Facebook
   const selection = useMemo(
@@ -79,7 +113,93 @@ export default function EngineeringVideoPlayer({
     [video.platforms]
   );
 
+  // Deduplicated playable platform sources in canonical priority order
+  const playablePlatforms = useMemo<PlayablePlatformSource[]>(() => {
+    const map = new Map<VideoPlatformKey, PlayablePlatformSource>();
+    for (const item of selection.availableLinks) {
+      map.set(item.platform, {
+        platform: item.platform,
+        provider: item.provider,
+        url: item.url,
+        videoId: item.videoId,
+        label: getPlatformDisplayName(item.platform),
+      });
+    }
+    if (map.size === 0) {
+      const baseKey = mapProviderToPlatform(video.provider);
+      if (baseKey) {
+        const baseValidated = validateVideoSource(video);
+        if (baseValidated.isValid && baseValidated.safeOriginalUrl) {
+          map.set(baseKey, {
+            platform: baseKey,
+            provider: video.provider,
+            url: baseValidated.safeOriginalUrl,
+            videoId: baseValidated.resolvedVideoId,
+            label: getPlatformDisplayName(baseKey),
+          });
+        }
+      }
+    }
+    if (video.relatedVideoLinks?.length) {
+      for (const link of video.relatedVideoLinks) {
+        const key = mapProviderToPlatform(link.provider);
+        if (!key || map.has(key)) continue;
+        const resolved = resolveCanonicalVideoUrl(key, link.url);
+        if (resolved.isValid && resolved.canonicalUrl) {
+          map.set(key, {
+            platform: key,
+            provider: resolved.provider,
+            url: resolved.canonicalUrl,
+            videoId: resolved.videoId,
+            label: getPlatformDisplayName(key),
+          });
+        }
+      }
+    }
+    const ordered: PlayablePlatformSource[] = [];
+    for (const key of ['youtube', 'tiktok', 'facebook'] as VideoPlatformKey[]) {
+      const item = map.get(key);
+      if (item) ordered.push(item);
+    }
+    return ordered;
+  }, [selection.availableLinks, video]);
+
+  const defaultPlatform =
+    selection.primaryPlatform ?? playablePlatforms[0]?.platform ?? null;
+
+  const [selectedPlatform, setSelectedPlatform] = useState<VideoPlatformKey | null>(
+    defaultPlatform
+  );
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [embedStatus, setEmbedStatus] = useState<EmbedLoadStatus>('idle');
+  const [reloadNonce, setReloadNonce] = useState(0);
+  const timeoutRef = useRef<number | null>(null);
+
+  // Sync default platform if video prop changes across routes
+  useEffect(() => {
+    setSelectedPlatform(defaultPlatform);
+    setIsLoaded(false);
+    setEmbedStatus('idle');
+    setReloadNonce(0);
+  }, [video.topicId, defaultPlatform]);
+
+  const activeSource = useMemo(
+    () =>
+      playablePlatforms.find((p) => p.platform === selectedPlatform) ??
+      playablePlatforms[0] ??
+      null,
+    [playablePlatforms, selectedPlatform]
+  );
+
   const effectiveVideo = useMemo<KnowledgeVideoMetadata>(() => {
+    if (activeSource) {
+      return {
+        ...video,
+        provider: activeSource.provider,
+        videoId: activeSource.videoId ?? undefined,
+        originalUrl: activeSource.url,
+      };
+    }
     if (selection.primaryProvider && selection.primaryUrl) {
       return {
         ...video,
@@ -89,13 +209,55 @@ export default function EngineeringVideoPlayer({
       };
     }
     return video;
-  }, [video, selection]);
+  }, [video, activeSource, selection]);
 
   const validated = useMemo(() => validateVideoSource(effectiveVideo), [effectiveVideo]);
   const providerName = getProviderDisplayName(effectiveVideo.provider);
   const watchLabel = getProviderWatchLabel(effectiveVideo.provider, lang);
   const durationLabel = formatIsoDuration(effectiveVideo.duration);
   const isVertical = effectiveVideo.aspectRatio === '9:16';
+
+  // Detect stalled third-party embeds (corporate firewalls, blockers, or X-Frame denials)
+  useEffect(() => {
+    if (timeoutRef.current !== null) {
+      window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+    if (!isLoaded || !validated.canEmbed || validated.safeContentUrl || embedStatus !== 'loading') {
+      return;
+    }
+    timeoutRef.current = window.setTimeout(() => {
+      setEmbedStatus((prev) => (prev === 'loading' ? 'slow' : prev));
+    }, IFRAME_SLOW_TIMEOUT_MS);
+
+    return () => {
+      if (timeoutRef.current !== null) {
+        window.clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
+      }
+    };
+  }, [isLoaded, validated.canEmbed, validated.safeContentUrl, embedStatus, reloadNonce]);
+
+  const handlePlay = () => {
+    setIsLoaded(true);
+    setEmbedStatus(validated.safeContentUrl ? 'loaded' : 'loading');
+  };
+
+  const handleSwitchPlatform = (platform: VideoPlatformKey) => {
+    if (platform === activeSource?.platform) return;
+    setSelectedPlatform(platform);
+    if (isLoaded) {
+      setEmbedStatus('loading');
+      setReloadNonce((n) => n + 1);
+    } else {
+      setEmbedStatus('idle');
+    }
+  };
+
+  const handleRetryEmbed = () => {
+    setEmbedStatus('loading');
+    setReloadNonce((n) => n + 1);
+  };
 
   // Prefer locally hosted authorized thumbnails before click to avoid pre-consent
   // third-party requests or tracking pings.
@@ -107,62 +269,17 @@ export default function EngineeringVideoPlayer({
   const transcript = effectiveVideo.transcript?.[lang]?.trim();
 
   const frameWrapperClass = isVertical
-    ? 'mx-auto w-full max-w-[340px] aspect-[9/16]'
+    ? 'mx-auto w-full max-w-[356px] aspect-[9/16]'
     : 'w-full aspect-video';
 
-  // Deduplicated validated platform links in deterministic YouTube -> TikTok -> Facebook order
-  const platformLinks = useMemo(() => {
-    const map = new Map<VideoPlatformKey, string>();
-    for (const item of selection.availableLinks) {
-      map.set(item.platform, item.url);
-    }
-    if (map.size === 0 && validated.safeOriginalUrl) {
-      if (effectiveVideo.provider === 'youtube' || effectiveVideo.provider === 'youtube_shorts') {
-        map.set('youtube', validated.safeOriginalUrl);
-      } else if (effectiveVideo.provider === 'tiktok') {
-        map.set('tiktok', validated.safeOriginalUrl);
-      } else if (
-        effectiveVideo.provider === 'facebook_video' ||
-        effectiveVideo.provider === 'facebook_reels'
-      ) {
-        map.set('facebook', validated.safeOriginalUrl);
-      }
-    }
-    if (video.relatedVideoLinks?.length) {
-      for (const link of video.relatedVideoLinks) {
-        const key: VideoPlatformKey | null =
-          link.provider === 'youtube' || link.provider === 'youtube_shorts'
-            ? 'youtube'
-            : link.provider === 'tiktok'
-            ? 'tiktok'
-            : link.provider === 'facebook_video' || link.provider === 'facebook_reels'
-            ? 'facebook'
-            : null;
-        if (!key || map.has(key)) continue;
-        const resolved = resolveCanonicalVideoUrl(key, link.url);
-        if (resolved.isValid && resolved.canonicalUrl) {
-          map.set(key, resolved.canonicalUrl);
-        }
-      }
-    }
-    const ordered: Array<{ platform: VideoPlatformKey; href: string; label: string }> = [];
-    for (const key of ['youtube', 'tiktok', 'facebook'] as VideoPlatformKey[]) {
-      const href = map.get(key);
-      if (!href) continue;
-      ordered.push({ platform: key, href, label: getPlatformDisplayName(key) });
-    }
-    return ordered;
-  }, [selection, validated.safeOriginalUrl, effectiveVideo.provider, video.relatedVideoLinks]);
-
-  const otherPlatformLinks = useMemo(
-    () =>
-      platformLinks.filter(
-        (link) => !selection.primaryPlatform || link.platform !== selection.primaryPlatform
-      ),
-    [platformLinks, selection.primaryPlatform]
+  const alternatePlayable = playablePlatforms.filter(
+    (item) => !activeSource || item.platform !== activeSource.platform
   );
 
-  const linksToDisplay = otherPlatformLinks.length > 0 ? otherPlatformLinks : platformLinks;
+  const otherPlatformLinks = playablePlatforms.filter(
+    (item) => !activeSource || item.platform !== activeSource.platform
+  );
+  const linksToDisplay = otherPlatformLinks.length > 0 ? otherPlatformLinks : playablePlatforms;
   const linksHeading =
     otherPlatformLinks.length > 0
       ? lang === 'vi'
@@ -171,6 +288,10 @@ export default function EngineeringVideoPlayer({
       : lang === 'vi'
       ? 'Xem trên nền tảng gốc'
       : 'Watch on original platform';
+
+  const hasSwitcher = playablePlatforms.length >= 2;
+  const showSlowHint =
+    isLoaded && !validated.safeContentUrl && (embedStatus === 'slow' || embedStatus === 'error');
 
   return (
     <figure className={`rounded-md border border-slate-200 bg-white overflow-hidden ${className}`}>
@@ -184,10 +305,39 @@ export default function EngineeringVideoPlayer({
           </span>
           <span>{lang === 'vi' ? 'Xem video kỹ thuật' : 'Watch Technical Video'}</span>
         </div>
-        <div className="flex items-center gap-2 text-[11px] font-medium text-slate-600">
-          <span className="rounded border border-[#CBD8D2] bg-white px-2 py-0.5 text-[#124E40]">
-            {providerName}
-          </span>
+
+        <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-slate-600">
+          {hasSwitcher ? (
+            <div
+              role="group"
+              aria-label={lang === 'vi' ? 'Chọn nền tảng phát video' : 'Select video platform'}
+              className="inline-flex items-center rounded border border-[#CBD8D2] bg-white p-0.5"
+            >
+              {playablePlatforms.map((item) => {
+                const isActive = item.platform === activeSource?.platform;
+                return (
+                  <button
+                    key={item.platform}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => handleSwitchPlatform(item.platform)}
+                    className={`inline-flex cursor-pointer items-center gap-1 rounded-sm px-2 py-1 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#124E40] ${
+                      isActive
+                        ? 'bg-[#124E40] text-white'
+                        : 'text-slate-600 hover:bg-[#F5F8F7] hover:text-[#101B1A]'
+                    }`}
+                  >
+                    <PlatformIcon platform={item.platform} />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <span className="font-semibold text-[#124E40]">
+              {providerName}
+            </span>
+          )}
           {durationLabel && (
             <span className="knowledge-mono text-slate-600">{durationLabel}</span>
           )}
@@ -196,8 +346,9 @@ export default function EngineeringVideoPlayer({
 
       <div className={`bg-[#101B1A] ${isVertical ? 'px-4 py-5' : ''}`}>
         <div className={`relative overflow-hidden bg-[#101B1A] ${frameWrapperClass}`}>
-          {!validated.isValid || !validated.canEmbed ? (
+          {!validated.isValid || !validated.canEmbed || (validated.safeContentUrl && embedStatus === 'error') ? (
             <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center text-white">
+              <AlertCircle className="h-7 w-7 text-[#55E6C1]" aria-hidden="true" />
               <p className="text-sm font-semibold">{title}</p>
               <p className="max-w-xs text-xs text-slate-300">
                 {lang === 'vi'
@@ -215,11 +366,27 @@ export default function EngineeringVideoPlayer({
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               )}
+              {alternatePlayable.length > 0 && (
+                <div className="mt-1 flex flex-wrap items-center justify-center gap-2">
+                  {alternatePlayable.map((alt) => (
+                    <button
+                      key={alt.platform}
+                      type="button"
+                      onClick={() => handleSwitchPlatform(alt.platform)}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-slate-500 bg-slate-800 px-3 py-1.5 text-[11px] font-semibold text-white hover:border-[#55E6C1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#55E6C1]"
+                    >
+                      <span>
+                        {lang === 'vi' ? `Thử phát trên ${alt.label}` : `Try ${alt.label}`}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           ) : !isLoaded ? (
             <button
               type="button"
-              onClick={() => setIsLoaded(true)}
+              onClick={handlePlay}
               aria-label={`${lang === 'vi' ? 'Phát video kỹ thuật:' : 'Play technical video:'} ${title} (${providerName})`}
               className="group relative flex h-full w-full cursor-pointer flex-col items-center justify-center gap-3 p-5 text-center text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#55E6C1]"
             >
@@ -228,8 +395,19 @@ export default function EngineeringVideoPlayer({
                   src={preClickLocalThumb}
                   alt={title}
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-contain bg-[#101B1A] opacity-55 transition-opacity group-hover:opacity-70"
+                  referrerPolicy="no-referrer"
+                  className="absolute inset-0 h-full w-full bg-[#101B1A] object-contain opacity-65 transition-opacity group-hover:opacity-80"
                 />
+              ) : coverArticle ? (
+                <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-85 transition-opacity group-hover:opacity-95">
+                  <TechnicalCover
+                    article={coverArticle}
+                    lang={lang}
+                    aspectRatio={isVertical ? '9:16' : '16:9'}
+                    className="h-full w-full"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D1615]/85 via-[#0D1615]/35 to-[#0D1615]/30" />
+                </div>
               ) : (
                 <svg
                   viewBox="0 0 320 180"
@@ -238,11 +416,21 @@ export default function EngineeringVideoPlayer({
                   aria-hidden="true"
                 >
                   <defs>
-                    <pattern id="vid-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#55E6C1" strokeWidth="0.6" />
+                    <pattern
+                      id={gridPatternId}
+                      width="20"
+                      height="20"
+                      patternUnits="userSpaceOnUse"
+                    >
+                      <path
+                        d="M 20 0 L 0 0 0 20"
+                        fill="none"
+                        stroke="#55E6C1"
+                        strokeWidth="0.6"
+                      />
                     </pattern>
                   </defs>
-                  <rect width="320" height="180" fill="url(#vid-grid)" />
+                  <rect width="320" height="180" fill={`url(#${gridPatternId})`} />
                 </svg>
               )}
 
@@ -260,9 +448,12 @@ export default function EngineeringVideoPlayer({
             </button>
           ) : validated.safeContentUrl ? (
             <video
+              key={`video-${reloadNonce}`}
               controls
               preload="metadata"
               playsInline
+              onLoadedData={() => setEmbedStatus('loaded')}
+              onError={() => setEmbedStatus('error')}
               className="h-full w-full bg-black object-contain"
               aria-label={title}
             >
@@ -279,6 +470,7 @@ export default function EngineeringVideoPlayer({
             </video>
           ) : (
             <iframe
+              key={`${activeSource?.platform ?? effectiveVideo.provider}-${reloadNonce}`}
               src={validated.safeEmbedUrl!}
               title={title}
               className="h-full w-full border-0"
@@ -286,10 +478,65 @@ export default function EngineeringVideoPlayer({
               referrerPolicy="strict-origin-when-cross-origin"
               allow="fullscreen; encrypted-media; picture-in-picture"
               allowFullScreen
+              onLoad={() => setEmbedStatus('loaded')}
+              onError={() => setEmbedStatus('error')}
             />
           )}
         </div>
       </div>
+
+      {/* Non-blocking timeout / failure fallback bar */}
+      {showSlowHint && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex flex-wrap items-center justify-between gap-2 border-t border-amber-300 bg-amber-50 px-4 py-2.5 text-xs text-amber-950"
+        >
+          <div className="flex items-start gap-2">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+            <p className="leading-snug">
+              {embedStatus === 'error'
+                ? lang === 'vi'
+                  ? `Không thể tải trình phát ${providerName} trên mạng hoặc trình duyệt này.`
+                  : `Unable to load the ${providerName} player on this network or browser.`
+                : lang === 'vi'
+                ? `Trình phát ${providerName} phản hồi chậm hoặc bị chặn nhúng.`
+                : `The ${providerName} player is taking longer than expected or may be blocked.`}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleRetryEmbed}
+              className="inline-flex cursor-pointer items-center gap-1 rounded border border-amber-400 bg-white px-2.5 py-1 text-[11px] font-semibold text-amber-950 hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#124E40]"
+            >
+              <RotateCcw className="h-3 w-3" aria-hidden="true" />
+              <span>{lang === 'vi' ? 'Thử lại' : 'Retry'}</span>
+            </button>
+            {alternatePlayable.map((alt) => (
+              <button
+                key={alt.platform}
+                type="button"
+                onClick={() => handleSwitchPlatform(alt.platform)}
+                className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#124E40] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#124E40] hover:bg-[#E8F5F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#124E40]"
+              >
+                <span>{lang === 'vi' ? `Chuyển ${alt.label}` : `Switch to ${alt.label}`}</span>
+              </button>
+            ))}
+            {validated.safeOriginalUrl && (
+              <a
+                href={validated.safeOriginalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded bg-[#124E40] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#0D3A30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#124E40]"
+              >
+                <span>{watchLabel}</span>
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        </div>
+      )}
 
       <figcaption className="border-t border-slate-200 px-4 py-3 text-xs text-slate-600">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -299,7 +546,7 @@ export default function EngineeringVideoPlayer({
               href={validated.safeOriginalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-[#124E40] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#124E40] rounded"
+              className="inline-flex items-center gap-1 rounded font-semibold text-[#124E40] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#124E40]"
             >
               <span>{watchLabel}</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -316,7 +563,7 @@ export default function EngineeringVideoPlayer({
               {linksToDisplay.map((item) => (
                 <a
                   key={item.platform}
-                  href={item.href}
+                  href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${
@@ -338,7 +585,7 @@ export default function EngineeringVideoPlayer({
 
       {transcript && (
         <details className="border-t border-slate-200 bg-[#F9FBFA] px-4 py-3 text-xs text-[#172322]">
-          <summary className="flex cursor-pointer items-center gap-1.5 font-semibold text-[#124E40] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#124E40] rounded">
+          <summary className="flex cursor-pointer items-center gap-1.5 rounded font-semibold text-[#124E40] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#124E40]">
             <FileText className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{lang === 'vi' ? 'Nội dung video' : 'Video Transcript'}</span>
           </summary>

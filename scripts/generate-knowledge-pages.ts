@@ -12,6 +12,7 @@ import {
 import { KNOWLEDGE_CATEGORIES, getCategoryById } from '../src/knowledge/categories';
 import {
   buildVideoObjectJsonLd,
+  buildVideoSitemapEntries,
   findDuplicateTopicIds,
   formatIsoDuration,
   getPlatformDisplayName,
@@ -20,6 +21,12 @@ import {
   selectPrimaryVideoSource,
   validateVideoSource,
 } from '../src/knowledge/video';
+import {
+  buildRfqHref,
+  getRfqIntentCtaLabel,
+  getServiceLinkInfo,
+  resolveArticleServiceMapping,
+} from '../src/knowledge/service-mapping';
 import type {
   ArticleContentBlock,
   KnowledgeArticle,
@@ -29,6 +36,7 @@ import type {
 const ROOT = path.resolve(import.meta.dirname, '..');
 
 export const GENERATED_ARTICLE_MARKER = '<!-- hailam-generated:knowledge-article -->';
+export const GENERATED_VIDEO_SITEMAP_MARKER = '<!-- hailam-generated:video-sitemap -->';
 const SITEMAP_MANAGED_START = '<!-- hailam-knowledge-articles:start -->';
 const SITEMAP_MANAGED_END = '<!-- hailam-knowledge-articles:end -->';
 
@@ -37,7 +45,8 @@ function isGeneratorOwnedArticleHtml(html: string): boolean {
   // Safe legacy signature for pages emitted by generate-knowledge-pages.ts before the marker existed
   return (
     html.includes('<script type="module" src="/src/knowledge-entry.tsx"></script>') &&
-    html.includes('class="knowledge-article-prose mx-auto rounded-md border border-slate-200 bg-white') &&
+    (html.includes('class="knowledge-article-shell') ||
+      html.includes('class="knowledge-article-prose mx-auto rounded-md border border-slate-200 bg-white')) &&
     html.includes('aria-label="Breadcrumb"')
   );
 }
@@ -185,21 +194,33 @@ function buildHubStaticFallback(
     .map((c) => `${escapeHtml(c.label[lang])} (${c.count})`)
     .join(' · ');
 
+  const hasVideos = articles.some((a) => Boolean(a.video));
+  const fallbackH1 = hasVideos
+    ? lang === 'vi'
+      ? 'Thư viện video &amp; kiến thức kỹ thuật'
+      : 'Engineering Video &amp; Knowledge Library'
+    : lang === 'vi'
+    ? 'Thư viện kiến thức kỹ thuật'
+    : 'Engineering Knowledge Hub';
+  const fallbackDesc = hasVideos
+    ? lang === 'vi'
+      ? 'Khám phá video, hướng dẫn và các tình huống kỹ thuật thực tế về đo lường, điều khiển, PLC/SCADA, điện công nghiệp và quan trắc môi trường.'
+      : 'Explore engineering videos, practical guides and technical insights covering instrumentation, control, industrial automation, electrical engineering and environmental monitoring.'
+    : lang === 'vi'
+    ? 'Tổng hợp tài liệu và hướng dẫn thực hành về điện công nghiệp, đo lường điều khiển I&amp;C và PLC/SCADA. Thư viện video kỹ thuật sẽ được bổ sung khi hoàn tất kiểm duyệt.'
+    : 'Practical guides and technical insights covering industrial electrical systems, instrumentation and PLC/SCADA. Engineering videos will be published after technical review.';
+
   return `<div class="space-y-8">
-        <section class="rounded-md border border-slate-200 bg-white px-5 py-6 sm:px-7">
+        <section class="rounded-md border border-slate-200 bg-white px-5 py-6 sm:px-8 sm:py-8">
           <nav aria-label="Breadcrumb" class="mb-3 text-xs text-slate-600">
             <a href="/${lang}/">${lang === 'vi' ? 'Trang chủ' : 'Home'}</a> / <span>${lang === 'vi' ? 'Kiến thức kỹ thuật' : 'Technical Knowledge'}</span>
           </nav>
-          <p class="text-[11px] font-semibold uppercase tracking-widest text-[#087F65]">HAILAM E&amp;C — ENGINEERING KNOWLEDGE</p>
-          <h1 class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#101B1A]">${lang === 'vi' ? 'Thư viện kiến thức kỹ thuật' : 'Engineering Knowledge Hub'}</h1>
-          <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">${
-            lang === 'vi'
-              ? 'Kiến thức và hướng dẫn thực hành về điện công nghiệp, đo lường, PLC/SCADA, tự động hóa và quan trắc môi trường.'
-              : 'Practical guides and technical insights on industrial electrical systems, instrumentation, PLC/SCADA, automation and environmental monitoring.'
-          }</p>
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-[#087F65]">HAILAM E&amp;C | ENGINEERING KNOWLEDGE</p>
+          <h1 class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#101B1A]">${fallbackH1}</h1>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">${fallbackDesc}</p>
           <p class="mt-3 text-xs text-slate-500">${activeCatText}</p>
         </section>
-        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <section class="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
 ${cardsHtml}
         </section>
         <section class="rounded-md border border-slate-200 bg-white p-5">
@@ -222,34 +243,34 @@ ${toolLinks}
               ? 'Trao đổi với kỹ sư Hải Lam E&amp;C về yêu cầu thiết kế, tích hợp hệ thống và giải pháp kỹ thuật phù hợp.'
               : 'Discuss your design, system integration and engineering requirements with HAILAM E&amp;C.'
           }</p>
-          <a href="/${lang}/#contact" class="mt-4 inline-flex items-center rounded bg-[#C81010] px-5 py-2.5 text-sm font-semibold text-white">${lang === 'vi' ? 'Trao đổi với kỹ sư' : 'Discuss Your Project'}</a>
+          <a href="/${lang}/?service=instrumentation-control&amp;intent=consultation#contact" class="mt-4 inline-flex items-center rounded bg-[#C81010] px-5 py-2.5 text-sm font-semibold text-white">${lang === 'vi' ? 'Trao đổi với kỹ sư' : 'Discuss Your Project'}</a>
         </section>
       </div>`;
 }
 
-function renderContentBlock(block: ArticleContentBlock): string {
+function renderContentBlock(block: ArticleContentBlock, lang: Lang): string {
   switch (block.type) {
     case 'heading':
       if (block.level === 2) {
-        return `<h2 id="${escapeHtml(block.id)}" class="mt-8 mb-3 text-xl font-bold text-[#101B1A] border-b border-slate-200 pb-1.5">${escapeHtml(block.text)}</h2>`;
+        return `<h2 id="${escapeHtml(block.id)}" class="mt-9 mb-3 text-xl sm:text-[22px] font-bold tracking-tight text-[#101B1A] border-b border-slate-200 pb-2">${escapeHtml(block.text)}</h2>`;
       }
-      return `<h3 id="${escapeHtml(block.id)}" class="mt-6 mb-2 text-base font-bold text-[#124E40]">${escapeHtml(block.text)}</h3>`;
+      return `<h3 id="${escapeHtml(block.id)}" class="mt-6 mb-2 text-base sm:text-[17px] font-bold text-[#124E40]">${escapeHtml(block.text)}</h3>`;
     case 'paragraph':
-      return `<p class="mb-4 text-sm sm:text-base leading-relaxed text-[#172322]">${escapeHtml(block.text)}</p>`;
+      return `<p class="mb-4 text-base lg:text-[17px] leading-[1.7] text-[#172322]">${escapeHtml(block.text)}</p>`;
     case 'list':
-      return `<ul class="mb-4 list-disc pl-6 space-y-1.5 text-sm sm:text-base text-[#172322]">${block.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
+      return `<ul class="mb-4 list-disc pl-6 space-y-1.5 text-base leading-[1.65] text-[#172322]">${block.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
     case 'ordered_list':
-      return `<ol class="mb-4 list-decimal pl-6 space-y-1.5 text-sm sm:text-base text-[#172322]">${block.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ol>`;
+      return `<ol class="mb-4 list-decimal pl-6 space-y-1.5 text-base leading-[1.65] text-[#172322]">${block.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ol>`;
     case 'formula':
-      return `<figure class="my-5 rounded-md border border-[#CBD8D2] border-l-4 border-l-[#124E40] bg-[#F5F8F7] px-4 py-3 overflow-x-auto"><code class="knowledge-mono text-sm font-semibold text-[#124E40]">${escapeHtml(block.expression)}</code>${block.caption ? `<figcaption class="mt-1.5 text-xs text-slate-600">${escapeHtml(block.caption)}</figcaption>` : ''}</figure>`;
+      return `<figure class="my-5 rounded-md border border-[#C6DDD4] bg-[#F2F8F5] px-4 py-3.5 overflow-x-auto"><div class="mb-1 text-[10px] font-bold uppercase tracking-wider text-[#087F65]">${lang === 'vi' ? 'Công thức tham chiếu' : 'Reference Formula'}</div><code class="knowledge-mono text-sm sm:text-[15px] font-semibold text-[#124E40]">${escapeHtml(block.expression)}</code>${block.caption ? `<figcaption class="mt-1.5 text-xs leading-relaxed text-slate-600">${escapeHtml(block.caption)}</figcaption>` : ''}</figure>`;
     case 'table':
-      return `<div class="my-5 overflow-x-auto rounded-md border border-slate-200"><table class="w-full border-collapse text-left text-xs sm:text-sm"><thead class="bg-[#F5F8F7] text-[#101B1A]"><tr>${block.headers.map((h) => `<th class="border-b border-slate-200 px-3 py-2 font-bold">${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody class="divide-y divide-slate-200 bg-white">${block.rows.map((row) => `<tr>${row.map((cell) => `<td class="px-3 py-2 align-top">${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      return `<div class="knowledge-article-wide-block knowledge-table-wrap my-6 overflow-x-auto rounded-md border border-slate-200 bg-white"><table class="w-full min-w-[520px] border-collapse text-left text-xs sm:text-sm"><thead class="bg-[#EFF5F2] text-[#101B1A]"><tr>${block.headers.map((h) => `<th scope="col" class="border-b border-slate-200 px-4 py-2.5 font-bold whitespace-nowrap">${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody class="divide-y divide-slate-200 bg-white">${block.rows.map((row) => `<tr>${row.map((cell) => `<td class="px-4 py-2.5 align-top leading-relaxed text-[#172322]">${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'note':
-      return `<aside class="my-5 rounded-md border border-[#CBD8D2] border-l-4 border-l-[#087F65] bg-[#F5F8F7] p-4 text-sm text-[#172322]">${block.title ? `<p class="font-bold text-[#124E40] mb-1">${escapeHtml(block.title)}</p>` : ''}<p>${escapeHtml(block.text)}</p></aside>`;
+      return `<aside class="my-5 rounded-md border border-[#C6DDD4] bg-[#F2F8F5] px-4 py-3.5 text-sm sm:text-[15px] leading-relaxed text-[#172322]">${block.title ? `<p class="font-bold text-[#124E40] mb-1">${escapeHtml(block.title)}</p>` : ''}<p>${escapeHtml(block.text)}</p></aside>`;
     case 'warning':
-      return `<aside class="my-5 rounded-md border border-amber-300 border-l-4 border-l-amber-600 bg-amber-50 p-4 text-sm text-amber-950">${block.title ? `<p class="font-bold mb-1">${escapeHtml(block.title)}</p>` : ''}<p>${escapeHtml(block.text)}</p></aside>`;
+      return `<aside class="my-5 rounded-md border border-amber-300 bg-amber-50/90 px-4 py-3.5 text-sm sm:text-[15px] leading-relaxed text-amber-950">${block.title ? `<p class="font-bold mb-1">${escapeHtml(block.title)}</p>` : ''}<p>${escapeHtml(block.text)}</p></aside>`;
     case 'diagram':
-      return `<figure class="my-6 rounded-md border border-slate-200 bg-white p-3 overflow-x-auto"><img src="${escapeHtml(block.src)}" alt="${escapeHtml(block.alt)}" width="${block.width}" height="${block.height}" loading="lazy" class="mx-auto max-w-full h-auto" />${block.caption ? `<figcaption class="mt-2 text-center text-xs text-slate-600">${escapeHtml(block.caption)}</figcaption>` : ''}</figure>`;
+      return `<figure class="knowledge-article-wide-block my-6 rounded-md border border-slate-200 bg-white p-3 overflow-x-auto"><img src="${escapeHtml(block.src)}" alt="${escapeHtml(block.alt)}" width="${block.width}" height="${block.height}" loading="lazy" class="mx-auto max-w-full h-auto" />${block.caption ? `<figcaption class="mt-2 text-center text-xs text-slate-600">${escapeHtml(block.caption)}</figcaption>` : ''}</figure>`;
   }
 }
 
@@ -265,6 +286,10 @@ function isStandaloneForHtml(article: KnowledgeArticle): boolean {
 export interface PageRenderOptions {
   isPreview?: boolean;
   allArticles?: readonly KnowledgeArticle[];
+  previewCounts?: {
+    published: number;
+    readyForReview: number;
+  };
 }
 
 export function buildArticleDetailHtml(
@@ -359,11 +384,11 @@ export function buildArticleDetailHtml(
               </div>
             </div>`
           : '';
-      videoSectionHtml = `<div id="react-video-player-root" data-slug="${escapeHtml(article.slug)}" class="my-6">
+      videoSectionHtml = `<div id="react-video-player-root" data-slug="${escapeHtml(article.slug)}">
           <figure class="rounded-md border border-slate-200 bg-white overflow-hidden">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-[#F5F8F7] px-4 py-2.5 text-xs">
               <span class="font-bold text-[#101B1A]">${lang === 'vi' ? 'Xem video kỹ thuật' : 'Watch Technical Video'}</span>
-              <span class="text-slate-600">${escapeHtml(pName)}${dur ? ` · ${escapeHtml(dur)}` : ''}</span>
+              <span class="font-semibold text-[#124E40]">${escapeHtml(pName)}${dur ? ` · ${escapeHtml(dur)}` : ''}</span>
             </div>
             <div class="bg-[#101B1A] p-6 text-center text-white">
               <p class="text-sm font-bold">${escapeHtml(article.video.videoTitle[lang])}</p>
@@ -378,9 +403,9 @@ export function buildArticleDetailHtml(
 
   const tocHtml =
     headings.length >= 2
-      ? `<nav aria-label="${lang === 'vi' ? 'Mục lục' : 'Table of contents'}" class="my-6 rounded-md border border-slate-200 bg-[#F9FBFA] p-4">
-          <p class="text-xs font-bold uppercase tracking-wider text-[#124E40] mb-2">${lang === 'vi' ? 'Nội dung chính' : 'Table of contents'}</p>
-          <ol class="list-decimal pl-5 space-y-1 text-sm text-[#172322]">
+      ? `<nav aria-label="${lang === 'vi' ? 'Mục lục' : 'Table of contents'}" class="rounded-md border border-slate-200 bg-[#F9FBFA] p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#124E40] mb-2">${lang === 'vi' ? 'Nội dung chính' : 'Key topics'}</p>
+          <ol class="list-decimal pl-5 space-y-1 text-sm leading-snug text-[#172322]">
             ${headings.map((h) => `<li><a href="#${escapeHtml(h.id)}" class="hover:text-[#124E40] underline-offset-2 hover:underline">${escapeHtml(h.text)}</a></li>`).join('')}
           </ol>
         </nav>`
@@ -394,7 +419,7 @@ export function buildArticleDetailHtml(
             .map((slug) => {
               const tool = CALCULATOR_SPECS.find((t) => t.slug === slug);
               if (!tool) return '';
-              return `<a href="/${lang}/tools/${tool.slug}/" class="rounded border border-slate-200 bg-[#F9FBFA] px-3.5 py-2.5 text-sm font-semibold text-[#124E40] hover:border-[#124E40]">${escapeHtml(tool.title[lang])} &rarr;</a>`;
+              return `<a href="/${lang}/tools/${tool.slug}/" class="rounded border border-slate-200 bg-[#F9FBFA] px-3.5 py-2.5 text-sm font-semibold text-[#124E40] transition-colors hover:border-[#124E40]">${escapeHtml(tool.title[lang])} &rarr;</a>`;
             })
             .join('')}
         </div>
@@ -432,20 +457,175 @@ export function buildArticleDetailHtml(
 
   const reviewNoticeHtml =
     isPreview && article.reviewNotice?.[lang]
-      ? `<aside class="my-5 rounded-md border border-amber-300 border-l-4 border-l-amber-600 bg-amber-50 p-3.5 text-xs text-amber-950"><strong>${
+      ? `<aside class="my-5 rounded-md border border-amber-300 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-950"><strong>${
           lang === 'vi' ? 'Ghi chú rà soát kỹ thuật: ' : 'Technical review note: '
         }</strong>${escapeHtml(article.reviewNotice[lang])}</aside>`
       : '';
 
+  const serviceMapping = resolveArticleServiceMapping(article);
+  const serviceSlugs = [
+    serviceMapping.primaryService,
+    ...serviceMapping.secondaryServices,
+  ];
+  const resolvedServices = serviceSlugs
+    .map((slug) => getServiceLinkInfo(slug, lang))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
+  const primaryServiceInfo = resolvedServices[0] ?? null;
+
+  const contextualHeadings: Record<string, { vi: string; en: string }> = {
+    'engineering-outsourcing': {
+      vi: 'Cần hỗ trợ lập hồ sơ E&I / I&C hoặc CAD/BIM?',
+      en: 'Need E&I / I&C Documentation or CAD/BIM Support?',
+    },
+    'instrumentation-control': {
+      vi: 'Đang lựa chọn hoặc thiết kế thiết bị đo lường I&C?',
+      en: 'Selecting or Designing Instrumentation & Control Systems?',
+    },
+    'industrial-automation': {
+      vi: 'Cần tư vấn tích hợp PLC, HMI hoặc SCADA?',
+      en: 'Need PLC, HMI or SCADA Integration Support?',
+    },
+    'industrial-electrical': {
+      vi: 'Cần tư vấn thiết kế hoặc kiểm tra hệ thống điện công nghiệp?',
+      en: 'Need Industrial Electrical Design or Review Support?',
+    },
+    'environmental-monitoring': {
+      vi: 'Đang triển khai hoặc nâng cấp hệ thống CEMS / WQMS?',
+      en: 'Planning or Upgrading a CEMS / WQMS System?',
+    },
+    'commissioning-troubleshooting': {
+      vi: 'Cần kỹ sư hỗ trợ chạy thử hoặc xử lý sự cố hiện trường?',
+      en: 'Need Commissioning or Field Troubleshooting Support?',
+    },
+  };
+
+  const contextualIntentLabels: Record<string, { vi: string; en: string }> = {
+    quote: { vi: 'Yêu cầu báo giá', en: 'Request a Quote' },
+    sample: { vi: 'Yêu cầu hồ sơ mẫu', en: 'Request Sample Documents' },
+    consultation: { vi: 'Trao đổi với kỹ sư', en: 'Talk to an Engineer' },
+  };
+
+  const contextualHeading =
+    contextualHeadings[serviceMapping.primaryService]?.[lang] ??
+    (lang === 'vi'
+      ? 'Bạn cần hỗ trợ cho dự án kỹ thuật?'
+      : 'Need engineering support for your project?');
+  const contextualButtonLabel =
+    contextualIntentLabels[serviceMapping.rfqIntent]?.[lang] ??
+    getRfqIntentCtaLabel(serviceMapping.rfqIntent, lang);
+
+  const relatedServicesHtml = resolvedServices.length
+    ? `<section class="mt-6 rounded-md border border-[#CBD8D2] bg-[#F9FBFA] p-5">
+        <h2 class="text-base font-bold text-[#101B1A] mb-3">${lang === 'vi' ? 'Dịch vụ kỹ thuật liên quan' : 'Related Engineering Services'}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          ${resolvedServices
+            .map(
+              (svc, idx) =>
+                `<a href="${escapeHtml(svc.href)}" class="rounded border ${
+                  idx === 0
+                    ? 'border-[#124E40] bg-white text-[#124E40]'
+                    : 'border-slate-200 bg-white text-[#172322] hover:border-[#124E40]'
+                } px-3.5 py-2.5 text-sm font-semibold transition-colors">${escapeHtml(svc.label)} &rarr;</a>`
+            )
+            .join('')}
+        </div>
+      </section>`
+    : '';
+
+  const ctaHref = buildRfqHref(lang, serviceMapping.primaryService, serviceMapping.rfqIntent);
+  const ctaButtonLabel = getRfqIntentCtaLabel(serviceMapping.rfqIntent, lang);
+
+  const contextualEnquiryCardHtml = `<aside class="rounded-md border border-[#1E3F38] bg-[#0F2420] p-5 text-[#F5F8F7]">
+          <p class="knowledge-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#55E6C1]">HAILAM E&amp;C</p>
+          <h2 class="mt-1.5 text-base font-bold leading-snug text-white">${escapeHtml(contextualHeading)}</h2>
+          <p class="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-[#CFE0DC]">${
+            lang === 'vi'
+              ? 'Gửi thông tin sơ bộ về phạm vi dự án, thiết bị hoặc hồ sơ cần phối hợp để trao đổi trực tiếp cùng đội ngũ kỹ sư.'
+              : 'Share your project scope, instrumentation requirements, or deliverable package to discuss directly with our engineers.'
+          }</p>
+          <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2.5">
+            <a href="${escapeHtml(ctaHref)}" class="inline-flex min-h-[40px] items-center rounded bg-[#C81010] hover:bg-[#A30E0E] transition-colors px-4 py-2 text-xs sm:text-sm font-semibold text-white">${escapeHtml(contextualButtonLabel)} &rarr;</a>
+            ${
+              primaryServiceInfo
+                ? `<a href="${escapeHtml(primaryServiceInfo.href)}" class="text-xs font-semibold text-[#CBE4DD] underline-offset-4 hover:text-[#55E6C1] hover:underline">${escapeHtml(primaryServiceInfo.label)} &rarr;</a>`
+                : ''
+            }
+          </div>
+        </aside>`;
+
+  const hasVideoAndGuide =
+    Boolean(article.video && (isPreview || article.video.publicationStatus === 'published')) &&
+    blocks.length > 0 &&
+    !article.video?.transcript?.[lang]?.trim();
+
+  const guideLabel = hasVideoAndGuide
+    ? lang === 'vi'
+      ? 'Video + Hướng dẫn kỹ thuật'
+      : 'Video + Technical Guide'
+    : article.video && (isPreview || article.video.publicationStatus === 'published')
+    ? lang === 'vi'
+      ? 'Video kỹ thuật'
+      : 'Technical Video'
+    : lang === 'vi'
+    ? 'Hướng dẫn kỹ thuật'
+    : 'Technical Guide';
+
+  const educationalGuideNoteHtml = hasVideoAndGuide
+    ? `<p class="mb-6 rounded-md border border-slate-200 bg-[#F9FBFA] px-4 py-2.5 text-xs leading-relaxed text-slate-600">${
+        lang === 'vi'
+          ? 'Lưu ý biên tập: Bài viết dưới đây là hướng dẫn kỹ thuật minh họa theo chủ đề, không phải bản chép lời (transcript) nguyên văn từ video.'
+          : 'Editorial note: The article below is an educational technical guide covering this topic, not a verbatim transcript of the video.'
+      }</p>`
+    : '';
+
   const ctaHeading = article.ctaText?.[lang]
     ? article.ctaText[lang]
-    : lang === 'vi'
-    ? 'Bạn cần hỗ trợ cho dự án kỹ thuật?'
-    : 'Need engineering support for your project?';
+    : contextualHeading;
 
   const robotsMeta = isPreview ? 'noindex, nofollow' : 'index, follow';
 
   const ownershipMarker = isPreview ? '' : `${GENERATED_ARTICLE_MARKER}\n`;
+
+  const hasRenderableVideo = Boolean(videoSectionHtml);
+
+  const heroSectionHtml = hasRenderableVideo
+    ? `<div class="flex flex-col gap-6 lg:grid lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr] lg:gap-x-10 xl:gap-x-12 lg:gap-y-5 lg:items-start">
+          <div class="order-1 lg:col-start-6 lg:col-span-7 lg:row-start-1">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+              <a href="/${lang}/knowledge/?category=${escapeHtml(article.category)}" class="font-bold uppercase tracking-wider text-[#087F65] hover:underline">${escapeHtml(cat.label[lang])}</a>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span class="font-semibold text-[#124E40]">${escapeHtml(guideLabel)}</span>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span class="knowledge-mono text-slate-500">${article.estimatedReadingTime[lang]} ${lang === 'vi' ? 'phút đọc' : 'min read'}</span>
+            </div>
+            <h1 class="mt-2.5 text-2xl sm:text-3xl lg:text-[32px] font-bold leading-tight tracking-tight text-[#101B1A]">${escapeHtml(article.title[lang])}</h1>
+            <p class="mt-3 text-base lg:text-[17px] leading-[1.65] text-slate-600">${escapeHtml(article.excerpt[lang])}</p>
+          </div>
+          <div class="order-2 lg:col-start-1 lg:col-span-5 lg:row-start-1 lg:row-span-3">
+            ${videoSectionHtml}
+          </div>
+          ${
+            tocHtml
+              ? `<div class="order-3 lg:col-start-6 lg:col-span-7 lg:row-start-2">${tocHtml}</div>`
+              : ''
+          }
+          <div class="order-4 lg:col-start-6 lg:col-span-7 lg:row-start-3">
+            ${contextualEnquiryCardHtml}
+          </div>
+        </div>`
+    : `<div class="knowledge-article-prose mx-auto">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+            <a href="/${lang}/knowledge/?category=${escapeHtml(article.category)}" class="font-bold uppercase tracking-wider text-[#087F65] hover:underline">${escapeHtml(cat.label[lang])}</a>
+            <span class="text-slate-300" aria-hidden="true">·</span>
+            <span class="font-semibold text-[#124E40]">${escapeHtml(guideLabel)}</span>
+            <span class="text-slate-300" aria-hidden="true">·</span>
+            <span class="knowledge-mono text-slate-500">${article.estimatedReadingTime[lang]} ${lang === 'vi' ? 'phút đọc' : 'min read'}</span>
+          </div>
+          <h1 class="mt-2.5 text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-[#101B1A]">${escapeHtml(article.title[lang])}</h1>
+          <p class="mt-3 text-base lg:text-[17px] leading-[1.65] text-slate-600 pb-5 border-b border-slate-200">${escapeHtml(article.excerpt[lang])}</p>
+          ${tocHtml ? `<div class="mt-6">${tocHtml}</div>` : ''}
+          <div class="mt-6">${contextualEnquiryCardHtml}</div>
+        </div>`;
 
   return `<!DOCTYPE html>
 ${ownershipMarker}<html lang="${lang}">
@@ -482,33 +662,43 @@ ${JSON.stringify(jsonLd, null, 2)}
   <div class="min-h-screen flex flex-col">
     ${previewBannerHtml}
     ${buildHeader(lang, peerHref)}
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
-      <article class="knowledge-article-prose mx-auto rounded-md border border-slate-200 bg-white px-5 py-7 sm:px-9 sm:py-9">
-        <nav aria-label="Breadcrumb" class="mb-4 text-xs text-slate-600">
-          <a href="/${lang}/" class="hover:text-[#124E40]">${lang === 'vi' ? 'Trang chủ' : 'Home'}</a> /
-          <a href="/${lang}/knowledge/" class="hover:text-[#124E40]">${lang === 'vi' ? 'Kiến thức kỹ thuật' : 'Technical Knowledge'}</a> /
-          <span class="font-semibold text-[#101B1A]" aria-current="page">${escapeHtml(article.title[lang])}</span>
-        </nav>
-        <p class="text-xs font-bold uppercase tracking-wider text-[#087F65]">${escapeHtml(cat.label[lang])}${article.topicId ? ` · <span class="knowledge-mono">${escapeHtml(article.topicId)}</span>` : ''}</p>
-        <h1 class="mt-2 text-2xl sm:text-3xl font-bold leading-tight text-[#101B1A]">${escapeHtml(article.title[lang])}</h1>
-        <p class="mt-3 text-base leading-relaxed text-slate-600 border-b border-slate-200 pb-5">${escapeHtml(article.excerpt[lang])}</p>
-        ${videoSectionHtml}
-        ${tocHtml}
-        <div>
-          ${blocks.map(renderContentBlock).join('\n          ')}
+    <main class="flex-1 w-full px-4 sm:px-6 py-6 sm:py-8">
+      <article class="knowledge-article-shell mx-auto rounded-md border border-slate-200 bg-white px-5 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-9">
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5 text-xs text-slate-600">
+          <nav aria-label="Breadcrumb" class="min-w-0">
+            <a href="/${lang}/" class="hover:text-[#124E40]">${lang === 'vi' ? 'Trang chủ' : 'Home'}</a> /
+            <a href="/${lang}/knowledge/" class="hover:text-[#124E40]">${lang === 'vi' ? 'Kiến thức kỹ thuật' : 'Technical Knowledge'}</a> /
+            <span class="font-semibold text-[#101B1A]" aria-current="page">${escapeHtml(article.title[lang])}</span>
+          </nav>
+          <a href="/${lang}/knowledge/" class="shrink-0 font-semibold text-[#124E40] hover:underline">&larr; ${lang === 'vi' ? 'Quay lại thư viện' : 'Back to Library'}</a>
         </div>
-        ${reviewNoticeHtml}
-        ${relatedToolsHtml}
-        ${relatedArticlesHtml}
-        <section class="mt-8 rounded-md bg-[#101B1A] px-5 py-6 text-white">
-          <h2 class="text-lg font-bold">${escapeHtml(ctaHeading)}</h2>
-          <p class="mt-1.5 text-sm text-slate-300">${
-            lang === 'vi'
-              ? 'Trao đổi với kỹ sư Hải Lam E&amp;C về yêu cầu thiết kế, tích hợp hệ thống và giải pháp kỹ thuật phù hợp.'
-              : 'Discuss your design, system integration and engineering requirements with HAILAM E&amp;C.'
-          }</p>
-          <a href="/${lang}/#contact" class="mt-4 inline-flex items-center rounded bg-[#C81010] px-5 py-2.5 text-sm font-semibold text-white">${lang === 'vi' ? 'Trao đổi với kỹ sư HAILAM E&amp;C' : 'Discuss with HAILAM E&amp;C'}</a>
-        </section>
+
+        ${heroSectionHtml}
+
+        <div class="mt-8 border-t border-slate-200 pt-7">
+          <div class="knowledge-article-prose mx-auto">
+            ${educationalGuideNoteHtml}
+            <div>
+              ${blocks.map((block) => renderContentBlock(block, lang)).join('\n              ')}
+            </div>
+            ${reviewNoticeHtml}
+            ${relatedToolsHtml}
+            ${relatedServicesHtml}
+            ${relatedArticlesHtml}
+            <section class="mt-8 rounded-md bg-[#101B1A] px-5 py-6 sm:px-6 text-white">
+              <h2 class="text-lg font-bold">${escapeHtml(ctaHeading)}</h2>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-300">${
+                lang === 'vi'
+                  ? 'Trao đổi với kỹ sư Hải Lam E&amp;C về yêu cầu thiết kế, tích hợp hệ thống và giải pháp kỹ thuật phù hợp.'
+                  : 'Discuss your design, system integration and engineering requirements with HAILAM E&amp;C.'
+              }</p>
+              <a href="${escapeHtml(ctaHref)}" class="mt-4 inline-flex items-center rounded bg-[#C81010] hover:bg-[#A30E0E] transition-colors px-5 py-2.5 text-sm font-semibold text-white">${escapeHtml(ctaButtonLabel)} &rarr;</a>
+            </section>
+            <div class="mt-6 border-t border-slate-200 pt-4 text-xs">
+              <a href="/${lang}/knowledge/" class="font-semibold text-[#124E40] hover:underline">&larr; ${lang === 'vi' ? 'Quay lại thư viện kiến thức kỹ thuật' : 'Back to Technical Knowledge Library'}</a>
+            </div>
+          </div>
+        </div>
       </article>
     </main>
     ${buildFooter(lang)}
@@ -541,11 +731,17 @@ export function buildHubPageHtml(lang: Lang, opts: PageRenderOptions = {}): stri
 
   const visible = opts.allArticles ? [...opts.allArticles] : getVisibleArticles();
   const robotsMeta = isPreview ? 'noindex, nofollow' : 'index, follow';
+  const bannerDetailVi = opts.previewCounts
+    ? `Bao gồm ${opts.previewCounts.published} chủ đề đã xuất bản + ${opts.previewCounts.readyForReview} chủ đề ready_for_review (noindex)`
+    : 'Bao gồm các chủ đề ready_for_review và đã xuất bản (noindex)';
+  const bannerDetailEn = opts.previewCounts
+    ? `Includes ${opts.previewCounts.published} published + ${opts.previewCounts.readyForReview} ready_for_review topics (noindex)`
+    : 'Includes ready_for_review and published topics (noindex)';
   const previewBannerHtml = isPreview
     ? `<div role="note" class="bg-amber-100 border-b border-amber-300 text-amber-950 text-xs font-semibold px-4 py-2 text-center">${
         lang === 'vi'
-          ? 'BẢN XEM TRƯỚC BIÊN TẬP NỘI BỘ — Bao gồm 34 chủ đề ready_for_review (chưa xuất bản)'
-          : 'LOCAL EDITORIAL PREVIEW — Includes 34 ready_for_review topics (unpublished)'
+          ? `BẢN XEM TRƯỚC BIÊN TẬP NỘI BỘ — ${bannerDetailVi}`
+          : `LOCAL EDITORIAL PREVIEW — ${bannerDetailEn}`
       }</div>`
     : '';
   const jsonLd = {
@@ -640,7 +836,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   <div class="min-h-screen flex flex-col">
     ${previewBannerHtml}
     ${buildHeader(lang, peerHref)}
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
       <div id="react-knowledge-root">
         ${buildHubStaticFallback(lang, opts.allArticles)}
       </div>
@@ -780,6 +976,51 @@ export function reconcileSitemapWithKnowledgeUrls(
   fs.writeFileSync(sitemapPath, finalXml, 'utf-8');
 }
 
+export function buildVideoSitemapXml(
+  published: readonly KnowledgeArticle[],
+  siteOrigin = 'https://hailamec.com'
+): { xml: string | null; entryCount: number } {
+  const viEntries = buildVideoSitemapEntries(published, 'vi', siteOrigin);
+  const enEntries = buildVideoSitemapEntries(published, 'en', siteOrigin);
+  const allEntries = [...viEntries, ...enEntries];
+  if (allEntries.length === 0) {
+    return { xml: null, entryCount: 0 };
+  }
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+${GENERATED_VIDEO_SITEMAP_MARKER}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+${allEntries.join('\n')}
+</urlset>
+`;
+  return { xml, entryCount: allEntries.length };
+}
+
+export function reconcileVideoSitemap(
+  published: readonly KnowledgeArticle[],
+  rootDir: string = ROOT,
+  siteOrigin = 'https://hailamec.com'
+): { emitted: boolean; entryCount: number; removed: boolean } {
+  const sitemapPath = path.join(rootDir, 'public/video-sitemap.xml');
+  const { xml, entryCount } = buildVideoSitemapXml(published, siteOrigin);
+
+  if (xml) {
+    fs.mkdirSync(path.dirname(sitemapPath), { recursive: true });
+    fs.writeFileSync(sitemapPath, xml, 'utf-8');
+    return { emitted: true, entryCount, removed: false };
+  }
+
+  // Safely clean up stale generator-owned video-sitemap.xml when 0 eligible entries exist
+  if (fs.existsSync(sitemapPath)) {
+    const existing = fs.readFileSync(sitemapPath, 'utf-8');
+    if (existing.includes(GENERATED_VIDEO_SITEMAP_MARKER)) {
+      fs.unlinkSync(sitemapPath);
+      return { emitted: false, entryCount: 0, removed: true };
+    }
+  }
+  return { emitted: false, entryCount: 0, removed: false };
+}
+
 function runCli(): void {
   const duplicateTopicIds = findDuplicateTopicIds(getVisibleArticles());
   if (duplicateTopicIds.length > 0) {
@@ -799,9 +1040,10 @@ function runCli(): void {
   }
 
   reconcileSitemapWithKnowledgeUrls(publishedStandalone, ROOT, removedUrls);
+  const videoSitemapResult = reconcileVideoSitemap(publishedStandalone, ROOT);
 
   console.log(
-    `Generated 2 Knowledge Hub pages + ${publishedStandalone.length * 2} standalone article detail pages + removed ${removedFiles.length} obsolete generated page(s) + reconciled public/sitemap.xml`
+    `Generated 2 Knowledge Hub pages + ${publishedStandalone.length * 2} standalone article detail pages + removed ${removedFiles.length} obsolete generated page(s) + reconciled public/sitemap.xml + video-sitemap(emitted=${videoSitemapResult.emitted}, entries=${videoSitemapResult.entryCount}, removed=${videoSitemapResult.removed})`
   );
 }
 

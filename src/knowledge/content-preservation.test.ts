@@ -16,13 +16,17 @@ const REAL_CSV_PATH = path.join(ROOT, 'content/video-catalog.csv');
 const rawCsv = fs.readFileSync(REAL_CSV_PATH, 'utf8');
 
 function replaceStatusForAll(csv: string, nextStatus: string): string {
-  return csv.replace(/,ready_for_review(?=\r?\n|$)/g, `,${nextStatus}`);
+  return csv.replace(
+    /,(?:draft|ready_for_review|published|archived)(?=\r?\n|$)/g,
+    `,${nextStatus}`
+  );
 }
 
 function replaceStatusForTopics(
   csv: string,
   allowedIds: ReadonlySet<string>,
-  nextStatus: string
+  nextStatus: string,
+  otherStatus = 'ready_for_review'
 ): string {
   return csv
     .split(/\r?\n/)
@@ -30,8 +34,11 @@ function replaceStatusForTopics(
       if (idx === 0 || !line.trim()) return line;
       const firstComma = line.indexOf(',');
       const topicId = firstComma > 0 ? line.slice(0, firstComma).trim() : '';
-      if (!allowedIds.has(topicId)) return line;
-      return line.replace(/,ready_for_review$/, `,${nextStatus}`);
+      const target = allowedIds.has(topicId) ? nextStatus : otherStatus;
+      return line.replace(
+        /,(?:draft|ready_for_review|published|archived)$/,
+        `,${target}`
+      );
     })
     .join('\n');
 }
@@ -44,7 +51,12 @@ const previewResult = validateAndBuildCatalog(rawCsv, {
 });
 assert.equal(previewResult.errors.length, 0, `Preview errors: ${JSON.stringify(previewResult.errors)}`);
 assert.equal(previewResult.totalRows, 34);
-assert.equal(previewResult.countsByStatus.ready_for_review, 34);
+assert.equal(
+  previewResult.countsByStatus.published + previewResult.countsByStatus.ready_for_review,
+  34
+);
+assert.equal(previewResult.countsByStatus.draft, 0);
+assert.equal(previewResult.countsByStatus.archived, 0);
 assert.equal(previewResult.publishedEntries.length, 34);
 
 const publishedCsv = replaceStatusForAll(rawCsv, 'published');

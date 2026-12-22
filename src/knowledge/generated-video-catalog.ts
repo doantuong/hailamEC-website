@@ -3,4 +3,4541 @@
 // Draft, ready_for_review, and archived rows are strictly excluded from frontend bundles.
 import type { KnowledgeArticle } from './types';
 
-export const PUBLISHED_VIDEO_CATALOG: readonly KnowledgeArticle[] = [];
+export const PUBLISHED_VIDEO_CATALOG: readonly KnowledgeArticle[] = [
+  {
+    "id": "vid-hlvid-001",
+    "topicId": "HLVID-001",
+    "slug": "plc-phan-biet-du-lieu-nhiet-do-va-ap-suat-tren-cung-duong-truyen",
+    "category": "plc-scada",
+    "title": {
+      "vi": "PLC phân biệt dữ liệu nhiệt độ và áp suất trên cùng đường truyền",
+      "en": "How a PLC distinguishes temperature and pressure data on the same communication link"
+    },
+    "excerpt": {
+      "vi": "Giải thích cách PLC tách riêng giá trị nhiệt độ và áp suất khi dùng chung cáp truyền thông thông qua địa chỉ thiết bị, thanh ghi dữ liệu và ánh xạ thẻ tín hiệu.",
+      "en": "Explains how a PLC separates temperature and pressure readings over a shared communication cable using device addressing, data registers, and tag mapping."
+    },
+    "keywords": {
+      "vi": [
+        "PLC",
+        "truyền thông công nghiệp",
+        "Modbus",
+        "Profinet",
+        "nhiệt độ",
+        "áp suất",
+        "địa chỉ thiết bị",
+        "thanh ghi"
+      ],
+      "en": [
+        "PLC",
+        "industrial communication",
+        "Modbus",
+        "Profinet",
+        "temperature",
+        "pressure",
+        "device addressing",
+        "registers"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "tong-quan",
+          "text": "Mục đích và bản chất kỹ thuật"
+        },
+        {
+          "type": "paragraph",
+          "text": "Khi nhiệt độ và áp suất truyền về PLC trên cùng một tuyến cáp bus công nghiệp (như RS-485 hoặc Ethernet công nghiệp), PLC không phân biệt dữ liệu dựa trên dây dẫn vật lý mà dựa trên địa chỉ thiết bị, vùng nhớ thanh ghi (register/address) và cấu trúc khung bản tin do giao thức quy định."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "nguyen-ly",
+          "text": "Cơ chế phân tách dữ liệu trên đường truyền chung"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Địa chỉ nút mạng (Node ID / IP Address): Mỗi bộ truyền tín hiệu hoặc bộ thu thập I/O có một định danh duy nhất trên mạng.",
+            "Bản đồ thanh ghi (Register / Tag Map): Quy định rõ ô nhớ nào chứa giá trị nhiệt độ, ô nhớ nào chứa áp suất và kiểu dữ liệu tương ứng.",
+            "Đơn vị và hệ số quy đổi (Scaling): Dữ liệu thô phải được ghép đúng số thanh ghi (ví dụ 16-bit hoặc 32-bit float) và hệ số chia trước khi hiển thị lên HMI/SCADA."
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Phương thức",
+            "Cách phân biệt tín hiệu",
+            "Điểm dễ nhầm"
+          ],
+          "rows": [
+            [
+              "Analog 4–20 mA riêng biệt",
+              "Từng kênh vật lý trên module AI",
+              "Đấu nhầm kênh tại terminal"
+            ],
+            [
+              "Truyền thông số (Fieldbus/Ethernet)",
+              "Địa chỉ thiết bị + địa chỉ thanh ghi",
+              "Lệch offset thanh ghi hoặc sai thứ tự byte"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Lưu ý thực tế",
+          "text": "Khi tích hợp thiết bị đa biến, cần lưu bảng ánh xạ thanh ghi đã xác nhận cùng tài liệu nhà sản xuất vào hồ sơ hoàn công để thuận tiện bảo trì và xử lý sự cố. Đây là nội dung giải thích kỹ thuật độc lập, không phải bản chép lời video."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "overview",
+          "text": "Purpose and Technical Concept"
+        },
+        {
+          "type": "paragraph",
+          "text": "When temperature and pressure readings travel to a PLC over a shared industrial bus (such as RS-485 or industrial Ethernet), the PLC does not separate values by physical wire color or pair. Instead, it identifies each variable through device addressing, register or memory offsets, and protocol frame structure."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "principle",
+          "text": "How Data Is Separated on a Shared Link"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Node or IP addressing: Each transmitter or remote I/O station holds a unique network identifier.",
+            "Register or tag map: Defines which register holds temperature versus pressure, along with the expected data type.",
+            "Scaling and byte order: Raw values must be decoded with the matching word length (for example 16-bit integer or 32-bit float) and scaling factor before reaching HMI/SCADA displays."
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Signal Method",
+            "Separation Mechanism",
+            "Common Pitfall"
+          ],
+          "rows": [
+            [
+              "Dedicated 4–20 mA loops",
+              "Separate physical channel on AI module",
+              "Cross-wired terminals in marshalling cabinet"
+            ],
+            [
+              "Digital bus / Ethernet",
+              "Device address + register/tag mapping",
+              "Off-by-one register offset or swapped byte order"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Engineering Note",
+          "text": "Always archive the verified register map alongside OEM manuals inside the as-built package to streamline commissioning and troubleshooting. This is an independent technical explanation, not a verified video transcript."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-001",
+      "videoTitle": {
+        "vi": "PLC phân biệt dữ liệu nhiệt độ và áp suất trên cùng đường truyền",
+        "en": "How a PLC distinguishes temperature and pressure data on the same communication link"
+      },
+      "videoDescription": {
+        "vi": "Giải thích cách PLC tách riêng giá trị nhiệt độ và áp suất khi dùng chung cáp truyền thông thông qua địa chỉ thiết bị, thanh ghi dữ liệu và ánh xạ thẻ tín hiệu.",
+        "en": "Explains how a PLC separates temperature and pressure readings over a shared communication cable using device addressing, data registers, and tag mapping."
+      },
+      "provider": "tiktok",
+      "videoId": "7655258636440063239",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7655258636440063239",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7655258636440063239"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [
+      "plc-analog-scaling",
+      "plc-io-estimator"
+    ],
+    "relatedServices": [
+      {
+        "vi": "Tích hợp PLC / SCADA",
+        "en": "PLC & SCADA Integration"
+      }
+    ],
+    "relatedArticles": [
+      "plc-giao-tiep-voi-cam-bien-nhu-the-nao",
+      "cung-cap-rj45-nhung-plc-khong-giao-tiep-duoc"
+    ],
+    "ctaText": {
+      "vi": "Cần hỗ trợ tích hợp mạng truyền thông PLC, chuẩn hóa bảng địa chỉ thanh ghi và ánh xạ tag SCADA?",
+      "en": "Need support integrating PLC communication networks, register maps, and SCADA tag structures?"
+    },
+    "seoTitle": {
+      "vi": "PLC phân biệt dữ liệu nhiệt độ và áp suất trên cùng đường truyền | HAILAM E&C",
+      "en": "How a PLC distinguishes temperature and pressure data on the same communication link | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Giải thích cách PLC tách riêng giá trị nhiệt độ và áp suất khi dùng chung cáp truyền thông thông qua địa chỉ thiết bị, thanh ghi dữ liệu và ánh xạ thẻ tín hiệu.",
+      "en": "Explains how a PLC separates temperature and pressure readings over a shared communication cable using device addressing, data registers, and tag mapping."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-005",
+    "topicId": "HLVID-005",
+    "slug": "plc-nhan-tin-hieu-da-du-de-xac-nhan-loop-dung-chua",
+    "category": "instrumentation",
+    "title": {
+      "vi": "PLC nhận tín hiệu đã đủ để xác nhận loop đúng chưa?",
+      "en": "Is signal presence on the PLC enough to verify an instrument loop?"
+    },
+    "excerpt": {
+      "vi": "Phân biệt giữa việc PLC nhìn thấy giá trị tín hiệu và quy trình kiểm tra loop hoàn chỉnh từ cảm biến, đấu nối, scaling, ngưỡng cảnh báo đến hàm ý vận hành.",
+      "en": "Distinguishes basic PLC signal reception from complete loop verification covering field sensor checks, wiring, scaling, alarm thresholds, and operational validity."
+    },
+    "keywords": {
+      "vi": [
+        "kiểm tra loop",
+        "loop check",
+        "PLC",
+        "4-20 mA",
+        "xác nhận tín hiệu",
+        "chạy thử"
+      ],
+      "en": [
+        "loop check",
+        "loop verification",
+        "PLC",
+        "4-20 mA",
+        "commissioning",
+        "scaling"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "phan-biet",
+          "text": "Nhận tín hiệu ở PLC khác gì xác nhận loop đúng?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Việc màn hình PLC hiển thị một con số khác 0 hoặc biến thiên nhẹ chỉ chứng minh mạch điện đang thông và module AI đọc được dòng điện. Điều đó chưa đủ để khẳng định cảm biến đúng tag, đúng dải đo, đúng chiều đấu nối hay logic cảnh báo/liên động sẽ kích hoạt chính xác."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Hạng mục",
+            "Chỉ thấy tín hiệu tại PLC",
+            "Kiểm tra loop hoàn chỉnh (Loop Check)"
+          ],
+          "rows": [
+            [
+              "Định danh tag",
+              "Chưa chắc đúng thiết bị hiện trường",
+              "Xác nhận đúng tag P&ID, đúng hộp nối và terminal"
+            ],
+            [
+              "Dải đo & Scaling",
+              "Có thể sai LRV/URV hoặc đơn vị",
+              "Kiểm tra các điểm chuẩn (ví dụ 0/25/50/75/100% dải)"
+            ],
+            [
+              "Cảnh báo & lỗi dây",
+              "Chưa kiểm chứng ngưỡng alarm",
+              "Xác nhận HH/H/L/LL và phản ứng khi đứt cáp/bão hòa"
+            ],
+            [
+              "Chấp hành/SCADA",
+              "Chưa xác nhận giao diện vận hành",
+              "Đối chiếu giá trị hiển thị, xu hướng và quyền thao tác"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "quy-trinh",
+          "text": "Các bước kiểm tra thực tiễn"
+        },
+        {
+          "type": "paragraph",
+          "text": "Thực hiện kiểm tra end-to-end từ đầu cực cảm biến hoặc bộ phát dòng mẫu đến màn hình SCADA/HMI, bao gồm đối chiếu chiều tác động Fail-Safe của van điều khiển (nếu có) và ký xác nhận biên bản theo từng loop."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "distinction",
+          "text": "PLC Signal Presence vs Complete Loop Verification"
+        },
+        {
+          "type": "paragraph",
+          "text": "Seeing a non-zero or fluctuating reading inside a PLC only proves electrical continuity and basic AI card operation. It does not confirm that the reading belongs to the correct field tag, uses the right engineering range, or triggers alarms and interlocks accurately."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Check Area",
+            "Signal Presence Only",
+            "Complete Loop Verification"
+          ],
+          "rows": [
+            [
+              "Tag identity",
+              "Risk of swapped field signals",
+              "Confirmed from field tag through JB and marshalling to PLC"
+            ],
+            [
+              "Range & scaling",
+              "LRV/URV or unit mismatch possible",
+              "Verified across test points (e.g., 0/25/50/75/100% span)"
+            ],
+            [
+              "Alarms & fault states",
+              "Unverified trip/alarm response",
+              "Confirmed HH/H/L/LL and open-wire/NAMUR fault behavior"
+            ],
+            [
+              "HMI / SCADA check",
+              "Unconfirmed operator view",
+              "Display units, trends, and operator tags reconciled"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "workflow",
+          "text": "Recommended Practice"
+        },
+        {
+          "type": "paragraph",
+          "text": "Execute end-to-end checks from the field terminals (or calibrated current source) right up to the operator workstation, including fail-safe action verification for final control elements, and record formal sign-off per loop tag."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-005",
+      "videoTitle": {
+        "vi": "PLC nhận tín hiệu đã đủ để xác nhận loop đúng chưa?",
+        "en": "Is signal presence on the PLC enough to verify an instrument loop?"
+      },
+      "videoDescription": {
+        "vi": "Phân biệt giữa việc PLC nhìn thấy giá trị tín hiệu và quy trình kiểm tra loop hoàn chỉnh từ cảm biến, đấu nối, scaling, ngưỡng cảnh báo đến hàm ý vận hành.",
+        "en": "Distinguishes basic PLC signal reception from complete loop verification covering field sensor checks, wiring, scaling, alarm thresholds, and operational validity."
+      },
+      "provider": "tiktok",
+      "videoId": "7681951895694494983",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7681951895694494983",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7681951895694494983",
+        "facebook": "https://www.facebook.com/reel/877778601932451/"
+      },
+      "relatedVideoLinks": [
+        {
+          "provider": "facebook_reels",
+          "url": "https://www.facebook.com/reel/877778601932451/"
+        }
+      ]
+    },
+    "relatedTools": [
+      "4-20ma-loop-scaling",
+      "plc-analog-scaling"
+    ],
+    "relatedServices": [
+      {
+        "vi": "Thiết kế chi tiết đo lường",
+        "en": "Instrumentation Detailed Engineering"
+      }
+    ],
+    "relatedArticles": [
+      "loop-diagram-va-duong-di-tin-hieu-420-ma",
+      "i-o-list-tu-p-id-den-plc-va-dcs"
+    ],
+    "ctaText": {
+      "vi": "Cần xây dựng quy trình Loop Check, danh mục kiểm tra I/O và hồ sơ chạy thử (commissioning) cho dự án?",
+      "en": "Need structured loop-check procedures, I/O verification lists, and commissioning documentation?"
+    },
+    "seoTitle": {
+      "vi": "PLC nhận tín hiệu đã đủ để xác nhận loop đúng chưa? | HAILAM E&C",
+      "en": "Is signal presence on the PLC enough to verify an instrument loop? | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Phân biệt giữa việc PLC nhìn thấy giá trị tín hiệu và quy trình kiểm tra loop hoàn chỉnh từ cảm biến, đấu nối, scaling, ngưỡng cảnh báo đến hàm ý vận hành.",
+      "en": "Distinguishes basic PLC signal reception from complete loop verification covering field sensor checks, wiring, scaling, alarm thresholds, and operational validity."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-006",
+    "topicId": "HLVID-006",
+    "slug": "can-gi-ngoai-p-id-de-lap-transmitter",
+    "category": "engineering-practice",
+    "title": {
+      "vi": "Cần gì ngoài P&ID để lắp transmitter?",
+      "en": "What is needed beyond a P&ID to install a transmitter?"
+    },
+    "excerpt": {
+      "vi": "Tổng hợp các tài liệu kỹ thuật cần bổ sung ngoài P&ID khi lắp đặt transmitter ngoài hiện trường như Datasheet, Hook-up, Loop Diagram và Cable Schedule.",
+      "en": "Summary of engineering documents required beyond the P&ID to install a field transmitter, including datasheets, hook-up drawings, loop diagrams, and cable schedules."
+    },
+    "keywords": {
+      "vi": [
+        "P&ID",
+        "lắp đặt transmitter",
+        "Hook-up",
+        "Datasheet",
+        "Loop Diagram",
+        "Cable Schedule"
+      ],
+      "en": [
+        "P&ID",
+        "transmitter installation",
+        "hook-up drawing",
+        "datasheet",
+        "loop diagram",
+        "cable schedule"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "van-de",
+          "text": "Vì sao P&ID chưa đủ để thi công hiện trường?"
+        },
+        {
+          "type": "paragraph",
+          "text": "P&ID chỉ thể hiện mối liên kết công nghệ và chức năng đo lường – điều khiển. Nó không quy định cụ thể kích thước ren kết nối quá trình, vật liệu làm kín, phụ kiện ống xung, vị trí giá đỡ, tuyến cáp hay sơ đồ đấu dây từng chân terminal."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "tai-lieu",
+          "text": "Các tài liệu bắt buộc đi kèm"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Tài liệu",
+            "Câu hỏi trả lời khi lắp đặt"
+          ],
+          "rows": [
+            [
+              "Instrument Index",
+              "Tag nào tồn tại, gắn trên tuyến ống hay bồn nào?"
+            ],
+            [
+              "Instrument Datasheet",
+              "Model, dải đo, kết nối quá trình và cấp bảo vệ nào?"
+            ],
+            [
+              "Instrument Hook-up (Installation Detail)",
+              "Cần valve manifold, ống xung, phụ kiện lắp đặt gì?"
+            ],
+            [
+              "Location Layout",
+              "Đặt thiết bị và hộp nối tại cao độ, tọa độ nào để dễ bảo trì?"
+            ],
+            [
+              "Loop Diagram & Cable Schedule",
+              "Kéo cáp loại nào, đi tuyến nào và đấu vào chân nào?"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Kinh nghiệm dự án",
+          "text": "Thiếu bản vẽ hook-up hoặc datasheet rõ ràng là nguyên nhân phổ biến gây đặt sai phụ kiện ren/bích, lắp ngược hướng dòng chảy hoặc đặt transmitter ở vị trí không tiếp cận được khi hiệu chuẩn."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "why",
+          "text": "Why a P&ID Alone Is Not Enough for Installation"
+        },
+        {
+          "type": "paragraph",
+          "text": "A P&ID communicates process relationships and functional control intent. It omits physical details required by construction crews such as process connection sizes, wetted materials, manifold valves, mounting elevations, cable routes, and terminal-by-terminal wiring."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "deliverables",
+          "text": "Essential Supporting Deliverables"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Document",
+            "Installation Question Answered"
+          ],
+          "rows": [
+            [
+              "Instrument Index",
+              "Which tags exist and on which line or vessel?"
+            ],
+            [
+              "Instrument Datasheet",
+              "What range, process connection, material, and enclosure rating?"
+            ],
+            [
+              "Hook-up / Installation Detail",
+              "Which manifolds, impulse tubing, syphons, and brackets are needed?"
+            ],
+            [
+              "Instrument Location Layout",
+              "Where is the device mounted for safe access and drainage?"
+            ],
+            [
+              "Loop Diagram & Cable Schedule",
+              "Which cable type, route, and terminal assignments connect the loop?"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Field Lesson",
+          "text": "Missing datasheets or hook-up details commonly lead to mismatched fittings, improper drain/vent orientation, or instruments mounted out of reach for routine calibration."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-006",
+      "videoTitle": {
+        "vi": "Cần gì ngoài P&ID để lắp transmitter?",
+        "en": "What is needed beyond a P&ID to install a transmitter?"
+      },
+      "videoDescription": {
+        "vi": "Tổng hợp các tài liệu kỹ thuật cần bổ sung ngoài P&ID khi lắp đặt transmitter ngoài hiện trường như Datasheet, Hook-up, Loop Diagram và Cable Schedule.",
+        "en": "Summary of engineering documents required beyond the P&ID to install a field transmitter, including datasheets, hook-up drawings, loop diagrams, and cable schedules."
+      },
+      "provider": "tiktok",
+      "videoId": "7681946059140009224",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7681946059140009224",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7681946059140009224",
+        "facebook": "https://www.facebook.com/reel/1129355579519414/"
+      },
+      "relatedVideoLinks": [
+        {
+          "provider": "facebook_reels",
+          "url": "https://www.facebook.com/reel/1129355579519414/"
+        }
+      ]
+    },
+    "relatedTools": [],
+    "relatedServices": [
+      {
+        "vi": "Thiết kế chi tiết đo lường",
+        "en": "Instrumentation Detailed Engineering"
+      }
+    ],
+    "relatedArticles": [
+      "doc-so-do-p-id",
+      "tu-p-id-den-ho-so-thiet-ke-ky-thuat",
+      "instrument-datasheet-la-gi"
+    ],
+    "ctaText": {
+      "vi": "Cần triển khai bộ hồ sơ lắp đặt transmitter hoàn chỉnh từ P&ID (Datasheet, Hook-up, Loop Diagram, Cable Schedule)?",
+      "en": "Need a complete transmitter installation package developed from your P&ID (datasheets, hook-ups, loop diagrams, cable schedules)?"
+    },
+    "seoTitle": {
+      "vi": "Cần gì ngoài P&ID để lắp transmitter? | HAILAM E&C",
+      "en": "What is needed beyond a P&ID to install a transmitter? | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Tổng hợp các tài liệu kỹ thuật cần bổ sung ngoài P&ID khi lắp đặt transmitter ngoài hiện trường như Datasheet, Hook-up, Loop Diagram và Cable Schedule.",
+      "en": "Summary of engineering documents required beyond the P&ID to install a field transmitter, including datasheets, hook-up drawings, loop diagrams, and cable schedules."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-007",
+    "topicId": "HLVID-007",
+    "slug": "instrument-selection-va-lua-chon-transmitter",
+    "category": "instrumentation",
+    "title": {
+      "vi": "Instrument Selection và lựa chọn transmitter",
+      "en": "Instrument selection and transmitter specification"
+    },
+    "excerpt": {
+      "vi": "Quy trình chọn thiết bị đo và transmitter dựa trên môi chất, dải đo, điều kiện công nghệ, vật liệu tiếp xúc, tín hiệu ngõ ra và yêu cầu lắp đặt.",
+      "en": "Structured approach to selecting field instruments and transmitters based on process medium, range, operating conditions, wetted materials, output signal, and mounting."
+    },
+    "keywords": {
+      "vi": [
+        "Instrument Selection",
+        "lựa chọn transmitter",
+        "dải đo",
+        "môi chất",
+        "vật liệu tiếp xúc",
+        "độ chính xác"
+      ],
+      "en": [
+        "Instrument Selection",
+        "transmitter selection",
+        "wetted materials",
+        "process conditions",
+        "range"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "muc-tieu",
+          "text": "Mục tiêu của Instrument Selection"
+        },
+        {
+          "type": "paragraph",
+          "text": "Lựa chọn transmitter đúng ngay từ bước thiết kế giúp tối ưu độ tin cậy đo lường, hạn chế ăn mòn, tránh đầu tư quá mức không cần thiết và đảm bảo tương thích với hệ điều khiển hiện hữu."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "tieu-chi",
+          "text": "Sáu nhóm thông tin cốt lõi cần rà soát"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Đặc tính môi chất: lỏng/khí/hơi, độ dẫn điện, độ nhớt, tính ăn mòn, cặn rắn hoặc khả năng kết tinh.",
+            "Điều kiện làm việc: nhiệt độ và áp suất bình thường, cực đại và thiết kế (kể cả điều kiện vệ sinh CIP/SIP nếu có).",
+            "Dải đo và độ chính xác yêu cầu: dải vận hành thực tế cần nằm ở vùng làm việc ổn định của cảm biến.",
+            "Vật liệu tiếp xúc (wetted parts) và kết nối cơ khí (bích/ren/clamp).",
+            "Tín hiệu đầu ra, nguồn cấp và giao thức (4–20 mA, HART, bus số).",
+            "Điều kiện môi trường hiện trường: IP, nhiệt độ môi trường, yêu cầu phòng nổ nếu khu vực có nguy cơ cháy nổ."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "sai-lam",
+          "text": "Sai sót thường gặp"
+        },
+        {
+          "type": "paragraph",
+          "text": "Chỉ chọn thiết bị theo kích thước đường ống hoặc giá thấp nhất mà bỏ qua áp suất thiết kế, khả năng tương thích hóa chất hay yêu cầu lắp đặt thực tế là lỗi phổ biến khiến cảm biến nhanh hỏng hoặc sai số lớn."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "purpose",
+          "text": "Goal of Instrument Selection"
+        },
+        {
+          "type": "paragraph",
+          "text": "Proper transmitter selection during design improves measurement reliability, prevents premature corrosion or fouling, avoids unnecessary overspending, and ensures clean integration with the plant control system."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "criteria",
+          "text": "Six Core Parameters to Review"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Fluid properties: liquid/gas/steam phase, conductivity, viscosity, corrosiveness, suspended solids, or coating risk.",
+            "Operating envelope: normal, maximum, and design temperature/pressure (including washdown or CIP cycles if applicable).",
+            "Range and required accuracy: normal operation should sit inside the sensor stable measuring range.",
+            "Wetted materials and mechanical process connections (flange, thread, or sanitary clamp).",
+            "Output signal, power supply, and communication protocol (4–20 mA, HART, or digital bus).",
+            "Ambient environment: ingress protection (IP), ambient temperature, and hazardous-area rating where required."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "pitfall",
+          "text": "Common Mistake"
+        },
+        {
+          "type": "paragraph",
+          "text": "Selecting instruments solely by line size or lowest unit price—while overlooking chemical compatibility, design pressure, or installation constraints—often drives chronic drift or early failure in service."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-007",
+      "videoTitle": {
+        "vi": "Instrument Selection và lựa chọn transmitter",
+        "en": "Instrument selection and transmitter specification"
+      },
+      "videoDescription": {
+        "vi": "Quy trình chọn thiết bị đo và transmitter dựa trên môi chất, dải đo, điều kiện công nghệ, vật liệu tiếp xúc, tín hiệu ngõ ra và yêu cầu lắp đặt.",
+        "en": "Structured approach to selecting field instruments and transmitters based on process medium, range, operating conditions, wetted materials, output signal, and mounting."
+      },
+      "provider": "tiktok",
+      "videoId": "7681567884711087378",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7681567884711087378",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7681567884711087378",
+        "facebook": "https://www.facebook.com/reel/2155950248685738/"
+      },
+      "relatedVideoLinks": [
+        {
+          "provider": "facebook_reels",
+          "url": "https://www.facebook.com/reel/2155950248685738/"
+        }
+      ]
+    },
+    "relatedTools": [
+      "4-20ma-loop-scaling"
+    ],
+    "relatedServices": [
+      {
+        "vi": "Lựa chọn và cung cấp thiết bị đo",
+        "en": "Instrumentation Selection and Supply"
+      }
+    ],
+    "relatedArticles": [
+      "instrument-datasheet-la-gi",
+      "instrument-specification-la-gi",
+      "chon-radar-hay-ultrasonic-de-do-muc"
+    ],
+    "ctaText": {
+      "vi": "Cần hỗ trợ đánh giá kỹ thuật và lựa chọn transmitter phù hợp với môi chất và điều kiện vận hành thực tế?",
+      "en": "Need technical support selecting transmitters suited to your process fluid and operating envelope?"
+    },
+    "seoTitle": {
+      "vi": "Instrument Selection và lựa chọn transmitter | HAILAM E&C",
+      "en": "Instrument selection and transmitter specification | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Quy trình chọn thiết bị đo và transmitter dựa trên môi chất, dải đo, điều kiện công nghệ, vật liệu tiếp xúc, tín hiệu ngõ ra và yêu cầu lắp đặt.",
+      "en": "Structured approach to selecting field instruments and transmitters based on process medium, range, operating conditions, wetted materials, output signal, and mounting."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-008",
+    "topicId": "HLVID-008",
+    "slug": "cable-schedule-va-truy-tim-tuyen-cap",
+    "category": "engineering-practice",
+    "title": {
+      "vi": "Cable Schedule và truy tìm tuyến cáp",
+      "en": "Cable Schedule and cable routing traceability"
+    },
+    "excerpt": {
+      "vi": "Vai trò của Cable Schedule trong quản lý mã cáp, điểm đi/đến, loại cáp, tiết diện, chiều dài tuyến và sự khác biệt so với Loop Diagram.",
+      "en": "Role of the Cable Schedule in managing cable tags, source/destination, cable type, conductor size, and route length, contrasted with Loop Diagrams."
+    },
+    "keywords": {
+      "vi": [
+        "Cable Schedule",
+        "bảng cáp",
+        "tuyến cáp",
+        "mã cáp",
+        "tiết diện cáp",
+        "Loop Diagram"
+      ],
+      "en": [
+        "Cable Schedule",
+        "cable routing",
+        "cable tag",
+        "conductor size",
+        "traceability",
+        "loop diagram"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "dinh-nghia",
+          "text": "Vai trò của Cable Schedule"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cable Schedule (bảng thống kê cáp) là tài liệu quản lý toàn bộ tuyến cáp trong dự án, phục vụ mua sắm khối lượng cáp, lập danh sách nhãn cáp (cable tag), kéo cáp ngoài công trường và truy tìm sự cố tuyến dây về sau."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Tiêu chí",
+            "Cable Schedule",
+            "Loop Diagram"
+          ],
+          "rows": [
+            [
+              "Mục tiêu chính",
+              "Quản lý danh mục tuyến cáp và khối lượng",
+              "Hiển thị đường đi tín hiệu từng loop đo/điều khiển"
+            ],
+            [
+              "Thông tin cốt lõi",
+              "Mã cáp, điểm đi/đến, loại/tiết diện, chiều dài, máng cáp",
+              "Số chân terminal, màu dây/số lõi, nguồn cấp, barrier, tag PLC"
+            ],
+            [
+              "Người sử dụng chính",
+              "Mua sắm, đội kéo cáp, QA/QC tuyến dây",
+              "Kỹ sư I&C, đấu nối tủ, chạy thử Loop Check, bảo trì"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "luu-y",
+          "text": "Nguyên tắc truy tìm tuyến cáp"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mỗi mã cáp cần là duy nhất và liên kết nhất quán với Instrument Index, sơ đồ mặt bằng máng cáp (tray layout) và Loop Diagram. Luôn phân tách rõ nhóm cáp tín hiệu analog/truyền thông với cáp động lực để giảm nhiễu điện từ."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "definition",
+          "text": "Role of the Cable Schedule"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Cable Schedule is the master register of project cables, supporting bulk cable procurement, tag printing, field pulling, and long-term routing traceability across plant expansions and maintenance."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Criterion",
+            "Cable Schedule",
+            "Loop Diagram"
+          ],
+          "rows": [
+            [
+              "Primary goal",
+              "Track cable inventory, routing, and quantities",
+              "Trace signal continuity for one control/measurement loop"
+            ],
+            [
+              "Core data",
+              "Cable tag, From/To, type, size, length, tray route",
+              "Terminal numbers, wire cores, power source, barrier, PLC address"
+            ],
+            [
+              "Main users",
+              "Procurement, cable-pulling crews, QA/QC",
+              "I&C engineers, panel wiremen, commissioning, maintenance"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "considerations",
+          "text": "Traceability Best Practice"
+        },
+        {
+          "type": "paragraph",
+          "text": "Assign a unique cable tag cross-referenced to the Instrument Index, cable tray routing drawings, and Loop Diagrams. Maintain clear separation between analog/communication cables and power feeders to minimize electromagnetic interference."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-008",
+      "videoTitle": {
+        "vi": "Cable Schedule và truy tìm tuyến cáp",
+        "en": "Cable Schedule and cable routing traceability"
+      },
+      "videoDescription": {
+        "vi": "Vai trò của Cable Schedule trong quản lý mã cáp, điểm đi/đến, loại cáp, tiết diện, chiều dài tuyến và sự khác biệt so với Loop Diagram.",
+        "en": "Role of the Cable Schedule in managing cable tags, source/destination, cable type, conductor size, and route length, contrasted with Loop Diagrams."
+      },
+      "provider": "tiktok",
+      "videoId": "7679331785347452178",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7679331785347452178",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7679331785347452178",
+        "facebook": "https://www.facebook.com/reel/29132528349681075/"
+      },
+      "relatedVideoLinks": [
+        {
+          "provider": "facebook_reels",
+          "url": "https://www.facebook.com/reel/29132528349681075/"
+        }
+      ]
+    },
+    "relatedTools": [
+      "voltage-drop"
+    ],
+    "relatedServices": [
+      {
+        "vi": "Kỹ thuật điện và đo lường",
+        "en": "Electrical and Instrumentation Engineering"
+      }
+    ],
+    "relatedArticles": [
+      "loop-diagram-va-duong-di-tin-hieu-420-ma",
+      "tu-p-id-den-ho-so-thiet-ke-ky-thuat"
+    ],
+    "ctaText": {
+      "vi": "Cần lập Cable Schedule, bóc tách khối lượng cáp và kiểm tra sụt áp sơ bộ cho hệ thống điện – đo lường?",
+      "en": "Need support preparing a Cable Schedule, material take-offs, and preliminary cable voltage drop checks?"
+    },
+    "seoTitle": {
+      "vi": "Cable Schedule và truy tìm tuyến cáp | HAILAM E&C",
+      "en": "Cable Schedule and cable routing traceability | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Vai trò của Cable Schedule trong quản lý mã cáp, điểm đi/đến, loại cáp, tiết diện, chiều dài tuyến và sự khác biệt so với Loop Diagram.",
+      "en": "Role of the Cable Schedule in managing cable tags, source/destination, cable type, conductor size, and route length, contrasted with Loop Diagrams."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-009",
+    "topicId": "HLVID-009",
+    "slug": "loop-diagram-va-duong-di-tin-hieu-420-ma",
+    "category": "engineering-practice",
+    "title": {
+      "vi": "Loop Diagram và đường đi tín hiệu 4–20 mA",
+      "en": "Loop Diagram and 4–20 mA signal path"
+    },
+    "excerpt": {
+      "vi": "Cách đọc và sử dụng Loop Diagram để lần theo đường đi tín hiệu 4–20 mA từ thiết bị hiện trường qua hộp nối, tủ Marshalling đến card PLC/DCS.",
+      "en": "How to read and apply Loop Diagrams to trace a 4–20 mA signal from the field instrument through junction boxes and marshalling cabinets to the PLC/DCS module."
+    },
+    "keywords": {
+      "vi": [
+        "Loop Diagram",
+        "sơ đồ vòng",
+        "4-20 mA",
+        "junction box",
+        "marshalling",
+        "đấu nối"
+      ],
+      "en": [
+        "Loop Diagram",
+        "4-20 mA loop",
+        "junction box",
+        "marshalling cabinet",
+        "wiring"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "cau-truc",
+          "text": "Bốn vùng thông tin trên một Loop Diagram"
+        },
+        {
+          "type": "paragraph",
+          "text": "Một bản vẽ Loop Diagram (sơ đồ vòng đo) thường mô tả trọn vẹn đường đi tín hiệu của một tag thiết bị từ hiện trường đến hệ điều khiển, giúp kỹ sư đấu nối, chạy thử và bảo trì lần lỗi nhanh mà không phải mở nhiều bản vẽ rời."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Khu vực hiện trường (Field): tag thiết bị, cực tính (+/-), nguồn cấp loop (2 dây hay 4 dây), điểm nối đất shield.",
+            "Hộp nối trung gian (Junction Box): mã JB, thanh đấu dây và số cặp cáp nhánh.",
+            "Tủ Marshalling / Interface: thanh đấu dây, cầu chì/tách tuyến, bộ cách ly hoặc barrier (nếu có).",
+            "Hệ thống PLC / DCS: tủ, rack/slot/channel, địa chỉ phần mềm và dải quy đổi (LRV/URV)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "luu-y",
+          "text": "Điểm khác biệt so với Cable Schedule"
+        },
+        {
+          "type": "paragraph",
+          "text": "Trong khi Cable Schedule trả lời câu hỏi cáp đi từ đâu đến đâu và dài bao nhiêu, Loop Diagram tập trung vào logic điện của từng vòng tín hiệu cụ thể: cực dương/âm đi qua những chân terminal nào và cấp nguồn ở phía nào."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "structure",
+          "text": "Four Signal Zones on a Loop Diagram"
+        },
+        {
+          "type": "paragraph",
+          "text": "A Loop Diagram documents the complete electrical signal path of a single instrument tag from the field device to the control system, allowing technicians to wire, test, and troubleshoot from one consolidated drawing."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Field zone: instrument tag, polarity (+/-), 2-wire or 4-wire power arrangement, and shield termination.",
+            "Junction Box (JB): JB tag, terminal strip numbering, and branch cable pair assignment.",
+            "Marshalling / Interface cabinet: terminals, fuses or disconnectors, isolators, or barriers where used.",
+            "PLC / DCS zone: cabinet, rack/slot/channel, software tag reference, and configured range (LRV/URV)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "distinction",
+          "text": "Distinction from a Cable Schedule"
+        },
+        {
+          "type": "paragraph",
+          "text": "Whereas a Cable Schedule tracks cable runs, lengths, and bulk quantities, a Loop Diagram shows the exact electrical continuity of an individual loop—down to terminal numbers, polarity, and power-supply location."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-009",
+      "videoTitle": {
+        "vi": "Loop Diagram và đường đi tín hiệu 4–20 mA",
+        "en": "Loop Diagram and 4–20 mA signal path"
+      },
+      "videoDescription": {
+        "vi": "Cách đọc và sử dụng Loop Diagram để lần theo đường đi tín hiệu 4–20 mA từ thiết bị hiện trường qua hộp nối, tủ Marshalling đến card PLC/DCS.",
+        "en": "How to read and apply Loop Diagrams to trace a 4–20 mA signal from the field instrument through junction boxes and marshalling cabinets to the PLC/DCS module."
+      },
+      "provider": "tiktok",
+      "videoId": "7679075705598070024",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7679075705598070024",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7679075705598070024",
+        "facebook": "https://www.facebook.com/reel/1383458560522922/"
+      },
+      "relatedVideoLinks": [
+        {
+          "provider": "facebook_reels",
+          "url": "https://www.facebook.com/reel/1383458560522922/"
+        }
+      ]
+    },
+    "relatedTools": [
+      "4-20ma-loop-scaling"
+    ],
+    "relatedServices": [
+      {
+        "vi": "Thiết kế chi tiết đo lường",
+        "en": "Instrumentation Detailed Engineering"
+      }
+    ],
+    "relatedArticles": [
+      "cable-schedule-va-truy-tim-tuyen-cap",
+      "plc-nhan-tin-hieu-da-du-de-xac-nhan-loop-dung-chua",
+      "tin-hieu-420-ma-truyen-duoc-bao-xa"
+    ],
+    "ctaText": {
+      "vi": "Cần lập Loop Diagram chuẩn hóa cho từng vòng đo 4–20 mA và hỗ trợ kiểm tra chéo đấu nối tủ?",
+      "en": "Need standardized Loop Diagrams for your 4–20 mA loops and cabinet cross-wiring verification?"
+    },
+    "seoTitle": {
+      "vi": "Loop Diagram và đường đi tín hiệu 4–20 mA | HAILAM E&C",
+      "en": "Loop Diagram and 4–20 mA signal path | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Cách đọc và sử dụng Loop Diagram để lần theo đường đi tín hiệu 4–20 mA từ thiết bị hiện trường qua hộp nối, tủ Marshalling đến card PLC/DCS.",
+      "en": "How to read and apply Loop Diagrams to trace a 4–20 mA signal from the field instrument through junction boxes and marshalling cabinets to the PLC/DCS module."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-011",
+    "topicId": "HLVID-011",
+    "slug": "instrument-specification-la-gi",
+    "category": "engineering-practice",
+    "title": {
+      "vi": "Instrument Specification là gì?",
+      "en": "What is an Instrument Specification?"
+    },
+    "excerpt": {
+      "vi": "Ý nghĩa của tài liệu Instrument Specification trong việc quy định tiêu chí kỹ thuật, vật liệu, cấp bảo vệ và thử nghiệm chung cho gói thiết bị đo.",
+      "en": "Purpose of the Instrument Specification document in defining general technical criteria, materials, ingress protection, and testing requirements for instrumentation packages."
+    },
+    "keywords": {
+      "vi": [
+        "Instrument Specification",
+        "đặc tính kỹ thuật",
+        "datasheet",
+        "mua sắm",
+        "tiêu chuẩn thiết bị"
+      ],
+      "en": [
+        "Instrument Specification",
+        "technical specification",
+        "datasheet",
+        "procurement",
+        "standards"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "vai-tro",
+          "text": "Instrument Specification là gì?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Instrument Specification (đặc tính kỹ thuật chung) là tài liệu dạng văn bản quy định các yêu cầu kỹ thuật tổng thể áp dụng cho cả nhóm thiết bị đo trong dự án: triết lý thiết kế, vật liệu chuẩn, cấp bảo vệ, phương thức hiệu chuẩn, đóng gói và hồ sơ bàn giao."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Tiêu chí",
+            "Instrument Specification",
+            "Instrument Datasheet"
+          ],
+          "rows": [
+            [
+              "Phạm vi áp dụng",
+              "Áp dụng chung cho cả gói/loại thiết bị",
+              "Áp dụng riêng cho từng mã tag hoặc nhóm tag giống nhau"
+            ],
+            [
+              "Định dạng",
+              "Tài liệu thuyết minh theo mục",
+              "Bảng thông số điền dữ liệu có cấu trúc"
+            ],
+            [
+              "Nội dung chính",
+              "Yêu cầu thiết kế, kiểm tra, tài liệu, thử nghiệm",
+              "Điều kiện công nghệ, dải đo, ren/bích, nguồn, vật liệu cụ thể"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "luu-y",
+          "text": "Tránh mâu thuẫn giữa hai tài liệu"
+        },
+        {
+          "type": "paragraph",
+          "text": "Nếu hai tài liệu cùng ghi một thông số nhưng khác giá trị (ví dụ cấp bảo vệ vỏ hoặc giao thức tín hiệu), nhà cung cấp sẽ báo giá sai hoặc phát sinh chi phí điều chỉnh. Luôn rà soát đồng bộ Specification với Datasheet trước khi phát hành."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "role",
+          "text": "What Is an Instrument Specification?"
+        },
+        {
+          "type": "paragraph",
+          "text": "An Instrument Specification is a narrative engineering document setting general technical rules for an entire instrument category or project package—covering design philosophy, standard materials, ingress protection, calibration, factory testing, and vendor documentation."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Criterion",
+            "Instrument Specification",
+            "Instrument Datasheet"
+          ],
+          "rows": [
+            [
+              "Scope",
+              "Project-wide rules for an instrument type/package",
+              "Specific values for an individual tag or identical tag group"
+            ],
+            [
+              "Format",
+              "Numbered narrative sections",
+              "Structured parameter sheet / tabular form"
+            ],
+            [
+              "Core content",
+              "Design rules, QA/QC, testing, documentation",
+              "Process data, range, connection size, power, specific materials"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "considerations",
+          "text": "Avoiding Document Conflicts"
+        },
+        {
+          "type": "paragraph",
+          "text": "Conflicting values between the specification and datasheet (such as enclosure rating or communication protocol) cause bid ambiguity and costly variations. Always cross-check both documents prior to issue."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-011",
+      "videoTitle": {
+        "vi": "Instrument Specification là gì?",
+        "en": "What is an Instrument Specification?"
+      },
+      "videoDescription": {
+        "vi": "Ý nghĩa của tài liệu Instrument Specification trong việc quy định tiêu chí kỹ thuật, vật liệu, cấp bảo vệ và thử nghiệm chung cho gói thiết bị đo.",
+        "en": "Purpose of the Instrument Specification document in defining general technical criteria, materials, ingress protection, and testing requirements for instrumentation packages."
+      },
+      "provider": "tiktok",
+      "videoId": "7677627057374874887",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7677627057374874887",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7677627057374874887",
+        "facebook": "https://www.facebook.com/reel/2075395213060978/"
+      },
+      "relatedVideoLinks": [
+        {
+          "provider": "facebook_reels",
+          "url": "https://www.facebook.com/reel/2075395213060978/"
+        }
+      ]
+    },
+    "relatedTools": [],
+    "relatedServices": [
+      {
+        "vi": "Đặc tính kỹ thuật và thiết kế đo lường",
+        "en": "Instrumentation Specification and Engineering"
+      }
+    ],
+    "relatedArticles": [
+      "instrument-datasheet-la-gi",
+      "instrument-index-trong-quan-ly-du-lieu-thiet-bi",
+      "instrument-selection-va-lua-chon-transmitter"
+    ],
+    "ctaText": {
+      "vi": "Cần hỗ trợ soạn thảo Instrument Specification và bộ hồ sơ mời thầu thiết bị đo lường rõ ràng, đồng bộ?",
+      "en": "Need support preparing Instrument Specifications and clear technical procurement packages?"
+    },
+    "seoTitle": {
+      "vi": "Instrument Specification là gì? | HAILAM E&C",
+      "en": "What is an Instrument Specification? | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Ý nghĩa của tài liệu Instrument Specification trong việc quy định tiêu chí kỹ thuật, vật liệu, cấp bảo vệ và thử nghiệm chung cho gói thiết bị đo.",
+      "en": "Purpose of the Instrument Specification document in defining general technical criteria, materials, ingress protection, and testing requirements for instrumentation packages."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-012",
+    "topicId": "HLVID-012",
+    "slug": "i-o-list-tu-p-id-den-plc-va-dcs",
+    "category": "engineering-practice",
+    "title": {
+      "vi": "I/O List từ P&ID đến PLC và DCS",
+      "en": "I/O List from P&ID to PLC and DCS"
+    },
+    "excerpt": {
+      "vi": "Quy trình trích xuất tín hiệu DI/DO/AI/AO từ P&ID sang I/O List để định cỡ tủ điều khiển, số module PLC/DCS và dự phòng mở rộng.",
+      "en": "Process of extracting DI/DO/AI/AO signals from P&IDs into an I/O List to size control cabinets, PLC/DCS modules, and spare capacity."
+    },
+    "keywords": {
+      "vi": [
+        "I/O List",
+        "danh sách I/O",
+        "DI DO AI AO",
+        "PLC",
+        "DCS",
+        "P&ID"
+      ],
+      "en": [
+        "I/O List",
+        "DI DO AI AO",
+        "PLC",
+        "DCS",
+        "P&ID",
+        "spare capacity"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "dinh-nghia",
+          "text": "Từ P&ID sang I/O List"
+        },
+        {
+          "type": "paragraph",
+          "text": "I/O List là bảng tổng hợp toàn bộ điểm tín hiệu vào/ra kết nối giữa hiện trường và hệ điều khiển PLC/DCS, phân loại rõ theo bốn nhóm chính: DI (Digital Input), DO (Digital Output), AI (Analog Input) và AO (Analog Output)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "quy-trinh",
+          "text": "Ứng dụng trong thiết kế tủ và phần mềm"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Tính số lượng module I/O, kích thước rack, dung lượng nguồn 24VDC và không gian tủ điều khiển (có tính dự phòng theo yêu cầu dự án).",
+            "Định danh tín hiệu thống nhất cho lập trình viên PLC/SCADA (tên tag, đơn vị, dải scaling, ngưỡng cảnh báo).",
+            "Làm đầu vào trực tiếp để lập Loop Diagram và kiểm tra chéo với Instrument Index."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Kiểm tra chéo",
+          "text": "Đừng quên các tín hiệu phụ không vẽ rõ trên P&ID như phản hồi chạy/dừng biến tần, cảnh báo nguồn tủ điện hay tín hiệu dừng khẩn cấp. Bạn có thể dùng công cụ Ước tính PLC I/O bên dưới để kiểm tra sơ bộ số module."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "definition",
+          "text": "From P&ID to I/O List"
+        },
+        {
+          "type": "paragraph",
+          "text": "An I/O List consolidates every signal wired between field devices and the PLC/DCS, classified into DI (Digital Input), DO (Digital Output), AI (Analog Input), and AO (Analog Output)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "workflow",
+          "text": "Role in Panel Sizing and Software Engineering"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Sizes I/O modules, racks, 24VDC power supplies, and cabinet space including project-defined spare capacity.",
+            "Provides a consistent signal map for PLC/SCADA programming (tag names, units, scaling ranges, and alarm flags).",
+            "Feeds Loop Diagram preparation and cross-checks cleanly against the Instrument Index."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Cross-Check Tip",
+          "text": "Do not overlook non-P&ID signals such as motor/VFD status feedback, cabinet power-supply health alarms, or emergency-stop contacts. Use the PLC I/O Estimator tool linked below for preliminary sizing."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-012",
+      "videoTitle": {
+        "vi": "I/O List từ P&ID đến PLC và DCS",
+        "en": "I/O List from P&ID to PLC and DCS"
+      },
+      "videoDescription": {
+        "vi": "Quy trình trích xuất tín hiệu DI/DO/AI/AO từ P&ID sang I/O List để định cỡ tủ điều khiển, số module PLC/DCS và dự phòng mở rộng.",
+        "en": "Process of extracting DI/DO/AI/AO signals from P&IDs into an I/O List to size control cabinets, PLC/DCS modules, and spare capacity."
+      },
+      "provider": "tiktok",
+      "videoId": "7676762531863612680",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7676762531863612680",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7676762531863612680"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [
+      "plc-io-estimator",
+      "plc-analog-scaling"
+    ],
+    "relatedServices": [
+      {
+        "vi": "Kỹ thuật PLC và đo lường",
+        "en": "PLC and Instrumentation Engineering"
+      }
+    ],
+    "relatedArticles": [
+      "instrument-index-trong-quan-ly-du-lieu-thiet-bi",
+      "tu-p-id-den-ho-so-thiet-ke-ky-thuat"
+    ],
+    "ctaText": {
+      "vi": "Cần hỗ trợ bóc tách I/O List từ P&ID và ước tính cấu hình module PLC/DCS kèm dự phòng mở rộng?",
+      "en": "Need support extracting an I/O List from P&IDs and estimating PLC/DCS module counts with spare capacity?"
+    },
+    "seoTitle": {
+      "vi": "I/O List từ P&ID đến PLC và DCS | HAILAM E&C",
+      "en": "I/O List from P&ID to PLC and DCS | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Quy trình trích xuất tín hiệu DI/DO/AI/AO từ P&ID sang I/O List để định cỡ tủ điều khiển, số module PLC/DCS và dự phòng mở rộng.",
+      "en": "Process of extracting DI/DO/AI/AO signals from P&IDs into an I/O List to size control cabinets, PLC/DCS modules, and spare capacity."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-013",
+    "topicId": "HLVID-013",
+    "slug": "instrument-datasheet-la-gi",
+    "category": "engineering-practice",
+    "title": {
+      "vi": "Instrument Datasheet là gì?",
+      "en": "What is an Instrument Datasheet?"
+    },
+    "excerpt": {
+      "vi": "Cách sử dụng Instrument Datasheet để chốt thông số cụ thể theo từng mã tag thiết bị phục vụ mua sắm, đối chiếu kỹ thuật và kiểm tra lắp đặt.",
+      "en": "How Instrument Datasheets capture tag-specific process, electrical, mechanical, and signal data for procurement, technical bid evaluation, and installation checks."
+    },
+    "keywords": {
+      "vi": [
+        "Instrument Datasheet",
+        "phiếu thông số kỹ thuật",
+        "tag thiết bị",
+        "mua sắm",
+        "Instrument Specification"
+      ],
+      "en": [
+        "Instrument Datasheet",
+        "instrument tag",
+        "data sheet",
+        "procurement",
+        "technical bid evaluation"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "vai-tro",
+          "text": "Chức năng của Instrument Datasheet"
+        },
+        {
+          "type": "paragraph",
+          "text": "Instrument Datasheet là phiếu thông số kỹ thuật cụ thể gắn với từng mã tag (ví dụ PIT-101, FT-201). Tài liệu này chuyển yêu cầu công nghệ sang thông số định lượng rõ ràng để nhà cung cấp báo giá đúng và đội lắp đặt kiểm tra hàng về công trường."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Thông tin nhận diện: mã tag, số P&ID, số tuyến ống/bồn, khu vực lắp đặt.",
+            "Điều kiện công nghệ: lưu chất, nhiệt độ, áp suất, lưu lượng/mức min–normal–max.",
+            "Thông số thiết bị: nguyên lý đo, vật liệu tiếp xúc, kích thước kết nối, dải hiệu chuẩn, tín hiệu ngõ ra, nguồn cấp, cấp bảo vệ."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "phan-biet",
+          "text": "Datasheet khác Specification ở điểm nào?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Specification đưa ra luật chơi kỹ thuật chung cho toàn gói thiết bị, còn Datasheet là tờ phiếu thông số riêng cho từng thiết bị cụ thể trong gói đó. Hai tài liệu bổ trợ chặt chẽ cho nhau trong hồ sơ mua sắm."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "role",
+          "text": "Purpose of an Instrument Datasheet"
+        },
+        {
+          "type": "paragraph",
+          "text": "An Instrument Datasheet captures concrete, quantitative specifications for an individual tag (such as PIT-101 or FT-201). It translates process requirements into exact parameters vendors quote against and site teams inspect upon delivery."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Identification: tag number, P&ID reference, line/equipment number, and area classification.",
+            "Process conditions: fluid properties and min/normal/max temperature, pressure, flow, or level.",
+            "Device details: measuring principle, wetted materials, process connection, calibrated range, signal output, power supply, and enclosure rating."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "distinction",
+          "text": "Datasheet vs Technical Specification"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Specification establishes project-wide technical rules for an equipment package, whereas the Datasheet records the exact operating and hardware values for each specific tag within that package."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-013",
+      "videoTitle": {
+        "vi": "Instrument Datasheet là gì?",
+        "en": "What is an Instrument Datasheet?"
+      },
+      "videoDescription": {
+        "vi": "Cách sử dụng Instrument Datasheet để chốt thông số cụ thể theo từng mã tag thiết bị phục vụ mua sắm, đối chiếu kỹ thuật và kiểm tra lắp đặt.",
+        "en": "How Instrument Datasheets capture tag-specific process, electrical, mechanical, and signal data for procurement, technical bid evaluation, and installation checks."
+      },
+      "provider": "tiktok",
+      "videoId": "7675375437505203464",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7675375437505203464",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7675375437505203464"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [],
+    "relatedServices": [
+      {
+        "vi": "Đặc tính kỹ thuật và thiết kế đo lường",
+        "en": "Instrumentation Specification and Engineering"
+      }
+    ],
+    "relatedArticles": [
+      "instrument-specification-la-gi",
+      "instrument-index-trong-quan-ly-du-lieu-thiet-bi",
+      "instrument-selection-va-lua-chon-transmitter"
+    ],
+    "ctaText": {
+      "vi": "Cần lập Instrument Datasheet chi tiết theo từng mã tag thiết bị để gửi yêu cầu báo giá nhà cung cấp?",
+      "en": "Need tag-specific Instrument Datasheets prepared accurately for vendor RFQs and technical bid evaluation?"
+    },
+    "seoTitle": {
+      "vi": "Instrument Datasheet là gì? | HAILAM E&C",
+      "en": "What is an Instrument Datasheet? | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Cách sử dụng Instrument Datasheet để chốt thông số cụ thể theo từng mã tag thiết bị phục vụ mua sắm, đối chiếu kỹ thuật và kiểm tra lắp đặt.",
+      "en": "How Instrument Datasheets capture tag-specific process, electrical, mechanical, and signal data for procurement, technical bid evaluation, and installation checks."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-014",
+    "topicId": "HLVID-014",
+    "slug": "instrument-index-trong-quan-ly-du-lieu-thiet-bi",
+    "category": "engineering-practice",
+    "title": {
+      "vi": "Instrument Index trong quản lý dữ liệu thiết bị",
+      "en": "Instrument Index in equipment data management"
+    },
+    "excerpt": {
+      "vi": "Vai trò trung tâm của Instrument Index trong việc quản lý danh mục tag, vị trí lắp đặt, loại tín hiệu và liên kết chéo toàn bộ hồ sơ đo lường.",
+      "en": "Central role of the Instrument Index in tracking tag numbers, locations, signal types, and cross-references across instrumentation deliverables."
+    },
+    "keywords": {
+      "vi": [
+        "Instrument Index",
+        "danh mục thiết bị đo",
+        "tag number",
+        "quản lý dữ liệu",
+        "I&C"
+      ],
+      "en": [
+        "Instrument Index",
+        "tag register",
+        "equipment data management",
+        "I&C deliverables"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "vai-tro",
+          "text": "Instrument Index là gì?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Instrument Index là danh mục tổng quản lý toàn bộ tag thiết bị đo và điều khiển trong dự án. Mỗi dòng tương ứng với một mã tag duy nhất, chứa thông tin định danh và đường dẫn tới các tài liệu kỹ thuật liên quan."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Tiêu chí",
+            "Instrument Index",
+            "Instrument Datasheet"
+          ],
+          "rows": [
+            [
+              "Mức độ chi tiết",
+              "Tóm tắt quản lý theo dòng (1 dòng / 1 tag)",
+              "Chi tiết kỹ thuật đầy đủ (1–2 trang / tag)"
+            ],
+            [
+              "Mục đích chính",
+              "Kiểm soát số lượng tag, trạng thái và liên kết hồ sơ",
+              "Chốt thông số mua sắm, hiệu chuẩn và kiểm tra vật tư"
+            ],
+            [
+              "Cập nhật",
+              "Xuyên suốt dự án từ thiết kế cơ sở đến hoàn công",
+              "Cập nhật khi điều kiện công nghệ hoặc model thay đổi"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "luu-y",
+          "text": "Quản lý nhất quán mã tag"
+        },
+        {
+          "type": "paragraph",
+          "text": "Index chuẩn giúp phát hiện sớm tag trùng, tag thiếu trên P&ID, thiết bị chưa có datasheet hoặc chưa có cáp kéo tới tủ PLC. Nên khóa quy tắc đặt mã tag ngay từ đầu dự án."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "role",
+          "text": "What Is an Instrument Index?"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Instrument Index is the master database of every measurement and control tag in a project. Each row represents one unique tag, linking its location, signal type, and status directly to downstream engineering documents."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Criterion",
+            "Instrument Index",
+            "Instrument Datasheet"
+          ],
+          "rows": [
+            [
+              "Level of detail",
+              "Summary row (1 row per tag)",
+              "Full engineering detail (1–2 pages per tag)"
+            ],
+            [
+              "Primary goal",
+              "Track tag count, status, and document links",
+              "Lock procurement specs, calibration, and inspection data"
+            ],
+            [
+              "Lifecycle",
+              "Maintained continuously through as-built handover",
+              "Revised when process data or selected model changes"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "considerations",
+          "text": "Tag Governance"
+        },
+        {
+          "type": "paragraph",
+          "text": "A disciplined Index quickly reveals duplicate tags, devices missing datasheets, or signals absent from the I/O List and Cable Schedule. Establish and lock the tagging convention at project kickoff."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-014",
+      "videoTitle": {
+        "vi": "Instrument Index trong quản lý dữ liệu thiết bị",
+        "en": "Instrument Index in equipment data management"
+      },
+      "videoDescription": {
+        "vi": "Vai trò trung tâm của Instrument Index trong việc quản lý danh mục tag, vị trí lắp đặt, loại tín hiệu và liên kết chéo toàn bộ hồ sơ đo lường.",
+        "en": "Central role of the Instrument Index in tracking tag numbers, locations, signal types, and cross-references across instrumentation deliverables."
+      },
+      "provider": "tiktok",
+      "videoId": "7674285213094038792",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7674285213094038792",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7674285213094038792"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [
+      "plc-io-estimator"
+    ],
+    "relatedServices": [
+      {
+        "vi": "Gia công kỹ thuật đo lường (Instrumentation Outsourcing)",
+        "en": "Instrumentation Engineering Outsourcing"
+      }
+    ],
+    "relatedArticles": [
+      "instrument-datasheet-la-gi",
+      "i-o-list-tu-p-id-den-plc-va-dcs",
+      "tu-p-id-den-ho-so-thiet-ke-ky-thuat"
+    ],
+    "ctaText": {
+      "vi": "Cần hỗ trợ lập hoặc chuẩn hóa Instrument Index và liên kết chéo dữ liệu đo lường cho dự án?",
+      "en": "Need support preparing or auditing an Instrument Index and cross-referencing instrumentation deliverables?"
+    },
+    "seoTitle": {
+      "vi": "Instrument Index trong quản lý dữ liệu thiết bị | HAILAM E&C",
+      "en": "Instrument Index in equipment data management | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Vai trò trung tâm của Instrument Index trong việc quản lý danh mục tag, vị trí lắp đặt, loại tín hiệu và liên kết chéo toàn bộ hồ sơ đo lường.",
+      "en": "Central role of the Instrument Index in tracking tag numbers, locations, signal types, and cross-references across instrumentation deliverables."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-015",
+    "topicId": "HLVID-015",
+    "slug": "doc-so-do-p-id",
+    "category": "engineering-practice",
+    "title": {
+      "vi": "Đọc sơ đồ P&ID",
+      "en": "How to read a P&ID diagram"
+    },
+    "excerpt": {
+      "vi": "Hướng dẫn cơ bản cách nhận diện ký hiệu đường ống, van, thiết bị đo và vòng điều khiển trên sơ đồ P&ID trong dự án công nghiệp.",
+      "en": "Practical guide to identifying piping symbols, valves, instruments, and control loops on industrial Piping & Instrumentation Diagrams (P&IDs)."
+    },
+    "keywords": {
+      "vi": [
+        "P&ID",
+        "sơ đồ công nghệ",
+        "ký hiệu thiết bị",
+        "đọc bản vẽ",
+        "van điều khiển"
+      ],
+      "en": [
+        "P&ID",
+        "piping and instrumentation diagram",
+        "instrument symbols",
+        "control loops"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "cau-truc",
+          "text": "Ba nhóm thông tin chính trên sơ đồ P&ID"
+        },
+        {
+          "type": "paragraph",
+          "text": "P&ID (Piping and Instrumentation Diagram) là bản đồ kỹ thuật trung tâm của nhà máy công nghiệp, cho thấy dòng chảy công nghệ, thiết bị chính và mối liên kết đo lường – điều khiển."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Ký hiệu thiết bị đo (bóng tròn/vuông): chữ cái thể hiện biến đo và chức năng (ví dụ PT, FT, LT, TT, LIC, TIC) cùng số thứ tự loop.",
+            "Đường nối tín hiệu: nét liền (ống dẫn hoặc đường quy trình), nét đứt/ký hiệu gạch chéo (tín hiệu điện, khí nén hoặc truyền thông số).",
+            "Van và phụ kiện: van tay, van đóng/mở tự động (XV/MOV), van điều khiển (FV/LV/PV) và trạng thái an toàn khi mất nguồn nếu có."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Lưu ý đọc bản vẽ",
+          "text": "Luôn kiểm tra tờ Legend & Symbols (bảng ký hiệu chuẩn) của chính dự án đó trước khi đọc, vì quy ước đường tín hiệu và ký hiệu phụ có thể khác nhau nhẹ giữa các đơn vị tư vấn."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "structure",
+          "text": "Three Core Elements on a P&ID"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Piping and Instrumentation Diagram (P&ID) serves as the central functional map of a process plant, linking piping, mechanical equipment, instruments, and control loops."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Instrument bubbles: letter codes indicate measured variable and function (e.g., PT, FT, LT, TT, LIC, TIC) paired with a loop number.",
+            "Signal lines: distinguish process piping from electrical, pneumatic, or software/communication links.",
+            "Valves and final elements: manual valves, automated on/off valves (XV/MOV), control valves (FV/LV/PV), and noted fail-safe positions where shown."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Reading Tip",
+          "text": "Always check the project Legend & Symbols sheet first, since line styles and secondary symbols may vary slightly between engineering contractors."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-015",
+      "videoTitle": {
+        "vi": "Đọc sơ đồ P&ID",
+        "en": "How to read a P&ID diagram"
+      },
+      "videoDescription": {
+        "vi": "Hướng dẫn cơ bản cách nhận diện ký hiệu đường ống, van, thiết bị đo và vòng điều khiển trên sơ đồ P&ID trong dự án công nghiệp.",
+        "en": "Practical guide to identifying piping symbols, valves, instruments, and control loops on industrial Piping & Instrumentation Diagrams (P&IDs)."
+      },
+      "provider": "tiktok",
+      "videoId": "7674272989604547847",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7674272989604547847",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7674272989604547847"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [],
+    "relatedServices": [
+      {
+        "vi": "Gia công kỹ thuật đo lường (Instrumentation Outsourcing)",
+        "en": "Instrumentation Engineering Outsourcing"
+      }
+    ],
+    "relatedArticles": [
+      "tu-p-id-den-ho-so-thiet-ke-ky-thuat",
+      "can-gi-ngoai-p-id-de-lap-transmitter",
+      "i-o-list-tu-p-id-den-plc-va-dcs"
+    ],
+    "ctaText": {
+      "vi": "Cần kỹ sư rà soát ký hiệu P&ID và chuyển hóa dữ liệu sang danh mục thiết bị đo lường chính xác?",
+      "en": "Need engineers to review P&ID instrumentation markup and convert it into clean deliverables?"
+    },
+    "seoTitle": {
+      "vi": "Đọc sơ đồ P&ID | HAILAM E&C",
+      "en": "How to read a P&ID diagram | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Hướng dẫn cơ bản cách nhận diện ký hiệu đường ống, van, thiết bị đo và vòng điều khiển trên sơ đồ P&ID trong dự án công nghiệp.",
+      "en": "Practical guide to identifying piping symbols, valves, instruments, and control loops on industrial Piping & Instrumentation Diagrams (P&IDs)."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-016",
+    "topicId": "HLVID-016",
+    "slug": "tu-p-id-den-ho-so-thiet-ke-ky-thuat",
+    "category": "engineering-practice",
+    "title": {
+      "vi": "Từ P&ID đến hồ sơ thiết kế kỹ thuật",
+      "en": "From P&ID to detailed engineering deliverables"
+    },
+    "excerpt": {
+      "vi": "Lộ trình chuyển đổi từ sơ đồ công nghệ P&ID sang bộ hồ sơ thiết kế kỹ thuật đo lường và điều khiển hoàn chỉnh cho thi công và vận hành.",
+      "en": "Workflow connecting the P&ID to complete instrumentation and control engineering deliverables for procurement, construction, and commissioning."
+    },
+    "keywords": {
+      "vi": [
+        "P&ID",
+        "hồ sơ thiết kế",
+        "Instrument Index",
+        "Datasheet",
+        "I/O List",
+        "Loop Diagram"
+      ],
+      "en": [
+        "P&ID",
+        "detailed engineering",
+        "Instrument Index",
+        "Datasheet",
+        "I/O List",
+        "Loop Diagram"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "luong-thiet-ke",
+          "text": "Chuỗi chuyển hóa từ P&ID sang hồ sơ thi công"
+        },
+        {
+          "type": "paragraph",
+          "text": "Một dự án đo lường và tự động hóa triển khai bài bản luôn đi theo chuỗi tài liệu có tính kế thừa dữ liệu chặt chẽ, bắt đầu từ bản vẽ P&ID đã thống nhất công nghệ:"
+        },
+        {
+          "type": "ordered_list",
+          "items": [
+            "Instrument Index: thống kê đầy đủ mọi tag từ P&ID.",
+            "Instrument Specification & Datasheet: chốt yêu cầu chung và thông số mua sắm từng tag.",
+            "I/O List & Cause and Effect: xác định tín hiệu vào/ra và logic liên động PLC/DCS.",
+            "Hook-up, Location Layout, Cable Schedule & Loop Diagram: hoàn thiện bản vẽ lắp đặt và đấu nối."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "loi-ich",
+          "text": "Giá trị của sự nhất quán"
+        },
+        {
+          "type": "paragraph",
+          "text": "Khi một mã tag hoặc dải đo thay đổi trên P&ID, việc cập nhật đồng bộ qua đúng chuỗi trên giúp giảm thiểu sai lệch giữa bản vẽ, vật tư đặt mua và chương trình PLC khi bước vào giai đoạn lắp đặt, chạy thử."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "workflow",
+          "text": "Deliverable Chain from P&ID to Construction"
+        },
+        {
+          "type": "paragraph",
+          "text": "Well-structured instrumentation and control projects follow a traceable document chain starting from an approved P&ID:"
+        },
+        {
+          "type": "ordered_list",
+          "items": [
+            "Instrument Index: register every instrument tag extracted from the P&ID.",
+            "Instrument Specification & Datasheets: define general rules and tag-specific procurement data.",
+            "I/O List & Cause and Effect Matrix: capture control signals and interlock logic for PLC/DCS.",
+            "Hook-ups, Location Layouts, Cable Schedule & Loop Diagrams: complete field mounting and wiring details."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "value",
+          "text": "Why Traceability Matters"
+        },
+        {
+          "type": "paragraph",
+          "text": "When a tag or process range changes on the P&ID, cascading that update systematically prevents mismatches between drawings, purchased hardware, and PLC logic during construction and commissioning."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-016",
+      "videoTitle": {
+        "vi": "Từ P&ID đến hồ sơ thiết kế kỹ thuật",
+        "en": "From P&ID to detailed engineering deliverables"
+      },
+      "videoDescription": {
+        "vi": "Lộ trình chuyển đổi từ sơ đồ công nghệ P&ID sang bộ hồ sơ thiết kế kỹ thuật đo lường và điều khiển hoàn chỉnh cho thi công và vận hành.",
+        "en": "Workflow connecting the P&ID to complete instrumentation and control engineering deliverables for procurement, construction, and commissioning."
+      },
+      "provider": "tiktok",
+      "videoId": "7674168846533610759",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7674168846533610759",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7674168846533610759"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [
+      "plc-io-estimator"
+    ],
+    "relatedServices": [
+      {
+        "vi": "Thiết kế chi tiết đo lường",
+        "en": "Instrumentation Detailed Engineering"
+      }
+    ],
+    "relatedArticles": [
+      "doc-so-do-p-id",
+      "instrument-index-trong-quan-ly-du-lieu-thiet-bi",
+      "i-o-list-tu-p-id-den-plc-va-dcs"
+    ],
+    "ctaText": {
+      "vi": "Cần triển khai trọn gói hồ sơ thiết kế kỹ thuật đo lường – điều khiển từ sơ đồ P&ID hiện có?",
+      "en": "Need turnkey instrumentation and control detailed engineering developed from your existing P&IDs?"
+    },
+    "seoTitle": {
+      "vi": "Từ P&ID đến hồ sơ thiết kế kỹ thuật | HAILAM E&C",
+      "en": "From P&ID to detailed engineering deliverables | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Lộ trình chuyển đổi từ sơ đồ công nghệ P&ID sang bộ hồ sơ thiết kế kỹ thuật đo lường và điều khiển hoàn chỉnh cho thi công và vận hành.",
+      "en": "Workflow connecting the P&ID to complete instrumentation and control engineering deliverables for procurement, construction, and commissioning."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-017",
+    "topicId": "HLVID-017",
+    "slug": "nguyen-ly-guided-wave-radar",
+    "category": "instrumentation",
+    "title": {
+      "vi": "Nguyên lý Guided Wave Radar",
+      "en": "Guided Wave Radar (GWR) operating principle"
+    },
+    "excerpt": {
+      "vi": "Cơ chế phản xạ xung điện từ dọc theo đầu dò (TDR) của thiết bị đo mức Guided Wave Radar và ưu thế khi đo bồn hẹp, có bọt hoặc lớp phân cách.",
+      "en": "Time-domain reflectometry (TDR) principle behind Guided Wave Radar level transmitters and their suitability for narrow nozzles, foam, or interface measurement."
+    },
+    "keywords": {
+      "vi": [
+        "Guided Wave Radar",
+        "GWR",
+        "TDR",
+        "đo mức",
+        "bồn hẹp",
+        "mức phân cách"
+      ],
+      "en": [
+        "Guided Wave Radar",
+        "GWR",
+        "TDR",
+        "level measurement",
+        "interface level",
+        "narrow nozzle"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "nguyen-ly",
+          "text": "Nguyên lý phản xạ xung dẫn hướng (TDR)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guided Wave Radar (GWR) phát xung điện từ năng lượng thấp chạy dọc theo một thanh dò hoặc cáp dẫn (probe) nhúng trong bồn. Khi gặp bề mặt môi chất có hằng số điện môi thay đổi, một phần xung phản xạ ngược lại bộ phát; thời gian truyền khứ hồi xác định chính xác khoảng cách tới bề mặt mức."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "ung-dung",
+          "text": "Khi nào GWR phát huy ưu thế?"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Bồn hẹp, vướng cánh khuấy/ống gia nhiệt hoặc cần lắp trong ống đo phụ (bypass chamber/stilling well).",
+            "Đo đồng thời mức bề mặt và lớp phân cách giữa hai chất lỏng có hằng số điện môi khác nhau (ví dụ dầu – nước).",
+            "Môi trường có bọt bề mặt hoặc hơi đặc làm suy giảm sóng phản xạ tự do."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "luu-y",
+          "text": "Lưu ý lắp đặt"
+        },
+        {
+          "type": "paragraph",
+          "text": "Do đầu dò tiếp xúc trực tiếp với lưu chất, cần kiểm tra khả năng tương thích hóa chất, lực kéo cơ khí khi khuấy trộn và rủi ro bám dính cặn đặc trên bề mặt cáp/thanh dò."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "principle",
+          "text": "Time-Domain Reflectometry (TDR) Principle"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guided Wave Radar (GWR) directs low-power electromagnetic pulses down a physical probe (rod or cable) suspended inside the vessel. At the surface where the dielectric constant changes, part of the pulse reflects back; elapsed transit time determines the exact level."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "applications",
+          "text": "Where GWR Excels"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Narrow vessels, internal obstructions (agitators/coils), or external bypass chambers and stilling wells.",
+            "Interface level measurement between immiscible liquids with distinct dielectric constants (such as oil and water).",
+            "Process environments with surface foam or heavy vapors that weaken free-space signals."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "considerations",
+          "text": "Installation Precautions"
+        },
+        {
+          "type": "paragraph",
+          "text": "Because the probe contacts the process medium directly, verify chemical compatibility, mechanical side-loading from agitation, and buildup risks with sticky or viscous fluids."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-017",
+      "videoTitle": {
+        "vi": "Nguyên lý Guided Wave Radar",
+        "en": "Guided Wave Radar (GWR) operating principle"
+      },
+      "videoDescription": {
+        "vi": "Cơ chế phản xạ xung điện từ dọc theo đầu dò (TDR) của thiết bị đo mức Guided Wave Radar và ưu thế khi đo bồn hẹp, có bọt hoặc lớp phân cách.",
+        "en": "Time-domain reflectometry (TDR) principle behind Guided Wave Radar level transmitters and their suitability for narrow nozzles, foam, or interface measurement."
+      },
+      "provider": "tiktok",
+      "videoId": "7670801837636865298",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7670801837636865298",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7670801837636865298"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [
+      "4-20ma-loop-scaling"
+    ],
+    "relatedServices": [
+      {
+        "vi": "Giải pháp đo mức công nghiệp",
+        "en": "Level Measurement Solutions"
+      }
+    ],
+    "relatedArticles": [
+      "nguyen-ly-do-muc-radar-khong-tiep-xuc",
+      "chon-radar-hay-ultrasonic-de-do-muc",
+      "level-transmitter-do-muc-bang-cach-nao"
+    ],
+    "ctaText": {
+      "vi": "Cần tư vấn chọn Guided Wave Radar hay Radar không tiếp xúc cho bồn áp suất, có bọt hoặc đo phân cách?",
+      "en": "Need advice choosing between Guided Wave Radar and non-contact radar for foam, high pressure, or interface tanks?"
+    },
+    "seoTitle": {
+      "vi": "Nguyên lý Guided Wave Radar | HAILAM E&C",
+      "en": "Guided Wave Radar (GWR) operating principle | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Cơ chế phản xạ xung điện từ dọc theo đầu dò (TDR) của thiết bị đo mức Guided Wave Radar và ưu thế khi đo bồn hẹp, có bọt hoặc lớp phân cách.",
+      "en": "Time-domain reflectometry (TDR) principle behind Guided Wave Radar level transmitters and their suitability for narrow nozzles, foam, or interface measurement."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-018",
+    "topicId": "HLVID-018",
+    "slug": "plc-giao-tiep-voi-cam-bien-nhu-the-nao",
+    "category": "plc-scada",
+    "title": {
+      "vi": "PLC giao tiếp với cảm biến như thế nào?",
+      "en": "How does a PLC communicate with sensors?"
+    },
+    "excerpt": {
+      "vi": "Tổng quan các phương thức kết nối giữa cảm biến hiện trường và PLC từ tín hiệu số, analog 4–20 mA/0–10 V đến bus truyền thông công nghiệp.",
+      "en": "Overview of methods connecting field sensors to PLCs, spanning discrete signals, 4–20 mA/0–10 V analog loops, and industrial communication buses."
+    },
+    "keywords": {
+      "vi": [
+        "PLC",
+        "cảm biến",
+        "analog",
+        "digital",
+        "bus công nghiệp",
+        "tín hiệu vào ra"
+      ],
+      "en": [
+        "PLC",
+        "sensors",
+        "analog signal",
+        "discrete I/O",
+        "industrial fieldbus"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "nhom-tin-hieu",
+          "text": "Ba phương thức kết nối chính giữa cảm biến và PLC"
+        },
+        {
+          "type": "paragraph",
+          "text": "PLC không hiểu trực tiếp đại lượng vật lý như nhiệt độ hay áp suất. Cảm biến có nhiệm vụ chuyển đổi đại lượng đó sang tín hiệu điện hoặc bản tin số tương thích với module ngõ vào của PLC."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Phương thức",
+            "Ví dụ điển hình",
+            "Phạm vi ứng dụng"
+          ],
+          "rows": [
+            [
+              "Số (Discrete / Digital)",
+              "Công tắc hành trình, cảm biến tiệm cận, phao mức",
+              "Trạng thái ON/OFF, báo mức cao/thấp, phản hồi chạy/dừng"
+            ],
+            [
+              "Tương tự (Analog)",
+              "4–20 mA, 0–10 V, tín hiệu RTD/TC trực tiếp",
+              "Đo liên tục lưu lượng, áp suất, nhiệt độ, mức"
+            ],
+            [
+              "Truyền thông số (Fieldbus/Ethernet)",
+              "Modbus RTU/TCP, Profinet, Ethernet/IP, IO-Link",
+              "Thiết bị đa biến, dữ liệu chẩn đoán, giảm số cáp đơn"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "luu-y",
+          "text": "Lưu ý phối hợp tín hiệu"
+        },
+        {
+          "type": "paragraph",
+          "text": "Khi chọn module PLC, cần xác nhận rõ loại đấu nối (Sourcing/Sinking đối với DI, 2 dây hay 4 dây đối với AI 4–20 mA) để tránh lệch chuẩn đấu dây khi lắp tủ điện."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "methods",
+          "text": "Three Core Ways Sensors Connect to a PLC"
+        },
+        {
+          "type": "paragraph",
+          "text": "A PLC cannot read physical quantities like pressure or temperature directly. Field sensors convert those variables into electrical signals or digital telegrams matched to the PLC input module."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Method",
+            "Typical Examples",
+            "Best Suited For"
+          ],
+          "rows": [
+            [
+              "Discrete (Digital)",
+              "Limit switches, proximity sensors, level switches",
+              "ON/OFF states, high/low alarms, running feedback"
+            ],
+            [
+              "Analog",
+              "4–20 mA, 0–10 V, direct RTD/thermocouple inputs",
+              "Continuous flow, pressure, temperature, or level"
+            ],
+            [
+              "Digital Bus / Ethernet",
+              "Modbus RTU/TCP, Profinet, EtherNet/IP, IO-Link",
+              "Multi-variable devices, diagnostics, reduced point-to-point wiring"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "considerations",
+          "text": "Interface Compatibility Check"
+        },
+        {
+          "type": "paragraph",
+          "text": "When specifying PLC I/O modules, confirm wiring topology early (PNP/NPN sourcing vs sinking for discrete inputs; 2-wire vs 4-wire loop power for 4–20 mA analog channels)."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-018",
+      "videoTitle": {
+        "vi": "PLC giao tiếp với cảm biến như thế nào?",
+        "en": "How does a PLC communicate with sensors?"
+      },
+      "videoDescription": {
+        "vi": "Tổng quan các phương thức kết nối giữa cảm biến hiện trường và PLC từ tín hiệu số, analog 4–20 mA/0–10 V đến bus truyền thông công nghiệp.",
+        "en": "Overview of methods connecting field sensors to PLCs, spanning discrete signals, 4–20 mA/0–10 V analog loops, and industrial communication buses."
+      },
+      "provider": "tiktok",
+      "videoId": "7670537044757613831",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7670537044757613831",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7670537044757613831"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [
+      "plc-io-estimator",
+      "plc-analog-scaling"
+    ],
+    "relatedServices": [
+      {
+        "vi": "Tích hợp PLC / SCADA",
+        "en": "PLC & SCADA Integration"
+      }
+    ],
+    "relatedArticles": [
+      "plc-phan-biet-du-lieu-nhiet-do-va-ap-suat-tren-cung-duong-truyen",
+      "so-sanh-tin-hieu-010-v-va-420-ma",
+      "cung-cap-rj45-nhung-plc-khong-giao-tiep-duoc"
+    ],
+    "ctaText": {
+      "vi": "Cần tư vấn kiến trúc kết nối cảm biến – PLC và chọn chuẩn tín hiệu tối ưu cho nhà máy?",
+      "en": "Need advice on sensor-to-PLC interfacing architecture and optimal signal standards for your plant?"
+    },
+    "seoTitle": {
+      "vi": "PLC giao tiếp với cảm biến như thế nào? | HAILAM E&C",
+      "en": "How does a PLC communicate with sensors? | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Tổng quan các phương thức kết nối giữa cảm biến hiện trường và PLC từ tín hiệu số, analog 4–20 mA/0–10 V đến bus truyền thông công nghiệp.",
+      "en": "Overview of methods connecting field sensors to PLCs, spanning discrete signals, 4–20 mA/0–10 V analog loops, and industrial communication buses."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-019",
+    "topicId": "HLVID-019",
+    "slug": "dieu-gi-giup-control-valve-hoat-dong-chinh-xac",
+    "category": "instrumentation",
+    "title": {
+      "vi": "Điều gì giúp Control Valve hoạt động chính xác?",
+      "en": "What enables accurate Control Valve operation?"
+    },
+    "excerpt": {
+      "vi": "Vai trò của positioner, bộ truyền động, nguồn khí nén/tín hiệu điều khiển và độ rơ cơ khí trong việc đảm bảo độ chính xác của van điều khiển.",
+      "en": "Role of the valve positioner, actuator, supply air/control signal, and mechanical integrity in achieving repeatable control valve positioning."
+    },
+    "keywords": {
+      "vi": [
+        "Control Valve",
+        "positioner",
+        "độ chính xác",
+        "van điều khiển",
+        "khí nén",
+        "độ trễ"
+      ],
+      "en": [
+        "Control Valve",
+        "positioner",
+        "positioning accuracy",
+        "hysteresis",
+        "deadband"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "yeu-to",
+          "text": "Điều gì quyết định độ chính xác của Control Valve?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Khác với van tay hay van đóng/mở đơn thuần, van điều khiển cần di chuyển mượt và dừng chính xác tại mọi độ mở theo lệnh từ PLC/DCS. Độ chính xác đó không chỉ nằm ở thân van mà phụ thuộc đồng thời vào cả cụm điều khiển – truyền động."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Valve Positioner: so sánh vị trí thực tế của trục van với tín hiệu đặt (ví dụ 4–20 mA) để bù sai lệch do ma sát packing hoặc thay đổi áp suất lưu chất.",
+            "Chất lượng nguồn khí nén: khí sạch, khô, áp suất ổn định giúp tránh kẹt kim/màng trong positioner khí nén – điện.",
+            "Tình trạng cơ khí: ma sát packing quá chặt, độ rơ khớp nối hoặc hiện tượng mài mòn trim đều làm tăng deadband và gây dao động vòng điều khiển.",
+            "Kích cỡ van hợp lý (valve sizing): van quá lớn khiến phần lớn thời gian chỉ mở ở góc rất nhỏ, khó kiểm soát ổn định."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Kiểm tra bảo trì",
+          "text": "Khi vòng điều khiển dao động bất thường, nên kiểm tra cả tín hiệu đặt, áp suất cấp khí và chuyển động cơ khí của ty van trước khi vội chỉnh lại tham số PID."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "factors",
+          "text": "What Drives Control Valve Positioning Accuracy?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Unlike isolation valves, a modulating control valve must move smoothly and hold repeatable stem positions commanded by the PLC/DCS. Achieving tight control depends on the entire valve assembly, not just the body."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Valve positioner: closes a local feedback loop between stem position and the input setpoint (e.g., 4–20 mA), compensating for packing friction and fluid forces.",
+            "Clean, stable supply air: dry, filtered, regulated instrument air prevents spool sticking and sluggish response.",
+            "Mechanical integrity: over-tightened packing, linkage play, or trim wear introduce deadband and loop hunting.",
+            "Proper valve sizing: an oversized valve operates nearly closed most of the time, degrading resolution and stability."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Troubleshooting Tip",
+          "text": "Before retuning PID parameters on an oscillating loop, verify the command signal, air-supply stability, and physical stem travel for stick-slip behavior."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-019",
+      "videoTitle": {
+        "vi": "Điều gì giúp Control Valve hoạt động chính xác?",
+        "en": "What enables accurate Control Valve operation?"
+      },
+      "videoDescription": {
+        "vi": "Vai trò của positioner, bộ truyền động, nguồn khí nén/tín hiệu điều khiển và độ rơ cơ khí trong việc đảm bảo độ chính xác của van điều khiển.",
+        "en": "Role of the valve positioner, actuator, supply air/control signal, and mechanical integrity in achieving repeatable control valve positioning."
+      },
+      "provider": "tiktok",
+      "videoId": "7670194351498202386",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7670194351498202386",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7670194351498202386"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [
+      "4-20ma-loop-scaling"
+    ],
+    "relatedServices": [
+      {
+        "vi": "Lựa chọn và cung cấp thiết bị đo",
+        "en": "Instrumentation Selection and Supply"
+      }
+    ],
+    "relatedArticles": [
+      "cau-tao-ben-trong-control-valve",
+      "vai-tro-cua-control-valve",
+      "loop-diagram-va-duong-di-tin-hieu-420-ma"
+    ],
+    "ctaText": {
+      "vi": "Cần hỗ trợ đánh giá positioner, bộ cấp khí và tối ưu độ chính xác đóng mở cho cụm van điều khiển?",
+      "en": "Need support specifying positioners, air sets, and troubleshooting control valve positioning accuracy?"
+    },
+    "seoTitle": {
+      "vi": "Điều gì giúp Control Valve hoạt động chính xác? | HAILAM E&C",
+      "en": "What enables accurate Control Valve operation? | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Vai trò của positioner, bộ truyền động, nguồn khí nén/tín hiệu điều khiển và độ rơ cơ khí trong việc đảm bảo độ chính xác của van điều khiển.",
+      "en": "Role of the valve positioner, actuator, supply air/control signal, and mechanical integrity in achieving repeatable control valve positioning."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-020",
+    "topicId": "HLVID-020",
+    "slug": "cau-tao-ben-trong-control-valve",
+    "category": "instrumentation",
+    "title": {
+      "vi": "Cấu tạo bên trong Control Valve",
+      "en": "Internal construction of a Control Valve"
+    },
+    "excerpt": {
+      "vi": "Phân tích các cụm chi tiết chính của van điều khiển gồm thân van, trim (plug/seat), packing, actuator và positioner cùng chức năng từng bộ phận.",
+      "en": "Breakdown of main control valve assemblies—body, trim (plug/seat), packing, actuator, and positioner—and how each supports flow modulation."
+    },
+    "keywords": {
+      "vi": [
+        "Control Valve",
+        "cấu tạo van điều khiển",
+        "trim",
+        "packing",
+        "actuator",
+        "positioner"
+      ],
+      "en": [
+        "Control Valve",
+        "valve construction",
+        "trim",
+        "packing",
+        "actuator",
+        "positioner"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "cau-tao",
+          "text": "Năm cụm bộ phận chính bên trong Control Valve"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hiểu đúng cấu tạo bên trong giúp kỹ sư đọc datasheet chính xác hơn, đánh giá đúng nguyên nhân rò rỉ hoặc kẹt van và phối hợp bảo trì hiệu quả."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Bộ phận",
+            "Chức năng kỹ thuật chính"
+          ],
+          "rows": [
+            [
+              "Thân van (Valve Body)",
+              "Chịu áp suất dòng chảy và tạo không gian dẫn hướng lưu chất"
+            ],
+            [
+              "Trim (Plug / Seat / Cage)",
+              "Phần tiếp xúc trực tiếp điều tiết tiết diện dòng chảy và chịu mài mòn"
+            ],
+            [
+              "Packing / Bộ làm kín trục",
+              "Ngăn lưu chất rò rỉ ra môi trường quanh trục chuyển động"
+            ],
+            [
+              "Actuator (Bộ truyền động)",
+              "Tạo lực cơ khí (khí nén, điện hoặc thủy lực) để đóng/mở van"
+            ],
+            [
+              "Positioner & phụ kiện",
+              "Đảm bảo hành trình thực tế bám sát tín hiệu điều khiển và trạng thái fail-safe"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "luu-y",
+          "text": "Ghi chú lựa chọn vật liệu"
+        },
+        {
+          "type": "paragraph",
+          "text": "Trim và packing cần được chọn theo đặc tính ăn mòn, nhiệt độ và áp suất chênh qua van. Thiết kế chi tiết vật liệu luôn phải kiểm tra lại với bảng tương thích của nhà sản xuất."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "assemblies",
+          "text": "Five Primary Assemblies Inside a Control Valve"
+        },
+        {
+          "type": "paragraph",
+          "text": "Understanding internal construction helps engineers interpret datasheets accurately, diagnose leakage or sticking quickly, and plan effective maintenance."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Assembly",
+            "Primary Engineering Function"
+          ],
+          "rows": [
+            [
+              "Valve Body",
+              "Contains line pressure and guides process fluid through the valve"
+            ],
+            [
+              "Trim (Plug / Seat / Cage)",
+              "Varies the flow orifice and withstands fluid erosion and pressure drop"
+            ],
+            [
+              "Stem Packing",
+              "Seals process fluid around the moving stem to prevent external leakage"
+            ],
+            [
+              "Actuator",
+              "Provides pneumatic, electric, or hydraulic force to stroke the valve"
+            ],
+            [
+              "Positioner & Accessories",
+              "Matches actual stem position to the control signal and fail-safe action"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "materials",
+          "text": "Material Selection Note"
+        },
+        {
+          "type": "paragraph",
+          "text": "Trim and packing selections depend on corrosion, temperature, flashing/cavitation risk, and pressure drop. Always confirm material ratings against OEM engineering guides."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-020",
+      "videoTitle": {
+        "vi": "Cấu tạo bên trong Control Valve",
+        "en": "Internal construction of a Control Valve"
+      },
+      "videoDescription": {
+        "vi": "Phân tích các cụm chi tiết chính của van điều khiển gồm thân van, trim (plug/seat), packing, actuator và positioner cùng chức năng từng bộ phận.",
+        "en": "Breakdown of main control valve assemblies—body, trim (plug/seat), packing, actuator, and positioner—and how each supports flow modulation."
+      },
+      "provider": "tiktok",
+      "videoId": "7669005120717278472",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7669005120717278472",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7669005120717278472"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [],
+    "relatedServices": [
+      {
+        "vi": "Lựa chọn và cung cấp thiết bị đo",
+        "en": "Instrumentation Selection and Supply"
+      }
+    ],
+    "relatedArticles": [
+      "dieu-gi-giup-control-valve-hoat-dong-chinh-xac",
+      "vai-tro-cua-control-valve",
+      "instrument-datasheet-la-gi"
+    ],
+    "ctaText": {
+      "vi": "Cần tư vấn cấu hình vật liệu thân van, trim, packing và kiểu actuator cho điều kiện công nghệ cụ thể?",
+      "en": "Need guidance specifying body material, trim, packing, and actuator selection for your service?"
+    },
+    "seoTitle": {
+      "vi": "Cấu tạo bên trong Control Valve | HAILAM E&C",
+      "en": "Internal construction of a Control Valve | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Phân tích các cụm chi tiết chính của van điều khiển gồm thân van, trim (plug/seat), packing, actuator và positioner cùng chức năng từng bộ phận.",
+      "en": "Breakdown of main control valve assemblies—body, trim (plug/seat), packing, actuator, and positioner—and how each supports flow modulation."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-021",
+    "topicId": "HLVID-021",
+    "slug": "vai-tro-cua-control-valve",
+    "category": "instrumentation",
+    "title": {
+      "vi": "Vai trò của Control Valve",
+      "en": "Role of the Control Valve in process loops"
+    },
+    "excerpt": {
+      "vi": "Vị trí của van điều khiển như phần tử chấp hành cuối trong vòng điều khiển kín lưu lượng, áp suất, nhiệt độ và mức chất lỏng.",
+      "en": "Role of the control valve as the final control element regulating flow, pressure, temperature, and level inside closed-loop industrial processes."
+    },
+    "keywords": {
+      "vi": [
+        "Control Valve",
+        "phần tử chấp hành cuối",
+        "vòng điều khiển kín",
+        "PID",
+        "điều tiết lưu lượng"
+      ],
+      "en": [
+        "Control Valve",
+        "final control element",
+        "closed-loop control",
+        "flow modulation"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "vi-tri",
+          "text": "Phần tử chấp hành cuối trong vòng điều khiển"
+        },
+        {
+          "type": "paragraph",
+          "text": "Một vòng điều khiển quá trình kín (feedback loop) thường gồm ba mắt xích: cảm biến đo biến quá trình (PV), bộ điều khiển PLC/DCS so sánh PV với giá trị đặt (SP), và phần tử chấp hành cuối (Final Control Element) trực tiếp tác động lên dây chuyền—trong rất nhiều nhà máy đó chính là Control Valve."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "tac-dong",
+          "text": "Các biến công nghệ điều tiết phổ biến"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Điều khiển lưu lượng: thay đổi độ mở để giữ lưu lượng ổn định bất chấp biến động áp suất.",
+            "Điều khiển áp suất: xả hoặc tiết lưu dòng khí/hơi/lỏng để duy trì áp suất bồn hoặc đường ống.",
+            "Điều khiển nhiệt độ: điều tiết lưu lượng hơi nóng hoặc nước làm mát vào bộ trao đổi nhiệt.",
+            "Điều khiển mức: phối hợp với tín hiệu Level Transmitter để cân bằng dòng vào và dòng ra của bồn."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Trạng thái Fail-Safe",
+          "text": "Khi chọn van, cần xác định rõ vị trí an toàn khi mất nguồn khí hoặc tín hiệu điện (Fail Open, Fail Close hoặc Fail Last) dựa trên đánh giá công nghệ và an toàn."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "position",
+          "text": "The Final Control Element in a Process Loop"
+        },
+        {
+          "type": "paragraph",
+          "text": "A closed-loop feedback circuit links three core elements: a sensor measuring the process variable (PV), a PLC/DCS controller comparing PV to setpoint (SP), and a final control element that physically manipulates the process—most commonly a control valve."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "applications",
+          "text": "Typical Regulated Variables"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Flow control: modulates opening to hold target flow despite upstream or downstream pressure shifts.",
+            "Pressure control: throttles or vents gas, steam, or liquid to maintain vessel or header pressure.",
+            "Temperature control: regulates heating steam or cooling water supplied to heat exchangers.",
+            "Level control: pairs with level transmitters to balance vessel inflow and outflow."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Fail-Safe Action",
+          "text": "Specify the required loss-of-power or loss-of-air position (Fail Open, Fail Closed, or Fail Last) strictly from process hazard and operability analysis."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-021",
+      "videoTitle": {
+        "vi": "Vai trò của Control Valve",
+        "en": "Role of the Control Valve in process loops"
+      },
+      "videoDescription": {
+        "vi": "Vị trí của van điều khiển như phần tử chấp hành cuối trong vòng điều khiển kín lưu lượng, áp suất, nhiệt độ và mức chất lỏng.",
+        "en": "Role of the control valve as the final control element regulating flow, pressure, temperature, and level inside closed-loop industrial processes."
+      },
+      "provider": "tiktok",
+      "videoId": "7668588369445752082",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7668588369445752082",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7668588369445752082"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [],
+    "relatedServices": [
+      {
+        "vi": "Lựa chọn và cung cấp thiết bị đo",
+        "en": "Instrumentation Selection and Supply"
+      }
+    ],
+    "relatedArticles": [
+      "cau-tao-ben-trong-control-valve",
+      "dieu-gi-giup-control-valve-hoat-dong-chinh-xac"
+    ],
+    "ctaText": {
+      "vi": "Cần hỗ trợ tích hợp van điều khiển vào vòng kín lưu lượng, áp suất, mức hoặc nhiệt độ cho dây chuyền?",
+      "en": "Need help integrating control valves into closed-loop flow, pressure, level, or temperature circuits?"
+    },
+    "seoTitle": {
+      "vi": "Vai trò của Control Valve | HAILAM E&C",
+      "en": "Role of the Control Valve in process loops | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Vị trí của van điều khiển như phần tử chấp hành cuối trong vòng điều khiển kín lưu lượng, áp suất, nhiệt độ và mức chất lỏng.",
+      "en": "Role of the control valve as the final control element regulating flow, pressure, temperature, and level inside closed-loop industrial processes."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-022",
+    "topicId": "HLVID-022",
+    "slug": "khi-nao-nen-dung-do-chenh-ap-dp",
+    "category": "instrumentation",
+    "title": {
+      "vi": "Khi nào nên dùng đo chênh áp DP?",
+      "en": "When should you use differential pressure (DP) measurement?"
+    },
+    "excerpt": {
+      "vi": "Các ứng dụng phổ biến của cảm biến chênh áp DP gồm đo mức bồn kín/có áp, đo lưu lượng qua tấm lỗ và giám sát nghẹt lọc công nghiệp.",
+      "en": "Common applications of differential pressure (DP) transmitters including pressurized tank level, orifice flow measurement, and filter clogging monitoring."
+    },
+    "keywords": {
+      "vi": [
+        "chênh áp DP",
+        "differential pressure",
+        "đo mức bồn kín",
+        "đo lưu lượng",
+        "nghẹt lọc"
+      ],
+      "en": [
+        "differential pressure",
+        "DP transmitter",
+        "pressurized tank level",
+        "filter DP"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "nguyen-ly",
+          "text": "Khi nào nên dùng đo chênh áp DP?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cảm biến chênh áp (Differential Pressure – DP) đo hiệu số áp suất giữa hai cổng áp cao (HP) và áp thấp (LP). Nhờ tính linh hoạt cao, DP transmitter là một trong những thiết bị đo đa năng nhất trong công nghiệp."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Đo mức bồn kín hoặc có áp: cổng HP nối đáy bồn, cổng LP nối vùng hơi phía trên để triệt tiêu ảnh hưởng của áp suất tĩnh thay đổi.",
+            "Đo lưu lượng qua phần tử sơ cấp (orifice plate, venturi): chênh áp tỷ lệ với bình phương vận tốc dòng chảy (cần khai căn tại transmitter hoặc PLC).",
+            "Giám sát độ nghẹt lọc/trao đổi nhiệt: theo dõi mức tăng chênh áp giữa đầu vào và đầu ra thiết bị để lập kế hoạch bảo trì."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "luu-y",
+          "text": "Điểm cần lưu ý về ống xung"
+        },
+        {
+          "type": "paragraph",
+          "text": "Do dùng ống xung hoặc màng ngăn (diaphragm seal), cần chú ý hiện tượng ngưng tụ, đóng cặn, kẹt bọt khí và nhiệt độ môi chất; đồng thời bảo đảm vị trí van xả khí/xả cặn thuận tiện."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "applications",
+          "text": "When Differential Pressure (DP) Shines"
+        },
+        {
+          "type": "paragraph",
+          "text": "A differential pressure (DP) transmitter measures the pressure difference between a high-pressure (HP) port and a low-pressure (LP) port, making it one of the most versatile instruments in process plants."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Pressurized tank level: HP connects near the bottom while LP references the vapor space above to cancel changing static pressure.",
+            "Head-class flow metering: paired with an orifice plate or venturi where flow is proportional to the square root of DP.",
+            "Filter or strainer monitoring: rising differential pressure across a filter indicates fouling and signals maintenance timing."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "considerations",
+          "text": "Impulse-Line Considerations"
+        },
+        {
+          "type": "paragraph",
+          "text": "Because DP loops rely on wet/dry legs, impulse tubing, or diaphragm seals, evaluate condensation, plugging, trapped gas, and chemical compatibility during installation design."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-022",
+      "videoTitle": {
+        "vi": "Khi nào nên dùng đo chênh áp DP?",
+        "en": "When should you use differential pressure (DP) measurement?"
+      },
+      "videoDescription": {
+        "vi": "Các ứng dụng phổ biến của cảm biến chênh áp DP gồm đo mức bồn kín/có áp, đo lưu lượng qua tấm lỗ và giám sát nghẹt lọc công nghiệp.",
+        "en": "Common applications of differential pressure (DP) transmitters including pressurized tank level, orifice flow measurement, and filter clogging monitoring."
+      },
+      "provider": "tiktok",
+      "videoId": "7668556205089918216",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7668556205089918216",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7668556205089918216"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [
+      "4-20ma-loop-scaling"
+    ],
+    "relatedServices": [
+      {
+        "vi": "Lựa chọn và cung cấp thiết bị đo",
+        "en": "Instrumentation Selection and Supply"
+      }
+    ],
+    "relatedArticles": [
+      "level-transmitter-do-muc-bang-cach-nao",
+      "flowmeter-do-luu-luong-nhu-the-nao",
+      "instrument-selection-va-lua-chon-transmitter"
+    ],
+    "ctaText": {
+      "vi": "Cần hỗ trợ chọn transmitter chênh áp DP và cấu hình phụ kiện manifold/seal cho bồn kín hoặc lọc?",
+      "en": "Need support specifying DP transmitters and manifold or diaphragm-seal assemblies for vessels or filters?"
+    },
+    "seoTitle": {
+      "vi": "Khi nào nên dùng đo chênh áp DP? | HAILAM E&C",
+      "en": "When should you use differential pressure (DP) measurement? | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Các ứng dụng phổ biến của cảm biến chênh áp DP gồm đo mức bồn kín/có áp, đo lưu lượng qua tấm lỗ và giám sát nghẹt lọc công nghiệp.",
+      "en": "Common applications of differential pressure (DP) transmitters including pressurized tank level, orifice flow measurement, and filter clogging monitoring."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-023",
+    "topicId": "HLVID-023",
+    "slug": "chon-radar-hay-ultrasonic-de-do-muc",
+    "category": "instrumentation",
+    "title": {
+      "vi": "Chọn Radar hay Ultrasonic để đo mức?",
+      "en": "Should you choose Radar or Ultrasonic for level measurement?"
+    },
+    "excerpt": {
+      "vi": "So sánh nguyên lý sóng điện từ và sóng siêu âm để lựa chọn đúng cảm biến đo mức theo nhiệt độ, áp suất, hơi nước, bọt và yêu cầu lắp đặt.",
+      "en": "Comparison of electromagnetic radar and ultrasonic level technologies to help select the right sensor for temperature, pressure, vapor, foam, and mounting conditions."
+    },
+    "keywords": {
+      "vi": [
+        "Radar",
+        "Ultrasonic",
+        "siêu âm",
+        "so sánh đo mức",
+        "hơi nước",
+        "nhiệt độ"
+      ],
+      "en": [
+        "Radar vs Ultrasonic",
+        "level measurement",
+        "vapor",
+        "pressure",
+        "selection"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "so-sanh",
+          "text": "Bảng so sánh kỹ thuật Radar và Ultrasonic"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cả hai đều là công nghệ đo mức không tiếp xúc phổ biến, nhưng dùng cơ chế vật lý hoàn toàn khác nhau nên phản ứng rất khác trước điều kiện hơi, nhiệt độ và áp suất trong bồn."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Tiêu chí",
+            "Radar không tiếp xúc",
+            "Siêu âm (Ultrasonic)"
+          ],
+          "rows": [
+            [
+              "Bản chất sóng",
+              "Sóng điện từ (không cần môi trường truyền)",
+              "Sóng âm học (cần không khí/khí truyền sóng)"
+            ],
+            [
+              "Ảnh hưởng nhiệt độ/áp suất",
+              "Ít chịu ảnh hưởng, dùng tốt bồn kín/áp cao",
+              "Nhạy với nhiệt độ, hơi nước, thay đổi thành phần khí"
+            ],
+            [
+              "Hơi ẩm / Bụi / Bọt",
+              "Ổn định hơn trong hơi đặc và chân không",
+              "Dễ suy hao hoặc mất phản xạ nếu hơi dày đặc"
+            ],
+            [
+              "Ứng dụng điển hình",
+              "Bồn hóa chất, bồn kín, nhiệt độ/áp suất biến thiên",
+              "Bồn hở, hố thu nước thải, bể xử lý nước ở áp suất khí quyển"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Nguyên tắc lựa chọn",
+          "text": "Ưu tiên kiểm tra điều kiện bồn (kín/hở, hơi nóng, áp suất, khoảng trống gần miệng bồn) trước khi so sánh đơn giá thiết bị."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "comparison",
+          "text": "Radar vs Ultrasonic Technical Comparison"
+        },
+        {
+          "type": "paragraph",
+          "text": "Both technologies offer non-contact level measurement, yet they rely on fundamentally different wave physics and behave differently under vapor, temperature, and pressure variations."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Criterion",
+            "Non-Contact Radar",
+            "Ultrasonic"
+          ],
+          "rows": [
+            [
+              "Wave physics",
+              "Electromagnetic wave (propagates through vacuum)",
+              "Acoustic wave (requires gas/air medium)"
+            ],
+            [
+              "Temperature & pressure",
+              "Minimally affected; suitable for pressurized vessels",
+              "Sensitive to temperature, vapor density, and gas composition"
+            ],
+            [
+              "Vapor / steam / dust",
+              "More reliable under heavy vapor or vacuum",
+              "Susceptible to attenuation or false echoes in thick vapor"
+            ],
+            [
+              "Typical service",
+              "Chemical tanks, closed vessels, varying P/T",
+              "Open sumps, water/wastewater basins near atmospheric pressure"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Selection Rule",
+          "text": "Evaluate vessel atmosphere, pressure, vapor, and top dead-band constraints before comparing unit hardware cost."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-023",
+      "videoTitle": {
+        "vi": "Chọn Radar hay Ultrasonic để đo mức?",
+        "en": "Should you choose Radar or Ultrasonic for level measurement?"
+      },
+      "videoDescription": {
+        "vi": "So sánh nguyên lý sóng điện từ và sóng siêu âm để lựa chọn đúng cảm biến đo mức theo nhiệt độ, áp suất, hơi nước, bọt và yêu cầu lắp đặt.",
+        "en": "Comparison of electromagnetic radar and ultrasonic level technologies to help select the right sensor for temperature, pressure, vapor, foam, and mounting conditions."
+      },
+      "provider": "tiktok",
+      "videoId": "7664072292216933639",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7664072292216933639",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7664072292216933639"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [],
+    "relatedServices": [
+      {
+        "vi": "Giải pháp đo mức công nghiệp",
+        "en": "Level Measurement Solutions"
+      }
+    ],
+    "relatedArticles": [
+      "nguyen-ly-do-muc-radar-khong-tiep-xuc",
+      "nguyen-ly-do-muc-sieu-am-khong-tiep-xuc"
+    ],
+    "ctaText": {
+      "vi": "Cần so sánh chi tiết và chọn Radar hay Ultrasonic phù hợp với điều kiện bồn chứa thực tế?",
+      "en": "Need help comparing Radar and Ultrasonic level transmitters for your specific tank conditions?"
+    },
+    "seoTitle": {
+      "vi": "Chọn Radar hay Ultrasonic để đo mức? | HAILAM E&C",
+      "en": "Should you choose Radar or Ultrasonic for level measurement? | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "So sánh nguyên lý sóng điện từ và sóng siêu âm để lựa chọn đúng cảm biến đo mức theo nhiệt độ, áp suất, hơi nước, bọt và yêu cầu lắp đặt.",
+      "en": "Comparison of electromagnetic radar and ultrasonic level technologies to help select the right sensor for temperature, pressure, vapor, foam, and mounting conditions."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-025",
+    "topicId": "HLVID-025",
+    "slug": "nguyen-ly-do-muc-sieu-am-khong-tiep-xuc",
+    "category": "instrumentation",
+    "title": {
+      "vi": "Nguyên lý đo mức siêu âm không tiếp xúc",
+      "en": "Non-contact ultrasonic level measurement principle"
+    },
+    "excerpt": {
+      "vi": "Cách cảm biến siêu âm phát xung âm, đo thời gian phản xạ (Time-of-Flight) và các yếu tố môi trường như hơi ẩm, nhiệt độ ảnh hưởng đến kết quả.",
+      "en": "How non-contact ultrasonic transmitters calculate level from acoustic time-of-flight and how vapor, temperature, and tank geometry affect readings."
+    },
+    "keywords": {
+      "vi": [
+        "siêu âm không tiếp xúc",
+        "Time-of-Flight",
+        "đo mức",
+        "tốc độ âm thanh",
+        "bù nhiệt độ"
+      ],
+      "en": [
+        "ultrasonic level",
+        "time-of-flight",
+        "non-contact level",
+        "speed of sound"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "nguyen-ly",
+          "text": "Nguyên lý đo thời gian bay (Time-of-Flight)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cảm biến siêu âm phát ra xung sóng âm tần số cao hướng xuống bề mặt chất lỏng hoặc vật rắn. Xung chạm bề mặt sẽ phản xạ trở lại đầu dò. Bằng cách đo thời gian truyền khứ hồi và biết vận tốc âm thanh trong môi trường khí, thiết bị tính ra khoảng cách từ cảm biến tới mặt thoáng, từ đó suy ra chiều cao mức."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "yeu-to-anh-huong",
+          "text": "Các yếu tố môi trường cần chú ý"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Nhiệt độ không khí làm thay đổi tốc độ âm thanh (cảm biến thường có cảm biến nhiệt để bù trong giới hạn thiết kế).",
+            "Bọt dày hoặc bề mặt khuấy động mạnh có thể hấp thụ hoặc tán xạ sóng âm.",
+            "Vật cản trong bồn như thang leo, ống xả, cánh khuấy tạo tiếng vọng giả (false echo) nếu đặt sai vị trí."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "principle",
+          "text": "Acoustic Time-of-Flight Principle"
+        },
+        {
+          "type": "paragraph",
+          "text": "A non-contact ultrasonic transmitter emits a high-frequency acoustic pulse toward the process surface. Part of the pulse reflects back to the transducer. Knowing the speed of sound in the air/gas space and measuring round-trip transit time yields the distance to the surface and the resulting tank level."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "factors",
+          "text": "Environmental Factors to Check"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Air temperature alters sound velocity (most transmitters incorporate internal temperature compensation within specified limits).",
+            "Thick foam or turbulent surfaces can absorb or scatter acoustic waves.",
+            "Internal ladders, agitators, or inlet streams generate false echoes if the mounting location is poorly chosen."
+          ]
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-025",
+      "videoTitle": {
+        "vi": "Nguyên lý đo mức siêu âm không tiếp xúc",
+        "en": "Non-contact ultrasonic level measurement principle"
+      },
+      "videoDescription": {
+        "vi": "Cách cảm biến siêu âm phát xung âm, đo thời gian phản xạ (Time-of-Flight) và các yếu tố môi trường như hơi ẩm, nhiệt độ ảnh hưởng đến kết quả.",
+        "en": "How non-contact ultrasonic transmitters calculate level from acoustic time-of-flight and how vapor, temperature, and tank geometry affect readings."
+      },
+      "provider": "tiktok",
+      "videoId": "7663093154928659730",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7663093154928659730",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7663093154928659730"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [],
+    "relatedServices": [
+      {
+        "vi": "Giải pháp đo mức công nghiệp",
+        "en": "Level Measurement Solutions"
+      }
+    ],
+    "relatedArticles": [
+      "chon-radar-hay-ultrasonic-de-do-muc",
+      "nguyen-ly-do-muc-radar-khong-tiep-xuc"
+    ],
+    "ctaText": {
+      "vi": "Cần tư vấn giải pháp đo mức siêu âm cho bể nước, hố thu hoặc hệ thống xử lý nước thải?",
+      "en": "Need guidance selecting ultrasonic level measurement for water basins, sumps, or wastewater tanks?"
+    },
+    "seoTitle": {
+      "vi": "Nguyên lý đo mức siêu âm không tiếp xúc | HAILAM E&C",
+      "en": "Non-contact ultrasonic level measurement principle | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Cách cảm biến siêu âm phát xung âm, đo thời gian phản xạ (Time-of-Flight) và các yếu tố môi trường như hơi ẩm, nhiệt độ ảnh hưởng đến kết quả.",
+      "en": "How non-contact ultrasonic transmitters calculate level from acoustic time-of-flight and how vapor, temperature, and tank geometry affect readings."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-026",
+    "topicId": "HLVID-026",
+    "slug": "nguyen-ly-do-muc-radar-khong-tiep-xuc",
+    "category": "instrumentation",
+    "title": {
+      "vi": "Nguyên lý đo mức radar không tiếp xúc",
+      "en": "Non-contact radar level measurement principle"
+    },
+    "excerpt": {
+      "vi": "Cơ chế đo mức bằng sóng điện từ không tiếp xúc, ít bị ảnh hưởng bởi nhiệt độ, áp suất hay hơi khí so với phương pháp âm học.",
+      "en": "How non-contact radar level transmitters use electromagnetic waves with lower sensitivity to vapor, pressure, and temperature changes than acoustic methods."
+    },
+    "keywords": {
+      "vi": [
+        "Radar không tiếp xúc",
+        "sóng điện từ",
+        "đo mức",
+        "FMCW",
+        "bồn kín"
+      ],
+      "en": [
+        "non-contact radar",
+        "electromagnetic wave",
+        "level transmitter",
+        "closed vessel"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "nguyen-ly",
+          "text": "Nguyên lý đo mức bằng sóng điện từ"
+        },
+        {
+          "type": "paragraph",
+          "text": "Radar không tiếp xúc phát sóng điện từ từ ăng-ten xuống bề mặt môi chất. Khi sóng gặp bề mặt có sự thay đổi hằng số điện môi (so với vùng khí phía trên), năng lượng sóng phản xạ về ăng-ten. Bộ xử lý tín hiệu tính toán khoảng cách dựa trên độ trễ thời gian hoặc dịch tần của sóng phản xạ."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "uu-diem",
+          "text": "Ưu thế nổi bật trong công nghiệp"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Không cần môi trường khí để lan truyền sóng, do đó làm việc ổn định trong bồn chân không, bồn áp suất cao và môi trường hơi nóng.",
+            "Không tiếp xúc trực tiếp với hóa chất ăn mòn hoặc lưu chất bẩn.",
+            "Ít cần bảo trì cơ khí định kỳ khi đã cấu hình tốt bản đồ nhiễu nền (false echo suppression)."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Lưu ý dielectric",
+          "text": "Các chất lỏng có hằng số điện môi rất thấp cho tín hiệu phản xạ yếu hơn, cần xác nhận rõ loại ăng-ten và tần số phù hợp với nhà sản xuất."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "principle",
+          "text": "Electromagnetic Wave Level Principle"
+        },
+        {
+          "type": "paragraph",
+          "text": "A non-contact radar transmitter radiates electromagnetic waves from an antenna down to the product surface. At the boundary where dielectric constant changes relative to the gas space above, energy reflects back. Signal processing determines distance from transit time or frequency shift."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "strengths",
+          "text": "Key Industrial Strengths"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Requires no gas medium to propagate, remaining stable under vacuum, high pressure, and vapor-rich conditions.",
+            "Eliminates direct sensor contact with corrosive or coating fluids.",
+            "Low mechanical maintenance once mounted cleanly and tuned with false-echo suppression."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Dielectric Consideration",
+          "text": "Very low-dielectric fluids produce weaker reflections; confirm antenna design and frequency suitability with the vendor."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-026",
+      "videoTitle": {
+        "vi": "Nguyên lý đo mức radar không tiếp xúc",
+        "en": "Non-contact radar level measurement principle"
+      },
+      "videoDescription": {
+        "vi": "Cơ chế đo mức bằng sóng điện từ không tiếp xúc, ít bị ảnh hưởng bởi nhiệt độ, áp suất hay hơi khí so với phương pháp âm học.",
+        "en": "How non-contact radar level transmitters use electromagnetic waves with lower sensitivity to vapor, pressure, and temperature changes than acoustic methods."
+      },
+      "provider": "tiktok",
+      "videoId": "7662785881824120082",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7662785881824120082",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7662785881824120082"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [],
+    "relatedServices": [
+      {
+        "vi": "Giải pháp đo mức công nghiệp",
+        "en": "Level Measurement Solutions"
+      }
+    ],
+    "relatedArticles": [
+      "nguyen-ly-guided-wave-radar",
+      "chon-radar-hay-ultrasonic-de-do-muc",
+      "level-transmitter-do-muc-bang-cach-nao"
+    ],
+    "ctaText": {
+      "vi": "Cần chọn transmitter radar không tiếp xúc cho bồn hóa chất, bồn kín hoặc khu vực hơi ẩm đặc?",
+      "en": "Need support specifying non-contact radar level transmitters for chemical, closed, or steamy vessels?"
+    },
+    "seoTitle": {
+      "vi": "Nguyên lý đo mức radar không tiếp xúc | HAILAM E&C",
+      "en": "Non-contact radar level measurement principle | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Cơ chế đo mức bằng sóng điện từ không tiếp xúc, ít bị ảnh hưởng bởi nhiệt độ, áp suất hay hơi khí so với phương pháp âm học.",
+      "en": "How non-contact radar level transmitters use electromagnetic waves with lower sensitivity to vapor, pressure, and temperature changes than acoustic methods."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-027",
+    "topicId": "HLVID-027",
+    "slug": "level-transmitter-do-muc-bang-cach-nao",
+    "category": "instrumentation",
+    "title": {
+      "vi": "Level Transmitter đo mức bằng cách nào?",
+      "en": "How does a Level Transmitter measure level?"
+    },
+    "excerpt": {
+      "vi": "Tổng quan các công nghệ đo mức chính trong công nghiệp gồm áp suất thủy tĩnh/DP, siêu âm, radar không tiếp xúc và Guided Wave Radar.",
+      "en": "Overview of primary industrial level measurement principles including hydrostatic/DP, ultrasonic, non-contact radar, and guided wave radar."
+    },
+    "keywords": {
+      "vi": [
+        "Level Transmitter",
+        "đo mức công nghiệp",
+        "DP",
+        "radar",
+        "siêu âm",
+        "GWR"
+      ],
+      "en": [
+        "Level Transmitter",
+        "industrial level",
+        "hydrostatic DP",
+        "radar",
+        "ultrasonic"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "tong-quan",
+          "text": "Bốn công nghệ Level Transmitter phổ biến nhất"
+        },
+        {
+          "type": "paragraph",
+          "text": "Không có một công nghệ đo mức nào phù hợp cho mọi bồn chứa. Việc chọn đúng thiết bị phụ thuộc vào hình dạng bồn, áp suất, hơi ẩm, bọt và đặc tính hóa lý của lưu chất."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Công nghệ",
+            "Tiếp xúc lưu chất",
+            "Ứng dụng tiêu biểu"
+          ],
+          "rows": [
+            [
+              "Thủy tĩnh / DP",
+              "Có",
+              "Bồn nước, bồn kín chịu áp, lưu chất sạch hoặc dùng màng ngăn"
+            ],
+            [
+              "Siêu âm (Ultrasonic)",
+              "Không",
+              "Hố thu nước thải, bể hở áp suất khí quyển"
+            ],
+            [
+              "Radar không tiếp xúc",
+              "Không",
+              "Bồn hóa chất, hơi nóng, áp suất hoặc chân không"
+            ],
+            [
+              "Guided Wave Radar (GWR)",
+              "Có",
+              "Bồn hẹp, đo phân cách dầu–nước, ống đo phụ bypass"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "loi-khuyen",
+          "text": "Quy đổi chính xác sang PLC"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sau khi chọn công nghệ, hãy xác định rõ điểm tham chiếu 0% (LRV) và 100% (URV) trên bản vẽ cơ khí của bồn để đồng bộ dải đo giữa transmitter và chương trình PLC/SCADA."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "overview",
+          "text": "Four Common Level Transmitter Technologies"
+        },
+        {
+          "type": "paragraph",
+          "text": "No single level technology fits every tank. Selection depends on vessel geometry, pressure, vapor, foam, and fluid properties."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Technology",
+            "Wetted",
+            "Typical Application"
+          ],
+          "rows": [
+            [
+              "Hydrostatic / DP",
+              "Yes",
+              "Water tanks, pressurized closed vessels, diaphragm-seal services"
+            ],
+            [
+              "Ultrasonic",
+              "No",
+              "Open sumps, basins, atmospheric water/wastewater tanks"
+            ],
+            [
+              "Non-Contact Radar",
+              "No",
+              "Chemicals, vapors, elevated pressure or vacuum vessels"
+            ],
+            [
+              "Guided Wave Radar",
+              "Yes",
+              "Narrow nozzles, interface level, bypass chambers"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "scaling",
+          "text": "Aligning Zero and Span References"
+        },
+        {
+          "type": "paragraph",
+          "text": "Once the technology is chosen, anchor the 0% (LRV) and 100% (URV) datum points against vessel mechanical drawings so transmitter calibration matches PLC/SCADA scaling."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-027",
+      "videoTitle": {
+        "vi": "Level Transmitter đo mức bằng cách nào?",
+        "en": "How does a Level Transmitter measure level?"
+      },
+      "videoDescription": {
+        "vi": "Tổng quan các công nghệ đo mức chính trong công nghiệp gồm áp suất thủy tĩnh/DP, siêu âm, radar không tiếp xúc và Guided Wave Radar.",
+        "en": "Overview of primary industrial level measurement principles including hydrostatic/DP, ultrasonic, non-contact radar, and guided wave radar."
+      },
+      "provider": "tiktok",
+      "videoId": "7662685990112300296",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7662685990112300296",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7662685990112300296"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [
+      "plc-analog-scaling"
+    ],
+    "relatedServices": [
+      {
+        "vi": "Giải pháp đo mức công nghiệp",
+        "en": "Level Measurement Solutions"
+      }
+    ],
+    "relatedArticles": [
+      "chon-radar-hay-ultrasonic-de-do-muc",
+      "nguyen-ly-guided-wave-radar",
+      "khi-nao-nen-dung-do-chenh-ap-dp"
+    ],
+    "ctaText": {
+      "vi": "Cần rà soát toàn bộ danh mục cảm biến đo mức và đề xuất công nghệ phù hợp cho từng bồn chứa?",
+      "en": "Need an engineering review to select the right level measurement technology for each vessel?"
+    },
+    "seoTitle": {
+      "vi": "Level Transmitter đo mức bằng cách nào? | HAILAM E&C",
+      "en": "How does a Level Transmitter measure level? | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Tổng quan các công nghệ đo mức chính trong công nghiệp gồm áp suất thủy tĩnh/DP, siêu âm, radar không tiếp xúc và Guided Wave Radar.",
+      "en": "Overview of primary industrial level measurement principles including hydrostatic/DP, ultrasonic, non-contact radar, and guided wave radar."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-028",
+    "topicId": "HLVID-028",
+    "slug": "nguyen-ly-luu-luong-ke-dien-tu",
+    "category": "instrumentation",
+    "title": {
+      "vi": "Nguyên lý lưu lượng kế điện từ",
+      "en": "Electromagnetic flowmeter operating principle"
+    },
+    "excerpt": {
+      "vi": "Nguyên lý cảm ứng điện từ Faraday trên lưu lượng kế điện từ (Magmeter) cho chất lỏng dẫn điện và các lưu ý nối đất, đoạn ống thẳng.",
+      "en": "Faraday electromagnetic induction principle used by magnetic flowmeters (magmeters) for conductive liquids, with grounding and straight-run considerations."
+    },
+    "keywords": {
+      "vi": [
+        "lưu lượng kế điện từ",
+        "Magmeter",
+        "Faraday",
+        "nước thải",
+        "nối đất",
+        "chất lỏng dẫn điện"
+      ],
+      "en": [
+        "electromagnetic flowmeter",
+        "magmeter",
+        "Faraday law",
+        "conductive liquid",
+        "grounding"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "nguyen-ly",
+          "text": "Nguyên lý cảm ứng điện từ Faraday"
+        },
+        {
+          "type": "paragraph",
+          "text": "Lưu lượng kế điện từ (Magmeter) tạo ra một từ trường vuông góc với dòng chảy bên trong ống lót cách điện. Khi chất lỏng dẫn điện chảy qua từ trường này, một điện áp nhỏ tỷ lệ thuận với vận tốc dòng chảy được sinh ra và thu nhận qua cặp điện cực lắp đối diện nhau."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "dieu-kien",
+          "text": "Điều kiện bắt buộc để đo chính xác"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Chất lỏng phải có độ dẫn điện đạt ngưỡng tối thiểu do nhà sản xuất quy định (không dùng được cho dầu khoáng, khí hoặc hơi).",
+            "Đường ống đi qua cảm biến phải luôn điền đầy hoàn toàn chất lỏng.",
+            "Nối đất đẳng thế đúng kỹ thuật (đặc biệt với ống nhựa/ống có lớp lót cách điện cần vòng tiếp địa – grounding ring phù hợp).",
+            "Chọn vật liệu lớp lót (liner) và điện cực tương thích hóa chất và nhiệt độ."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Ưu điểm lớn",
+          "text": "Lòng ống hoàn toàn thông thoáng không gây cản trở dòng chảy, rất phù hợp cho nước sạch, nước thải, bùn loãng và hóa chất dẫn điện."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "principle",
+          "text": "Faraday Electromagnetic Induction Principle"
+        },
+        {
+          "type": "paragraph",
+          "text": "A magnetic flowmeter (magmeter) applies a controlled magnetic field across an insulated flow tube. When a conductive liquid moves through the field, a small voltage proportional to flow velocity is induced and sensed by opposing electrodes."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "requirements",
+          "text": "Essential Conditions for Accurate Metering"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Fluid conductivity must exceed the OEM minimum threshold (unsuitable for oils, gases, or steam).",
+            "The meter tube must remain completely flooded at all times.",
+            "Proper equipotential grounding is critical—use grounding rings when installed in plastic or lined piping.",
+            "Match liner and electrode materials to chemical compatibility and process temperature."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Key Benefit",
+          "text": "Its unobstructed bore introduces negligible pressure drop, making it ideal for water, wastewater, slurries, and conductive chemicals."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-028",
+      "videoTitle": {
+        "vi": "Nguyên lý lưu lượng kế điện từ",
+        "en": "Electromagnetic flowmeter operating principle"
+      },
+      "videoDescription": {
+        "vi": "Nguyên lý cảm ứng điện từ Faraday trên lưu lượng kế điện từ (Magmeter) cho chất lỏng dẫn điện và các lưu ý nối đất, đoạn ống thẳng.",
+        "en": "Faraday electromagnetic induction principle used by magnetic flowmeters (magmeters) for conductive liquids, with grounding and straight-run considerations."
+      },
+      "provider": "tiktok",
+      "videoId": "7662556617950416136",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7662556617950416136",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7662556617950416136"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [],
+    "relatedServices": [
+      {
+        "vi": "Đo lường lưu lượng và thiết bị đo",
+        "en": "Flow Measurement and Instrumentation"
+      }
+    ],
+    "relatedArticles": [
+      "sai-so-do-luu-luong-khi-ong-khong-day",
+      "flowmeter-do-luu-luong-nhu-the-nao"
+    ],
+    "ctaText": {
+      "vi": "Cần hỗ trợ chọn lưu lượng kế điện từ (Magmeter), vật liệu lớp lót và phương án vòng nối đất?",
+      "en": "Need support specifying magnetic flowmeters, liner/electrode materials, and grounding rings?"
+    },
+    "seoTitle": {
+      "vi": "Nguyên lý lưu lượng kế điện từ | HAILAM E&C",
+      "en": "Electromagnetic flowmeter operating principle | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Nguyên lý cảm ứng điện từ Faraday trên lưu lượng kế điện từ (Magmeter) cho chất lỏng dẫn điện và các lưu ý nối đất, đoạn ống thẳng.",
+      "en": "Faraday electromagnetic induction principle used by magnetic flowmeters (magmeters) for conductive liquids, with grounding and straight-run considerations."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-029",
+    "topicId": "HLVID-029",
+    "slug": "sai-so-do-luu-luong-khi-ong-khong-day",
+    "category": "instrumentation",
+    "title": {
+      "vi": "Sai số đo lưu lượng khi ống không đầy",
+      "en": "Flow measurement error in partially filled pipes"
+    },
+    "excerpt": {
+      "vi": "Nguyên nhân lưu lượng kế kiểu vận tốc đo sai khi đường ống không điền đầy chất lỏng và cách bố trí lắp đặt hạn chế bọt khí, tụ khí.",
+      "en": "Why velocity-based flowmeters misread under partially filled pipe conditions and piping layout practices that keep the sensor flooded."
+    },
+    "keywords": {
+      "vi": [
+        "ống không đầy",
+        "sai số lưu lượng",
+        "tụ khí",
+        "bố trí ống",
+        "Magmeter"
+      ],
+      "en": [
+        "partially filled pipe",
+        "flow error",
+        "entrained air",
+        "piping layout"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "nguyen-nhan",
+          "text": "Vì sao ống không đầy gây sai số lớn?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hầu hết lưu lượng kế dạng ống kín (như điện từ, Vortex, siêu âm kẹp ngoài) tính lưu lượng thể tích theo công thức Q = V × A, với giả định diện tích tiết diện A luôn bằng 100% lòng ống. Nếu ống chỉ đầy một phần hoặc chứa túi khí, kết quả đo sẽ sai lệch nghiêm trọng dù cảm biến vẫn hoàn toàn bình thường."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "bo-tri",
+          "text": "Các biện pháp lắp đặt phổ biến"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Lắp lưu lượng kế trên đoạn ống đứng hướng dòng chảy từ dưới lên (vertical upward flow).",
+            "Với ống ngang, đặt thiết bị ở vị trí thấp hơn mực thoát (tạo đoạn bẫy chữ U nhẹ) để duy trì ống luôn ngập nước.",
+            "Tránh đặt sát đỉnh cao nhất của tuyến ống hoặc ngay đầu ống xả tự do ra khí quyển.",
+            "Xoay trục điện cực Magmeter theo phương ngang để tránh bọt khí bám phía trên hoặc cặn lắng phía dưới."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "cause",
+          "text": "Why Partially Filled Pipes Cause Major Errors"
+        },
+        {
+          "type": "paragraph",
+          "text": "Most full-bore velocity meters (magnetic, vortex, clamp-on ultrasonic) compute volumetric flow as Q = V × A assuming the full pipe cross-section is flooded. If air pockets or partial fill are present, calculated flow is badly skewed even when the transmitter electronics are healthy."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "layout",
+          "text": "Recommended Piping Practices"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Mount the meter in a vertical upward-flow section whenever practical.",
+            "On horizontal runs, place the meter in a low flooded section (shallow U-trap arrangement) rather than near a high point.",
+            "Avoid mounting directly ahead of free-draining gravity discharges.",
+            "Orient magmeter electrodes horizontally so top air bubbles and bottom sediment avoid covering them."
+          ]
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-029",
+      "videoTitle": {
+        "vi": "Sai số đo lưu lượng khi ống không đầy",
+        "en": "Flow measurement error in partially filled pipes"
+      },
+      "videoDescription": {
+        "vi": "Nguyên nhân lưu lượng kế kiểu vận tốc đo sai khi đường ống không điền đầy chất lỏng và cách bố trí lắp đặt hạn chế bọt khí, tụ khí.",
+        "en": "Why velocity-based flowmeters misread under partially filled pipe conditions and piping layout practices that keep the sensor flooded."
+      },
+      "provider": "tiktok",
+      "videoId": "7662029005687721224",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7662029005687721224",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7662029005687721224"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [],
+    "relatedServices": [
+      {
+        "vi": "Đo lường lưu lượng và thiết bị đo",
+        "en": "Flow Measurement and Instrumentation"
+      }
+    ],
+    "relatedArticles": [
+      "nguyen-ly-luu-luong-ke-dien-tu",
+      "flowmeter-do-luu-luong-nhu-the-nao"
+    ],
+    "ctaText": {
+      "vi": "Cần rà soát bố trí đường ống lắp đặt lưu lượng kế để tránh sai số do ống không đầy hoặc bọt khí?",
+      "en": "Need a piping layout review to avoid partially filled pipe and entrained-air metering errors?"
+    },
+    "seoTitle": {
+      "vi": "Sai số đo lưu lượng khi ống không đầy | HAILAM E&C",
+      "en": "Flow measurement error in partially filled pipes | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Nguyên nhân lưu lượng kế kiểu vận tốc đo sai khi đường ống không điền đầy chất lỏng và cách bố trí lắp đặt hạn chế bọt khí, tụ khí.",
+      "en": "Why velocity-based flowmeters misread under partially filled pipe conditions and piping layout practices that keep the sensor flooded."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-031",
+    "topicId": "HLVID-031",
+    "slug": "flowmeter-do-luu-luong-nhu-the-nao",
+    "category": "instrumentation",
+    "title": {
+      "vi": "Flowmeter đo lưu lượng như thế nào?",
+      "en": "How does an industrial Flowmeter measure flow?"
+    },
+    "excerpt": {
+      "vi": "Phân loại nhanh các công nghệ đo lưu lượng phổ biến như điện từ, Vortex, chênh áp, Coriolis và siêu âm theo đặc tính lưu chất.",
+      "en": "Quick overview comparing electromagnetic, vortex, differential pressure, Coriolis, and ultrasonic flowmeters across industrial fluid applications."
+    },
+    "keywords": {
+      "vi": [
+        "Flowmeter",
+        "đo lưu lượng",
+        "Magmeter",
+        "Vortex",
+        "Coriolis",
+        "siêu âm",
+        "DP"
+      ],
+      "en": [
+        "Flowmeter",
+        "flow measurement",
+        "magmeter",
+        "vortex",
+        "Coriolis",
+        "ultrasonic"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "phan-loai",
+          "text": "So sánh nhanh năm công nghệ Flowmeter phổ biến"
+        },
+        {
+          "type": "paragraph",
+          "text": "Lựa chọn lưu lượng kế bắt đầu từ việc xác định pha của lưu chất (lỏng, khí, hơi), độ dẫn điện, độ sạch, độ nhớt và yêu cầu lưu lượng thể tích hay khối lượng."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Công nghệ",
+            "Lưu chất phù hợp",
+            "Đặc điểm nổi bật"
+          ],
+          "rows": [
+            [
+              "Điện từ (Magmeter)",
+              "Nước sạch, nước thải, hóa chất dẫn điện",
+              "Không cản dòng, yêu cầu độ dẫn điện và ống đầy"
+            ],
+            [
+              "Vortex",
+              "Hơi nước, khí, chất lỏng sạch",
+              "Không có bộ phận chuyển động, cần bù P/T cho hơi/khí"
+            ],
+            [
+              "Chênh áp (Orifice / DP)",
+              "Lỏng, khí, hơi nhiệt độ/áp suất cao",
+              "Ứng dụng rộng, có tổn hao áp suất qua tấm lỗ"
+            ],
+            [
+              "Coriolis",
+              "Dầu, hóa chất, định lượng chính xác",
+              "Đo trực tiếp lưu lượng khối lượng và tỷ trọng"
+            ],
+            [
+              "Siêu âm",
+              "Nước sạch, ống lớn, lắp kẹp ngoài",
+              "Ít hoặc không cần cắt ống (dạng clamp-on)"
+            ]
+          ]
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "comparison",
+          "text": "Quick Guide to Five Common Flowmeter Technologies"
+        },
+        {
+          "type": "paragraph",
+          "text": "Selecting a flowmeter starts with fluid phase (liquid, gas, or steam), electrical conductivity, cleanliness, viscosity, and whether volumetric or mass flow is required."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Technology",
+            "Best Fluid Fit",
+            "Key Characteristic"
+          ],
+          "rows": [
+            [
+              "Electromagnetic (Mag)",
+              "Water, wastewater, conductive chemicals",
+              "Unobstructed bore; needs conductivity and full pipe"
+            ],
+            [
+              "Vortex",
+              "Steam, gas, clean low-viscosity liquids",
+              "No moving parts; P/T compensation often required"
+            ],
+            [
+              "Differential Pressure",
+              "High-P/T liquid, gas, and steam",
+              "Versatile; introduces permanent pressure drop"
+            ],
+            [
+              "Coriolis",
+              "Oils, chemicals, precision batching",
+              "Direct mass flow and density measurement"
+            ],
+            [
+              "Ultrasonic",
+              "Clean water, large pipes, clamp-on",
+              "Non-intrusive mounting options available"
+            ]
+          ]
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-031",
+      "videoTitle": {
+        "vi": "Flowmeter đo lưu lượng như thế nào?",
+        "en": "How does an industrial Flowmeter measure flow?"
+      },
+      "videoDescription": {
+        "vi": "Phân loại nhanh các công nghệ đo lưu lượng phổ biến như điện từ, Vortex, chênh áp, Coriolis và siêu âm theo đặc tính lưu chất.",
+        "en": "Quick overview comparing electromagnetic, vortex, differential pressure, Coriolis, and ultrasonic flowmeters across industrial fluid applications."
+      },
+      "provider": "tiktok",
+      "videoId": "7660793179691552018",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7660793179691552018",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7660793179691552018"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [],
+    "relatedServices": [
+      {
+        "vi": "Đo lường lưu lượng và thiết bị đo",
+        "en": "Flow Measurement and Instrumentation"
+      }
+    ],
+    "relatedArticles": [
+      "nguyen-ly-luu-luong-ke-dien-tu",
+      "sai-so-do-luu-luong-khi-ong-khong-day"
+    ],
+    "ctaText": {
+      "vi": "Cần hỗ trợ so sánh và lựa chọn công nghệ lưu lượng kế phù hợp cho nước, hóa chất, khí hoặc hơi nước?",
+      "en": "Need engineering help comparing and selecting flowmeter technologies for water, chemicals, gas, or steam?"
+    },
+    "seoTitle": {
+      "vi": "Flowmeter đo lưu lượng như thế nào? | HAILAM E&C",
+      "en": "How does an industrial Flowmeter measure flow? | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Phân loại nhanh các công nghệ đo lưu lượng phổ biến như điện từ, Vortex, chênh áp, Coriolis và siêu âm theo đặc tính lưu chất.",
+      "en": "Quick overview comparing electromagnetic, vortex, differential pressure, Coriolis, and ultrasonic flowmeters across industrial fluid applications."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-032",
+    "topicId": "HLVID-032",
+    "slug": "tin-hieu-420-ma-truyen-duoc-bao-xa",
+    "category": "instrumentation",
+    "title": {
+      "vi": "Tín hiệu 4–20 mA truyền được bao xa?",
+      "en": "How far can a 4–20 mA signal travel?"
+    },
+    "excerpt": {
+      "vi": "Phân tích giới hạn khoảng cách truyền tín hiệu 4–20 mA theo điện áp nguồn vòng, tải tối đa của transmitter, điện trở cáp và suy giảm điện áp.",
+      "en": "Analyzes 4–20 mA transmission distance limits governed by loop supply voltage, transmitter compliance, cable resistance, and voltage drop."
+    },
+    "keywords": {
+      "vi": [
+        "4-20 mA",
+        "khoảng cách truyền",
+        "điện trở vòng",
+        "sụt áp cáp",
+        "nguồn 24VDC"
+      ],
+      "en": [
+        "4-20 mA distance",
+        "loop resistance",
+        "voltage drop",
+        "24VDC loop power"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "ban-chat",
+          "text": "Khoảng cách truyền 4–20 mA do đâu quyết định?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Không có một con số khoảng cách cố định cho mọi vòng 4–20 mA. Nhờ truyền bằng dòng điện không đổi, giá trị tín hiệu không bị sai bởi sụt áp trên dây miễn là nguồn cấp vòng vẫn đủ điện áp để duy trì dòng cực đại (bao gồm cả mức báo lỗi trên 20 mA nếu dùng)."
+        },
+        {
+          "type": "formula",
+          "expression": "R_loop_max = (V_supply - V_tx_min) / I_max",
+          "caption": "Trong đó R_loop gồm tổng điện trở cáp đi + về, điện trở đầu vào module AI và thiết bị nối tiếp (nếu có)."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "luu-y",
+          "text": "Cách kiểm tra thực tế"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Lấy điện áp tối thiểu cần cho transmitter (V_tx_min) từ datasheet nhà sản xuất.",
+            "Tính điện trở vòng đi và về dựa trên tiết diện dây và chiều dài tuyến cáp thực tế.",
+            "Đảm bảo còn biên dự phòng điện áp khi có barrier cách ly, đèn hiển thị vòng hoặc bộ giao tiếp HART."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "governing",
+          "text": "What Limits 4–20 mA Transmission Distance?"
+        },
+        {
+          "type": "paragraph",
+          "text": "There is no single universal distance limit for 4–20 mA loops. Current-loop signaling remains accurate despite wire voltage drop as long as the loop supply can push maximum loop current (including fault levels above 20 mA where configured) through total loop resistance."
+        },
+        {
+          "type": "formula",
+          "expression": "R_loop_max = (V_supply - V_tx_min) / I_max",
+          "caption": "Total R_loop sums out-and-back cable resistance, PLC AI shunt resistance, and any series indicators or barriers."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "checks",
+          "text": "Practical Verification Steps"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Confirm minimum operating terminal voltage (V_tx_min) from the transmitter datasheet.",
+            "Calculate round-trip wire resistance using conductor gauge and actual cable route length.",
+            "Leave voltage margin if isolators, loop indicators, or HART resistors are added in series."
+          ]
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-032",
+      "videoTitle": {
+        "vi": "Tín hiệu 4–20 mA truyền được bao xa?",
+        "en": "How far can a 4–20 mA signal travel?"
+      },
+      "videoDescription": {
+        "vi": "Phân tích giới hạn khoảng cách truyền tín hiệu 4–20 mA theo điện áp nguồn vòng, tải tối đa của transmitter, điện trở cáp và suy giảm điện áp.",
+        "en": "Analyzes 4–20 mA transmission distance limits governed by loop supply voltage, transmitter compliance, cable resistance, and voltage drop."
+      },
+      "provider": "tiktok",
+      "videoId": "7660513387691953415",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7660513387691953415",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7660513387691953415"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [
+      "4-20ma-loop-scaling",
+      "voltage-drop"
+    ],
+    "relatedServices": [
+      {
+        "vi": "Thiết kế chi tiết đo lường",
+        "en": "Instrumentation Detailed Engineering"
+      }
+    ],
+    "relatedArticles": [
+      "so-sanh-tin-hieu-010-v-va-420-ma",
+      "loop-diagram-va-duong-di-tin-hieu-420-ma"
+    ],
+    "ctaText": {
+      "vi": "Cần kiểm tra sụt áp đường dây, điện trở vòng tải tối đa và chọn tiết diện cáp tín hiệu 4–20 mA?",
+      "en": "Need support checking cable resistance, maximum loop load, and conductor sizing for long 4–20 mA runs?"
+    },
+    "seoTitle": {
+      "vi": "Tín hiệu 4–20 mA truyền được bao xa? | HAILAM E&C",
+      "en": "How far can a 4–20 mA signal travel? | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Phân tích giới hạn khoảng cách truyền tín hiệu 4–20 mA theo điện áp nguồn vòng, tải tối đa của transmitter, điện trở cáp và suy giảm điện áp.",
+      "en": "Analyzes 4–20 mA transmission distance limits governed by loop supply voltage, transmitter compliance, cable resistance, and voltage drop."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-033",
+    "topicId": "HLVID-033",
+    "slug": "so-sanh-tin-hieu-010-v-va-420-ma",
+    "category": "plc-scada",
+    "title": {
+      "vi": "So sánh tín hiệu 0–10 V và 4–20 mA",
+      "en": "Comparing 0–10 V and 4–20 mA analog signals"
+    },
+    "excerpt": {
+      "vi": "Đối chiếu kỹ thuật giữa tín hiệu điện áp 0–10 V và dòng điện 4–20 mA về khả năng chống nhiễu, sụt áp đường dây và phát hiện đứt cáp.",
+      "en": "Technical comparison between 0–10 V voltage and 4–20 mA current signals covering noise immunity, cable voltage drop, and live-zero wire-break detection."
+    },
+    "keywords": {
+      "vi": [
+        "0-10 V",
+        "4-20 mA",
+        "so sánh tín hiệu analog",
+        "live zero",
+        "chống nhiễu"
+      ],
+      "en": [
+        "0-10 V vs 4-20 mA",
+        "analog signal",
+        "live zero",
+        "noise immunity"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "so-sanh",
+          "text": "So sánh kỹ thuật 0–10 V và 4–20 mA"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cả hai đều là tín hiệu analog thông dụng trong tự động hóa, nhưng 4–20 mA thường được ưu tiên cho khoảng cách xa ngoài hiện trường còn 0–10 V hay gặp trong tủ điện hoặc ứng dụng HVAC cự ly ngắn."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Tiêu chí",
+            "0–10 V (Điện áp)",
+            "4–20 mA (Dòng điện)"
+          ],
+          "rows": [
+            [
+              "Ảnh hưởng sụt áp dây",
+              "Dễ sai lệch khi cáp dài do điện trở dây",
+              "Gần như miễn nhiễm trong giới hạn tải nguồn"
+            ],
+            [
+              "Phát hiện đứt dây",
+              "Không phân biệt được 0 V (mức 0%) với đứt dây",
+              "Có live-zero: 0 mA báo đứt dây/mất nguồn"
+            ],
+            [
+              "Chống nhiễu điện từ",
+              "Nhạy hơn trong môi trường công nghiệp nặng",
+              "Tốt hơn nhờ trở kháng thấp của mạch dòng"
+            ],
+            [
+              "Khả năng dùng chung",
+              "Có thể nối song song nhiều đầu vào trở kháng cao",
+              "Nối nối tiếp, cần chú ý tổng điện trở tải"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Kiểm chứng scaling",
+          "text": "Bạn có thể dùng công cụ PLC Analog Scaling và 4–20 mA Loop Scaling (hỗ trợ 7 vùng NAMUR NE 43) ngay trong thư viện công cụ HAILAM E&C."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "comparison",
+          "text": "Technical Comparison: 0–10 V vs 4–20 mA"
+        },
+        {
+          "type": "paragraph",
+          "text": "Both standards are common in industrial automation. Current loops (4–20 mA) dominate long field runs in harsh plants, while voltage loops (0–10 V) appear frequently inside cabinets or short-run HVAC equipment."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Criterion",
+            "0–10 V (Voltage)",
+            "4–20 mA (Current)"
+          ],
+          "rows": [
+            [
+              "Wire voltage drop",
+              "Causes direct reading error over long cable runs",
+              "Immune to drop while within loop compliance voltage"
+            ],
+            [
+              "Broken-wire detection",
+              "Cannot distinguish 0% reading from broken wire",
+              "Live-zero: 0 mA flags open loop or power loss"
+            ],
+            [
+              "EMI noise immunity",
+              "More susceptible in noisy industrial areas",
+              "Superior immunity in harsh plant environments"
+            ],
+            [
+              "Multi-drop wiring",
+              "Easy parallel connection to high-Z inputs",
+              "Series loop; total load resistance must be checked"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Scaling Tools",
+          "text": "Verify scaling counts and 7-band NAMUR NE 43 diagnostics directly using the PLC Analog Scaling and 4–20 mA Loop Scaling calculators."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-033",
+      "videoTitle": {
+        "vi": "So sánh tín hiệu 0–10 V và 4–20 mA",
+        "en": "Comparing 0–10 V and 4–20 mA analog signals"
+      },
+      "videoDescription": {
+        "vi": "Đối chiếu kỹ thuật giữa tín hiệu điện áp 0–10 V và dòng điện 4–20 mA về khả năng chống nhiễu, sụt áp đường dây và phát hiện đứt cáp.",
+        "en": "Technical comparison between 0–10 V voltage and 4–20 mA current signals covering noise immunity, cable voltage drop, and live-zero wire-break detection."
+      },
+      "provider": "tiktok",
+      "videoId": "7660435130531515656",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7660435130531515656",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7660435130531515656"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [
+      "4-20ma-loop-scaling",
+      "plc-analog-scaling"
+    ],
+    "relatedServices": [
+      {
+        "vi": "Kỹ thuật PLC và đo lường",
+        "en": "PLC and Instrumentation Engineering"
+      }
+    ],
+    "relatedArticles": [
+      "tin-hieu-420-ma-truyen-duoc-bao-xa",
+      "plc-giao-tiep-voi-cam-bien-nhu-the-nao"
+    ],
+    "ctaText": {
+      "vi": "Cần tư vấn chuẩn hóa tín hiệu analog 4–20 mA/0–10 V và cấu hình module AI trên tủ điều khiển?",
+      "en": "Need advice standardizing 4–20 mA vs 0–10 V signals and AI module selection for control cabinets?"
+    },
+    "seoTitle": {
+      "vi": "So sánh tín hiệu 0–10 V và 4–20 mA | HAILAM E&C",
+      "en": "Comparing 0–10 V and 4–20 mA analog signals | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Đối chiếu kỹ thuật giữa tín hiệu điện áp 0–10 V và dòng điện 4–20 mA về khả năng chống nhiễu, sụt áp đường dây và phát hiện đứt cáp.",
+      "en": "Technical comparison between 0–10 V voltage and 4–20 mA current signals covering noise immunity, cable voltage drop, and live-zero wire-break detection."
+    },
+    "publicationStatus": "published"
+  },
+  {
+    "id": "vid-hlvid-034",
+    "topicId": "HLVID-034",
+    "slug": "cung-cap-rj45-nhung-plc-khong-giao-tiep-duoc",
+    "category": "plc-scada",
+    "title": {
+      "vi": "Cùng cáp RJ45 nhưng PLC không giao tiếp được",
+      "en": "Same RJ45 cable, yet the PLC fails to communicate"
+    },
+    "excerpt": {
+      "vi": "Giải thích vì sao dùng chung cáp/đầu nối RJ45 không đồng nghĩa tương thích giao thức, cài đặt IP, tốc độ truyền hoặc sơ đồ chân truyền thông công nghiệp.",
+      "en": "Explains why identical RJ45 cables and connectors do not guarantee PLC communication compatibility due to protocols, IP settings, baud rate, or pinout differences."
+    },
+    "keywords": {
+      "vi": [
+        "RJ45",
+        "PLC không giao tiếp",
+        "Ethernet công nghiệp",
+        "Modbus TCP",
+        "Profinet",
+        "địa chỉ IP"
+      ],
+      "en": [
+        "RJ45 cable",
+        "PLC communication fault",
+        "industrial Ethernet",
+        "Modbus TCP",
+        "Profinet",
+        "IP subnet"
+      ]
+    },
+    "estimatedReadingTime": {
+      "vi": 2,
+      "en": 2
+    },
+    "content": {
+      "vi": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "nguyen-nhan",
+          "text": "Vì sao cắm đúng cáp RJ45 nhưng PLC vẫn mất kết nối?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Đầu nối RJ45 và cáp xoắn đôi chỉ là lớp vật lý. Việc hai thiết bị có cùng cổng RJ45 không đảm bảo chúng dùng chung giao thức, cùng sơ đồ chân tín hiệu hay cùng lớp mạng để trao đổi dữ liệu."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Lớp kiểm tra",
+            "Lỗi thường gặp thực tế"
+          ],
+          "rows": [
+            [
+              "Vật lý / Đấu chân",
+              "Cáp chuẩn Ethernet nhưng cổng dùng RS-485/MPI trên đầu RJ45 khác sơ đồ chân"
+            ],
+            [
+              "Mạng IP / Subnet",
+              "Hai thiết bị khác dải subnet mask hoặc trùng địa chỉ IP trên mạng"
+            ],
+            [
+              "Giao thức ứng dụng",
+              "Một bên bật Profinet, bên kia chạy Modbus TCP hoặc EtherNet/IP"
+            ],
+            [
+              "Cấu hình phiên / Bảo mật",
+              "Sai Port, Unit ID, tên thiết bị (Device Name) hoặc tường lửa chặn kết nối"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "cach-xu-ly",
+          "text": "Thứ tự khoanh vùng lỗi nhanh"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kiểm tra tuần tự từ dưới lên trên: đèn Link/Act vật lý → kiểm tra ping/IP cùng subnet → xác nhận đúng giao thức và vai trò Master/Slave (Client/Server) → đối chiếu bảng thanh ghi/tag."
+        }
+      ],
+      "en": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "causes",
+          "text": "Why Identical RJ45 Connectors Still Fail to Communicate"
+        },
+        {
+          "type": "paragraph",
+          "text": "An RJ45 plug and twisted-pair cable only provide a physical connector. Sharing the same jack does not guarantee matching electrical pinouts, IP addressing, or application-layer protocols."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Layer",
+            "Common Real-World Issue"
+          ],
+          "rows": [
+            [
+              "Physical / Pinout",
+              "Ethernet patch cable plugged into an RS-485/serial RJ45 port with custom pinout"
+            ],
+            [
+              "IP / Subnet",
+              "Mismatched subnet masks or duplicate IP addresses on the plant network"
+            ],
+            [
+              "Protocol mismatch",
+              "One device speaks Profinet while the other expects Modbus TCP or EtherNet/IP"
+            ],
+            [
+              "Session / Security",
+              "Wrong port number, Unit ID, Profinet device name, or firewall blocking"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "workflow",
+          "text": "Step-by-Step Isolation"
+        },
+        {
+          "type": "paragraph",
+          "text": "Troubleshoot from bottom to top: physical Link/Act LEDs → IP/subnet reachability → matching protocol and Client/Server roles → verified tag/register map."
+        }
+      ]
+    },
+    "video": {
+      "topicId": "HLVID-034",
+      "videoTitle": {
+        "vi": "Cùng cáp RJ45 nhưng PLC không giao tiếp được",
+        "en": "Same RJ45 cable, yet the PLC fails to communicate"
+      },
+      "videoDescription": {
+        "vi": "Giải thích vì sao dùng chung cáp/đầu nối RJ45 không đồng nghĩa tương thích giao thức, cài đặt IP, tốc độ truyền hoặc sơ đồ chân truyền thông công nghiệp.",
+        "en": "Explains why identical RJ45 cables and connectors do not guarantee PLC communication compatibility due to protocols, IP settings, baud rate, or pinout differences."
+      },
+      "provider": "tiktok",
+      "videoId": "7659460220158102792",
+      "originalUrl": "https://www.tiktok.com/@hailam.ec/video/7659460220158102792",
+      "aspectRatio": "9:16",
+      "publicationStatus": "published",
+      "platforms": {
+        "tiktok": "https://www.tiktok.com/@hailam.ec/video/7659460220158102792"
+      },
+      "relatedVideoLinks": []
+    },
+    "relatedTools": [
+      "plc-io-estimator"
+    ],
+    "relatedServices": [
+      {
+        "vi": "Tích hợp PLC / SCADA",
+        "en": "PLC & SCADA Integration"
+      }
+    ],
+    "relatedArticles": [
+      "plc-phan-biet-du-lieu-nhiet-do-va-ap-suat-tren-cung-duong-truyen",
+      "plc-giao-tiep-voi-cam-bien-nhu-the-nao"
+    ],
+    "ctaText": {
+      "vi": "Cần hỗ trợ xử lý sự cố truyền thông PLC/HMI/SCADA và chuẩn hóa kiến trúc mạng công nghiệp?",
+      "en": "Need troubleshooting or design support for PLC/HMI/SCADA industrial network communications?"
+    },
+    "seoTitle": {
+      "vi": "Cùng cáp RJ45 nhưng PLC không giao tiếp được | HAILAM E&C",
+      "en": "Same RJ45 cable, yet the PLC fails to communicate | HAILAM E&C"
+    },
+    "seoDescription": {
+      "vi": "Giải thích vì sao dùng chung cáp/đầu nối RJ45 không đồng nghĩa tương thích giao thức, cài đặt IP, tốc độ truyền hoặc sơ đồ chân truyền thông công nghiệp.",
+      "en": "Explains why identical RJ45 cables and connectors do not guarantee PLC communication compatibility due to protocols, IP settings, baud rate, or pinout differences."
+    },
+    "publicationStatus": "published"
+  }
+];

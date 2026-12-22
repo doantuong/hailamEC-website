@@ -25,9 +25,37 @@ export function normalizeSearchText(raw: string): string {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/đ/g, 'd')
     .replace(/Đ/g, 'd')
+    .replace(/[\u2013\u2014]/g, '-')
     .toLowerCase()
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+/**
+ * Prepares text for technical token matching while keeping meaningful
+ * engineering distinctions intact (e.g. `P&ID` stays distinct from `PID`).
+ */
+function normalizeTechnicalSearchText(raw: string): string {
+  return normalizeSearchText(raw)
+    .replace(/4\s*-\s*20\s*ma\b/g, '4-20ma')
+    .replace(/0\s*-\s*10\s*v\b/g, '0-10v')
+    .replace(/\bp\s*&\s*id\b/g, 'p&id')
+    .replace(/\bp-id\b/g, 'p&id')
+    .replace(/\bi\s*\/\s*o\b/g, 'i/o');
+}
+
+function matchesTechnicalQuery(haystackRaw: string, queryRaw: string): boolean {
+  const normQuery = normalizeTechnicalSearchText(queryRaw);
+  if (!normQuery) return true;
+  const normHay = normalizeTechnicalSearchText(haystackRaw);
+
+  // Preserve strict distinction: standalone "pid" must not match "p&id".
+  if (normQuery === 'pid') {
+    const tokens = normHay.split(/[^a-z0-9&/]+/).filter(Boolean);
+    return tokens.includes('pid');
+  }
+
+  return normHay.includes(normQuery);
 }
 
 /**
@@ -42,7 +70,7 @@ export function normalizeSearchText(raw: string): string {
  *   and structured `content` blocks when ready in Phase 09B.2+.
  * - Never fabricate publication dates, authors, standards, or project stats.
  */
-const BASE_KNOWLEDGE_ARTICLES: readonly KnowledgeArticle[] = [
+export const BASE_KNOWLEDGE_ARTICLES: readonly KnowledgeArticle[] = [
   {
     id: 'art-plc-overview',
     slug: 'plc-la-gi-ung-dung-trong-nha-may-cong-nghiep',
@@ -190,6 +218,76 @@ export const KNOWLEDGE_ARTICLES: readonly KnowledgeArticle[] = mergeKnowledgeCat
   PUBLISHED_VIDEO_CATALOG
 );
 
+/**
+ * Builds a single deterministic editorial preview catalog preserving the
+ * homepage_anchor entries and each eligible (`published` or `ready_for_review`)
+ * preview topic at most once, strictly excluding `draft` and `archived`.
+ * Throws explicitly if duplicate conflicting identities exist in preview entries.
+ */
+export function buildEditorialPreviewCatalog(
+  previewVideoEntries: readonly KnowledgeArticle[],
+  baseAnchors: readonly KnowledgeArticle[] = BASE_KNOWLEDGE_ARTICLES
+): KnowledgeArticle[] {
+  const anchors = baseAnchors
+    .filter((a) => a.publicationStatus === 'homepage_anchor')
+    .map((a) => ({ ...a }));
+
+  const anchorIndexBySlug = new Map<string, number>();
+  const anchorIndexByTopicId = new Map<string, number>();
+  anchors.forEach((a, i) => {
+    anchorIndexBySlug.set(a.slug, i);
+    if (a.topicId) anchorIndexByTopicId.set(a.topicId, i);
+  });
+
+  const seenPreviewTopicIds = new Set<string>();
+  const seenPreviewSlugs = new Set<string>();
+  const merged: KnowledgeArticle[] = [...anchors];
+
+  for (const entry of previewVideoEntries) {
+    if (
+      entry.publicationStatus !== 'published' &&
+      entry.publicationStatus !== 'ready_for_review'
+    ) {
+      continue;
+    }
+    if (
+      entry.video?.publicationStatus === 'draft' ||
+      entry.video?.publicationStatus === 'archived'
+    ) {
+      continue;
+    }
+
+    if (entry.topicId) {
+      if (seenPreviewTopicIds.has(entry.topicId)) {
+        throw new Error(`Duplicate editorial preview topicId "${entry.topicId}"`);
+      }
+      seenPreviewTopicIds.add(entry.topicId);
+    }
+
+    if (seenPreviewSlugs.has(entry.slug)) {
+      throw new Error(`Duplicate editorial preview slug "${entry.slug}"`);
+    }
+    seenPreviewSlugs.add(entry.slug);
+
+    const anchorMatchIdx =
+      (entry.topicId ? anchorIndexByTopicId.get(entry.topicId) : undefined) ??
+      anchorIndexBySlug.get(entry.slug);
+
+    if (anchorMatchIdx !== undefined) {
+      merged[anchorMatchIdx] = {
+        ...merged[anchorMatchIdx],
+        topicId: merged[anchorMatchIdx].topicId ?? entry.topicId,
+        video: entry.video,
+        ...(entry.reviewNotice ? { reviewNotice: entry.reviewNotice } : {}),
+      };
+    } else {
+      merged.push(entry);
+    }
+  }
+
+  return merged;
+}
+
 export function isStandalonePublishedArticle(article: KnowledgeArticle): boolean {
   if (article.publicationStatus !== 'published') return false;
   const hasWritten = Boolean(
@@ -242,6 +340,8 @@ export function getArticleCardData(
     videoDurationLabel: hasVideo ? formatIsoDuration(article.video?.duration) : undefined,
     videoProviderLabel: hasVideo && article.video ? getProviderDisplayName(article.video.provider) : undefined,
     videoPlatforms: hasVideo ? getVideoPlatformKeys(article.video) : undefined,
+    verifiedThumbnailUrl: hasVideo ? article.video?.thumbnailUrl : undefined,
+    topicId: article.topicId,
     image: article.image
       ? {
           src: article.image.src,
@@ -310,19 +410,20 @@ export function filterArticles(
     }
     if (!normalizedQuery) return true;
     const cat = getCategoryById(article.category);
-    const haystack = normalizeSearchText(
-      [
-        article.title[lang],
-        article.excerpt[lang],
-        article.video?.videoTitle[lang] ?? '',
-        cat.label[lang],
-        cat.label.vi,
-        cat.label.en,
-        ...article.keywords[lang],
-        ...article.keywords.vi,
-        ...article.keywords.en,
-      ].join(' ')
-    );
-    return haystack.includes(normalizedQuery);
+    const haystack = [
+      article.title[lang],
+      article.title.vi,
+      article.title.en,
+      article.excerpt[lang],
+      article.video?.videoTitle[lang] ?? '',
+      article.slug.replace(/-/g, ' '),
+      cat.label[lang],
+      cat.label.vi,
+      cat.label.en,
+      ...article.keywords[lang],
+      ...article.keywords.vi,
+      ...article.keywords.en,
+    ].join(' ');
+    return matchesTechnicalQuery(haystack, query);
   });
 }

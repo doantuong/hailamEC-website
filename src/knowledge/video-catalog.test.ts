@@ -252,14 +252,37 @@ function csvRow(fields: Partial<Record<(typeof REQUIRED_CSV_HEADERS)[number], st
   );
 }
 
-// 6. Production catalog integrity: zero fabricated entries, no draft leakage
+// 6. Production catalog integrity: exact parity with CSV `published` rows & zero unpublished leakage
 {
   const prodCsvPath = path.resolve(import.meta.dirname, '../../content/video-catalog.csv');
   assert.equal(fs.existsSync(prodCsvPath), true);
-  const prodRes = validateAndBuildCatalog(fs.readFileSync(prodCsvPath, 'utf-8'));
+  const rawProdCsv = fs.readFileSync(prodCsvPath, 'utf-8');
+  const parsedProdCsv = parseCsvRecords(rawProdCsv);
+  assert.equal(parsedProdCsv.parseErrors.length, 0);
+
+  const csvPublishedRows = parsedProdCsv.rows.filter(
+    (r) => r.fields.publication_status === 'published'
+  );
+  const expectedPublishedTopicIds = csvPublishedRows.map((r) => r.fields.topic_id).sort();
+  const expectedPublishedSlugs = csvPublishedRows.map((r) => r.fields.slug).sort();
+
+  const prodRes = validateAndBuildCatalog(rawProdCsv);
   assert.equal(prodRes.errors.length, 0);
-  assert.equal(prodRes.publishedEntries.length, 0);
-  assert.equal(PUBLISHED_VIDEO_CATALOG.length, 0);
+  assert.equal(prodRes.publishedEntries.length, csvPublishedRows.length);
+  assert.equal(PUBLISHED_VIDEO_CATALOG.length, csvPublishedRows.length);
+
+  assert.deepEqual(
+    PUBLISHED_VIDEO_CATALOG.map((e) => e.topicId).sort(),
+    expectedPublishedTopicIds
+  );
+  assert.deepEqual(
+    PUBLISHED_VIDEO_CATALOG.map((e) => e.slug).sort(),
+    expectedPublishedSlugs
+  );
+  assert.equal(
+    PUBLISHED_VIDEO_CATALOG.every((e) => e.publicationStatus === 'published' && e.reviewNotice === undefined),
+    true
+  );
 }
 
 console.log('VIDEO_CATALOG_TESTS_PASSED: 6/6 suites verified');

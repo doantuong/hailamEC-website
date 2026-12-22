@@ -1,5 +1,11 @@
 import assert from 'node:assert/strict';
-import { filterArticles, getContentTypeCounts, getVisibleArticles } from './articles';
+import {
+  BASE_KNOWLEDGE_ARTICLES,
+  filterArticles,
+  getContentTypeCounts,
+  getVisibleArticles,
+} from './articles';
+import { PUBLISHED_VIDEO_CATALOG } from './generated-video-catalog';
 import type { KnowledgeArticle } from './types';
 import {
   buildVideoObjectJsonLd,
@@ -148,13 +154,18 @@ import {
 
 // 4. Content-type filtering & duplicate topicId detection on fixtures + production catalog
 {
+  // Deterministic empty-video baseline on anchors
+  const baselineCounts = getContentTypeCounts(BASE_KNOWLEDGE_ARTICLES);
+  assert.deepEqual(baselineCounts, { all: 3, video: 0, article: 3, both: 0 });
+
+  // Dynamic invariants on live production catalog (0, 10, or 34 published)
   const prod = getVisibleArticles();
   assert.deepEqual(findDuplicateTopicIds(prod), []);
   const prodCounts = getContentTypeCounts(prod);
-  assert.equal(prodCounts.all, 3);
-  assert.equal(prodCounts.video, 0);
-  assert.equal(prodCounts.article, 3);
-  assert.equal(prodCounts.both, 0);
+  assert.equal(prodCounts.all, BASE_KNOWLEDGE_ARTICLES.length + PUBLISHED_VIDEO_CATALOG.length);
+  assert.equal(prodCounts.video, PUBLISHED_VIDEO_CATALOG.length);
+  assert.equal(prodCounts.article, BASE_KNOWLEDGE_ARTICLES.length + PUBLISHED_VIDEO_CATALOG.length);
+  assert.equal(prodCounts.both, PUBLISHED_VIDEO_CATALOG.length);
 
   const fixtureVideoOnly: KnowledgeArticle = {
     id: 'fix-vid-only',
@@ -183,11 +194,11 @@ import {
 
   assert.equal(getArticleContentKind(fixtureVideoOnly), 'video');
   assert.equal(
-    filterArticles([...prod, fixtureVideoOnly], 'vong dong', 'instrumentation', 'vi', 'video').length,
+    filterArticles([...BASE_KNOWLEDGE_ARTICLES, fixtureVideoOnly], 'vong dong', 'instrumentation', 'vi', 'video').length,
     1
   );
   assert.equal(
-    filterArticles([...prod, fixtureVideoOnly], 'vong dong', 'instrumentation', 'vi', 'article').length,
+    filterArticles([...BASE_KNOWLEDGE_ARTICLES, fixtureVideoOnly], 'vong dong', 'instrumentation', 'vi', 'article').length,
     0
   );
   assert.deepEqual(findDuplicateTopicIds([fixtureVideoOnly, { ...fixtureVideoOnly, id: 'dup' }]), ['FIX-VID-1']);

@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import EngineeringVideoPlayer from './components/EngineeringVideoPlayer';
 import KnowledgeHub from './components/KnowledgeHub';
 import { getVisibleArticles } from './knowledge/articles';
+import { getCategoryById } from './knowledge/categories';
 import type { Lang } from './knowledge/types';
 import { initAnalytics } from './utils/analytics';
 import './knowledge.css';
@@ -74,9 +75,19 @@ function bootKnowledgePage() {
       ? getVisibleArticles().find((a) => a.slug === slug && a.video)
       : undefined;
     if (article?.video) {
+      const cat = getCategoryById(article.category);
       videoRoot.setAttribute('data-mounted', 'true');
       createRoot(videoRoot).render(
-        <EngineeringVideoPlayer video={article.video} lang={lang} />
+        <EngineeringVideoPlayer
+          video={article.video}
+          lang={lang}
+          coverArticle={{
+            slug: article.slug,
+            title: article.title[lang],
+            category: article.category,
+            categoryLabel: cat.label[lang],
+          }}
+        />
       );
     }
   }

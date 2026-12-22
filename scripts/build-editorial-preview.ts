@@ -3,10 +3,13 @@ import path from 'node:path';
 import { build as viteBuild } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { validateAndBuildCatalog } from './import-video-catalog';
+import { validateAndBuildCatalog, type CatalogImportResult } from './import-video-catalog';
 import { buildArticleDetailHtml, buildHubPageHtml } from './generate-knowledge-pages';
 import { TOPIC_CONTENT_MAP } from '../content/video-topics-content';
-import { getVisibleArticles } from '../src/knowledge/articles';
+import {
+  BASE_KNOWLEDGE_ARTICLES,
+  buildEditorialPreviewCatalog,
+} from '../src/knowledge/articles';
 import type { KnowledgeArticle } from '../src/knowledge/types';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -14,7 +17,10 @@ const CSV_PATH = path.join(ROOT, 'content/video-catalog.csv');
 const PREVIEW_SRC_DIR = path.join(ROOT, '.preview-src');
 const PREVIEW_OUT_DIR = path.join(ROOT, 'dist-preview');
 
-function buildPreviewEntries(): KnowledgeArticle[] {
+function buildPreviewData(): {
+  entries: KnowledgeArticle[];
+  countsByStatus: CatalogImportResult['countsByStatus'];
+} {
   const rawCsv = fs.readFileSync(CSV_PATH, 'utf-8');
   const validation = validateAndBuildCatalog(rawCsv, {
     contentMap: TOPIC_CONTENT_MAP,
@@ -27,13 +33,25 @@ function buildPreviewEntries(): KnowledgeArticle[] {
     }
     process.exit(1);
   }
-  return validation.publishedEntries;
+  return {
+    entries: validation.publishedEntries,
+    countsByStatus: validation.countsByStatus,
+  };
 }
 
 async function main(): Promise<void> {
-  const previewVideoEntries = buildPreviewEntries();
-  const baseArticles = getVisibleArticles();
-  const allPreviewArticles = [...baseArticles, ...previewVideoEntries];
+  const { entries: previewVideoEntries, countsByStatus } = buildPreviewData();
+  const allPreviewArticles = buildEditorialPreviewCatalog(
+    previewVideoEntries,
+    BASE_KNOWLEDGE_ARTICLES
+  );
+  const anchorCount = BASE_KNOWLEDGE_ARTICLES.filter(
+    (a) => a.publicationStatus === 'homepage_anchor'
+  ).length;
+  const previewCounts = {
+    published: countsByStatus.published,
+    readyForReview: countsByStatus.ready_for_review,
+  };
 
   // Ensure clean isolated temporary directories outside public/ and dist/
   fs.rmSync(PREVIEW_SRC_DIR, { recursive: true, force: true });
@@ -43,6 +61,26 @@ async function main(): Promise<void> {
   fs.writeFileSync(
     previewModulePath,
     `// TEMPORARY ISOLATED EDITORIAL PREVIEW MODULE — NEVER USED IN PRODUCTION BUILD.\nimport type { KnowledgeArticle } from '${path.join(ROOT, 'src/knowledge/types').replace(/\\/g, '/')}';\nexport const PUBLISHED_VIDEO_CATALOG: readonly KnowledgeArticle[] = ${JSON.stringify(previewVideoEntries, null, 2)};\n`,
+    'utf-8'
+  );
+
+  // Wave 1 editorial preview candidates — kept strictly outside production bundles
+  const PREVIEW_WAVE1_FEATURED_IDS = [
+    'HLVID-005',
+    'HLVID-006',
+    'HLVID-008',
+    'HLVID-009',
+    'HLVID-011',
+    'HLVID-012',
+    'HLVID-014',
+    'HLVID-032',
+    'HLVID-033',
+    'HLVID-034',
+  ];
+  const previewFeaturedPath = path.join(PREVIEW_SRC_DIR, 'preview-featured.ts');
+  fs.writeFileSync(
+    previewFeaturedPath,
+    `// TEMPORARY ISOLATED EDITORIAL PREVIEW MODULE — NEVER USED IN PRODUCTION BUILD.\nexport const FEATURED_VIDEO_TOPIC_IDS: readonly string[] = ${JSON.stringify(PREVIEW_WAVE1_FEATURED_IDS)};\n`,
     'utf-8'
   );
 
@@ -58,11 +96,11 @@ async function main(): Promise<void> {
 
   input.viKnowledge = writePreviewHtml(
     'vi/knowledge/index.html',
-    buildHubPageHtml('vi', { isPreview: true, allArticles: allPreviewArticles })
+    buildHubPageHtml('vi', { isPreview: true, allArticles: allPreviewArticles, previewCounts })
   );
   input.enKnowledge = writePreviewHtml(
     'en/knowledge/index.html',
-    buildHubPageHtml('en', { isPreview: true, allArticles: allPreviewArticles })
+    buildHubPageHtml('en', { isPreview: true, allArticles: allPreviewArticles, previewCounts })
   );
 
   for (const entry of previewVideoEntries) {
@@ -85,12 +123,18 @@ async function main(): Promise<void> {
         name: 'hailam-editorial-preview-catalog',
         enforce: 'pre',
         resolveId(source, importer) {
+          const normImporter = importer ? importer.replace(/\\/g, '/') : '';
           if (
             (source === './generated-video-catalog' || source === './generated-video-catalog.ts') &&
-            importer &&
-            importer.replace(/\\/g, '/').includes('/src/knowledge/articles.ts')
+            normImporter.includes('/src/knowledge/articles.ts')
           ) {
             return previewModulePath;
+          }
+          if (
+            (source === '../knowledge/featured-priority' || source === '../knowledge/featured-priority.ts') &&
+            normImporter.includes('/src/components/FeaturedVideos.tsx')
+          ) {
+            return previewFeaturedPath;
           }
           return null;
         },
@@ -116,7 +160,7 @@ async function main(): Promise<void> {
   fs.rmSync(PREVIEW_SRC_DIR, { recursive: true, force: true });
 
   console.log(
-    `Editorial preview build OK: ${previewVideoEntries.length} ready_for_review topics -> dist-preview/ (2 hub pages + ${previewVideoEntries.length * 2} detail pages). Production dist/ untouched.`
+    `Editorial preview build OK: ${allPreviewArticles.length} unique hub entries (${anchorCount} anchors + ${countsByStatus.published} published + ${countsByStatus.ready_for_review} ready_for_review; excluded draft=${countsByStatus.draft}, archived=${countsByStatus.archived}) -> dist-preview/ (2 hub pages + ${previewVideoEntries.length * 2} detail pages). Production dist/ untouched.`
   );
 }
 

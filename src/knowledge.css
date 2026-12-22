@@ -12,16 +12,48 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Wide container for two-column desktop video articles */
+.knowledge-article-shell {
+  max-width: 1220px;
+}
+
+/* Comfortable line-length for long-form technical reading */
 .knowledge-article-prose {
-  max-width: 780px;
+  max-width: 820px;
 }
 
-.knowledge-article-prose h2 {
-  scroll-margin-top: 24px;
-}
-
+.knowledge-article-prose h2,
 .knowledge-article-prose h3 {
   scroll-margin-top: 24px;
+}
+
+.knowledge-article-prose p {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+@media (min-width: 1024px) {
+  .knowledge-article-prose p {
+    font-size: 1.0625rem;
+    line-height: 1.72;
+  }
+}
+
+.knowledge-article-prose table tbody tr:nth-child(even) {
+  background-color: #F9FBFA;
+}
+
+.knowledge-table-wrap {
+  max-width: 100%;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Allow technical comparison tables to breathe wider than prose on desktop */
+@media (min-width: 1024px) {
+  .knowledge-article-wide-block {
+    max-width: 1040px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

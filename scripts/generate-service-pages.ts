@@ -16,6 +16,10 @@ import { ServiceHero } from '../src/components/services/ServiceHero';
 import { ServiceWorkflow } from '../src/components/services/ServiceWorkflow';
 import { CALCULATOR_SPECS, type CalculatorMeta } from '../src/engineering/formulas';
 import { getPublishedStandaloneArticles } from '../src/knowledge/articles';
+import {
+  TOPIC_SERVICE_MAP,
+  resolveArticleServiceMapping,
+} from '../src/knowledge/service-mapping';
 import type { KnowledgeArticle } from '../src/knowledge/types';
 import { ENABLED_SERVICE_PAGES, getRelatedServices } from '../src/services/registry';
 import type { Lang, ServicePageData } from '../src/services/types';
@@ -171,19 +175,48 @@ function buildFooter(
     </footer>`;
 }
 
-function resolvePublishedRelatedKnowledge(
+export function resolvePublishedRelatedKnowledge(
   service: ServicePageData,
-  publishedPool: readonly KnowledgeArticle[]
+  publishedPool: readonly KnowledgeArticle[],
+  limit = 6
 ): KnowledgeArticle[] {
-  return publishedPool
-    .filter((article) => {
-      if (article.publicationStatus !== 'published') return false;
-      const slugLower = article.slug.toLowerCase();
-      return service.relatedKnowledge.matchSlugs.some((frag) =>
-        slugLower.includes(frag.toLowerCase())
-      );
-    })
-    .slice(0, 6);
+  const seenSlugs = new Set<string>();
+  const primaryMatches: KnowledgeArticle[] = [];
+  const secondaryMatches: KnowledgeArticle[] = [];
+  const legacyMatches: KnowledgeArticle[] = [];
+  const legacyFragments = service.relatedKnowledge.matchSlugs.map((frag) =>
+    frag.toLowerCase()
+  );
+
+  for (const article of publishedPool) {
+    if (article.publicationStatus !== 'published') continue;
+    if (seenSlugs.has(article.slug)) continue;
+
+    const hasExplicitTopicMapping = Boolean(
+      article.topicId && Object.prototype.hasOwnProperty.call(TOPIC_SERVICE_MAP, article.topicId)
+    );
+
+    if (hasExplicitTopicMapping) {
+      const mapping = resolveArticleServiceMapping(article);
+      if (mapping.primaryService === service.slug) {
+        seenSlugs.add(article.slug);
+        primaryMatches.push(article);
+      } else if (mapping.secondaryServices.includes(service.slug)) {
+        seenSlugs.add(article.slug);
+        secondaryMatches.push(article);
+      }
+      continue;
+    }
+
+    // Priority 3: legacy matchSlugs fallback strictly for unmapped non-catalog articles
+    const slugLower = article.slug.toLowerCase();
+    if (legacyFragments.some((frag) => slugLower.includes(frag))) {
+      seenSlugs.add(article.slug);
+      legacyMatches.push(article);
+    }
+  }
+
+  return [...primaryMatches, ...secondaryMatches, ...legacyMatches].slice(0, limit);
 }
 
 function resolveRelatedTools(service: ServicePageData): CalculatorMeta[] {
@@ -195,7 +228,8 @@ function resolveRelatedTools(service: ServicePageData): CalculatorMeta[] {
 export function buildServicePageHtml(
   service: ServicePageData,
   lang: Lang,
-  enabledServices: readonly ServicePageData[] = ENABLED_SERVICE_PAGES
+  enabledServices: readonly ServicePageData[] = ENABLED_SERVICE_PAGES,
+  publishedPoolOverride?: readonly KnowledgeArticle[]
 ): string {
   const viUrl = `https://hailamec.com/vi/${service.routeBase}/`;
   const enUrl = `https://hailamec.com/en/${service.routeBase}/`;
@@ -205,7 +239,7 @@ export function buildServicePageHtml(
     lang === 'en' ? 'https://hailamec.com/og-image-en.jpg' : 'https://hailamec.com/og-image.jpg';
   const ogLocale = lang === 'en' ? 'en_US' : 'vi_VN';
 
-  const publishedPool = getPublishedStandaloneArticles();
+  const publishedPool = publishedPoolOverride ?? getPublishedStandaloneArticles();
   const publishedRelatedArticles = resolvePublishedRelatedKnowledge(service, publishedPool);
   const relatedTools = resolveRelatedTools(service);
   const relatedServices = getRelatedServices(service, enabledServices);
