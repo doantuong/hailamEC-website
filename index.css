@@ -77,6 +77,7 @@ section[id],
 #react-faq-root,
 #service-instrumentation,
 #service-epc,
+#smart-dashboard,
 #technical-plc,
 #technical-electrical {
   scroll-margin-top: 88px;
@@ -109,7 +110,6 @@ section[id],
 .feature-text,
 .contact-item-content,
 .services-grid > *,
-.dashboard-features-grid > *,
 .features-grid > * {
   min-width: 0;
 }
@@ -1758,117 +1758,6 @@ header.site-header {
   margin: 0 auto var(--hl-space-8);
 }
 
-/* Smart Dashboard Section */
-#smart-dashboard.section-dashboard {
-  background-color: var(--hl-graphite-deep);
-  border-top: 1px solid rgba(165, 243, 221, 0.16);
-  border-bottom: 4px solid var(--hl-green);
-  padding: var(--hl-section-py) 0;
-  color: var(--hl-white);
-}
-
-#smart-dashboard .dashboard-header {
-  margin-bottom: var(--hl-space-12);
-}
-
-#smart-dashboard .section-title {
-  font-family: var(--hl-font-sans);
-  font-size: var(--hl-text-section-title);
-  font-weight: var(--hl-weight-extrabold);
-  line-height: var(--hl-leading-tight);
-  color: var(--hl-white);
-  margin-bottom: var(--hl-space-4);
-}
-
-#smart-dashboard .section-title::after {
-  width: var(--hl-space-16);
-  height: 3px;
-  margin: var(--hl-space-3) auto 0;
-  border-radius: var(--hl-radius-full);
-  background: linear-gradient(90deg, var(--hl-mint) 0%, var(--hl-turquoise) 100%);
-}
-
-#smart-dashboard .dashboard-intro {
-  max-width: 800px;
-  margin: 0 auto;
-  color: #CBDAD6;
-  font-size: clamp(1rem, 1.4vw, 1.125rem);
-  line-height: var(--hl-leading-body);
-}
-
-#smart-dashboard .dashboard-features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: var(--hl-space-6);
-  margin-bottom: var(--hl-space-12);
-}
-
-#smart-dashboard .dashboard-card {
-  background: rgba(23, 35, 34, 0.88);
-  border: 1px solid rgba(85, 230, 193, 0.2);
-  border-radius: var(--hl-radius-md);
-  padding: var(--hl-space-6);
-  transition: border-color var(--hl-transition-base), transform var(--hl-transition-base);
-}
-
-#smart-dashboard .dashboard-card:hover {
-  border-color: var(--hl-mint);
-  transform: translateY(-3px);
-}
-
-#smart-dashboard .dashboard-card h3,
-#smart-dashboard .dashboard-card h4 {
-  color: var(--hl-white);
-  margin-bottom: var(--hl-space-3);
-  font-size: 1.15rem;
-  font-weight: var(--hl-weight-bold);
-  line-height: var(--hl-leading-snug);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-#smart-dashboard .dashboard-card .dashboard-icon {
-  color: var(--hl-mint);
-}
-
-#smart-dashboard .dashboard-card p {
-  color: #C2D3CE;
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.65;
-}
-
-#smart-dashboard .dashboard-footer {
-  text-align: center;
-}
-
-#smart-dashboard .dashboard-note {
-  color: #A5B8B3;
-  font-size: 0.86rem;
-  font-style: italic;
-  margin-bottom: var(--hl-space-6);
-}
-
-#smart-dashboard .dashboard-cta-btn {
-  background-color: var(--hl-mint);
-  color: var(--hl-graphite-deep);
-  border: 2px solid var(--hl-mint);
-  padding: 12px 30px;
-  font-weight: var(--hl-weight-bold);
-}
-
-#smart-dashboard .dashboard-cta-btn:hover {
-  background-color: var(--hl-turquoise);
-  border-color: var(--hl-turquoise);
-  color: var(--hl-graphite-deep);
-}
-
-#smart-dashboard a:focus-visible {
-  outline: 2px solid var(--hl-mint);
-  outline-offset: 3px;
-}
-
 /* Why Choose Us Section */
 #why-us.section-dark {
   background-color: var(--hl-graphite);
@@ -2393,7 +2282,6 @@ header.site-header img.site-logo {
     background-image: linear-gradient(115deg, rgba(16, 27, 26, 0.92) 0%, rgba(18, 78, 64, 0.8) 100%), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1080');
   }
 
-  #smart-dashboard.section-dashboard,
   #why-us.section-dark,
   #cta,
   #profile.section-profile,
@@ -2415,7 +2303,6 @@ header.site-header img.site-logo {
 
 @media (prefers-reduced-motion: reduce) {
   .main-nav .contact-button,
-  #smart-dashboard .dashboard-card,
   #cta .cta-btn,
   #profile .profile-secondary-btn,
   footer .footer-social-btn {
@@ -2423,7 +2310,6 @@ header.site-header img.site-logo {
   }
 
   .main-nav .contact-button:hover,
-  #smart-dashboard .dashboard-card:hover,
   #cta .cta-btn:hover,
   #profile .profile-secondary-btn:hover {
     transform: none;
