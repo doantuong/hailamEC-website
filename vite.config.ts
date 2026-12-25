@@ -55,6 +55,55 @@ function discoverKnowledgeDetailInputs(): Record<string, string> {
   return inputs;
 }
 
+const GENERATED_PROJECT_MARKER = '<!-- hailam-generated:project-page -->';
+
+function loadPublishedProjectSlugs(): Set<string> {
+  const dataPath = path.resolve(__dirname, 'src/projects/project-data.ts');
+  if (!fs.existsSync(dataPath)) return new Set();
+  const source = fs.readFileSync(dataPath, 'utf-8');
+  if (/export\s+const\s+PROJECT_RECORDS[^=]*=\s*\[\s*\]\s*;/.test(source)) {
+    return new Set();
+  }
+  const slugs = new Set<string>();
+  const slugRegex = /\bslug\s*:\s*['"]([a-z0-9]+(?:-[a-z0-9]+)*)['"]/g;
+  let match: RegExpExecArray | null;
+  while ((match = slugRegex.exec(source)) !== null) {
+    slugs.add(match[1]);
+  }
+  return slugs;
+}
+
+function discoverProjectInputs(): Record<string, string> {
+  const inputs: Record<string, string> = {};
+  const knownSlugs = loadPublishedProjectSlugs();
+  if (knownSlugs.size === 0) return inputs;
+
+  for (const lang of ['vi', 'en'] as const) {
+    const dir = path.resolve(__dirname, lang, 'projects');
+    if (!fs.existsSync(dir)) continue;
+
+    const hubPath = path.join(dir, 'index.html');
+    if (fs.existsSync(hubPath)) {
+      const html = fs.readFileSync(hubPath, 'utf-8');
+      if (html.includes(GENERATED_PROJECT_MARKER)) {
+        inputs[`${lang}Projects`] = hubPath;
+      }
+    }
+
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      if (!knownSlugs.has(entry.name)) continue;
+      const htmlPath = path.join(dir, entry.name, 'index.html');
+      if (!fs.existsSync(htmlPath)) continue;
+      const html = fs.readFileSync(htmlPath, 'utf-8');
+      if (html.includes(GENERATED_PROJECT_MARKER)) {
+        inputs[`${lang}Project_${entry.name}`] = htmlPath;
+      }
+    }
+  }
+  return inputs;
+}
+
 function discoverServiceInputs(): Record<string, string> {
   const inputs: Record<string, string> = {};
   for (const lang of ['vi', 'en'] as const) {
@@ -152,6 +201,7 @@ export default defineConfig(({ mode }) => {
             enKnowledge: path.resolve(__dirname, 'en/knowledge/index.html'),
             ...discoverServiceInputs(),
             ...discoverKnowledgeDetailInputs(),
+            ...discoverProjectInputs(),
           }
         }
       }

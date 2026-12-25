@@ -12,6 +12,8 @@ dist
 dist-ssr
 dist-preview/
 .preview-src/
+dist-project-preview/
+.project-preview-src/
 *.local
 
 # Editor directories and files

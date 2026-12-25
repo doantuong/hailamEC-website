@@ -4,6 +4,12 @@ import { createRoot } from 'react-dom/client';
 import { companyProfile } from './src/config/company';
 import { initContactForm } from './src/utils/contactForm';
 import { initAnalytics, trackEvent } from './src/utils/analytics';
+import './src/hero/hero-slider.css';
+import { initHeroSlider } from './src/hero/hero-slider';
+import './src/navigation/navigation.css';
+import './src/navigation/mobile-drawer.css';
+import { initDesktopNavigation } from './src/navigation/navigation-controller';
+import { initMobileDrawer } from './src/navigation/mobile-drawer';
 
 const FloatingContact = lazy(() => import('./components/FloatingContact'));
 const FAQSection = lazy(() => import('./src/components/FAQSection'));
@@ -127,83 +133,6 @@ function initReactComponents() {
   }
 }
 
-function initMobileNavigation() {
-  const toggleBtn = document.querySelector<HTMLButtonElement>('.mobile-menu-toggle');
-  const nav = document.getElementById('primary-navigation');
-  const header = document.querySelector<HTMLElement>('header.site-header');
-
-  if (!toggleBtn || !nav || toggleBtn.hasAttribute('data-nav-initialized')) return;
-  toggleBtn.setAttribute('data-nav-initialized', 'true');
-
-  const lang = getLang();
-  const openLabel = lang === 'en' ? 'Open navigation menu' : 'Mở menu điều hướng';
-  const closeLabel = lang === 'en' ? 'Close navigation menu' : 'Đóng menu điều hướng';
-
-  const updateMenuMaxHeight = () => {
-    if (!header || !nav.classList.contains('is-open')) return;
-    const headerBottom = header.getBoundingClientRect().bottom;
-    const availableHeight = Math.max(160, Math.floor(window.innerHeight - headerBottom));
-    nav.style.setProperty('--mobile-nav-max-height', `${availableHeight}px`);
-  };
-
-  const setMenuState = (open: boolean, restoreFocus = false) => {
-    nav.classList.toggle('is-open', open);
-    toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggleBtn.setAttribute('aria-label', open ? closeLabel : openLabel);
-    if (open) {
-      updateMenuMaxHeight();
-    } else {
-      nav.style.removeProperty('--mobile-nav-max-height');
-      if (restoreFocus) {
-        toggleBtn.focus();
-      }
-    }
-  };
-
-  toggleBtn.addEventListener('click', () => {
-    const isOpen = nav.classList.contains('is-open');
-    setMenuState(!isOpen);
-  });
-
-  nav.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      if (nav.classList.contains('is-open')) {
-        setMenuState(false);
-      }
-    });
-  });
-
-  document.addEventListener('click', (event) => {
-    if (!nav.classList.contains('is-open')) return;
-    const target = event.target as Node | null;
-    if (header && target && !header.contains(target)) {
-      setMenuState(false);
-    }
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && nav.classList.contains('is-open')) {
-      setMenuState(false, true);
-    }
-  });
-
-  window.addEventListener('resize', updateMenuMaxHeight, { passive: true });
-  window.addEventListener('orientationchange', updateMenuMaxHeight, { passive: true });
-  window.addEventListener('scroll', updateMenuMaxHeight, { passive: true });
-
-  const desktopMediaQuery = window.matchMedia('(min-width: 1200px)');
-  const handleViewportChange = (e: MediaQueryListEvent | MediaQueryList) => {
-    if (e.matches && nav.classList.contains('is-open')) {
-      setMenuState(false);
-    }
-  };
-
-  if (typeof desktopMediaQuery.addEventListener === 'function') {
-    desktopMediaQuery.addEventListener('change', handleViewportChange);
-  } else if (typeof desktopMediaQuery.addListener === 'function') {
-    desktopMediaQuery.addListener(handleViewportChange);
-  }
-}
 
 type SupportedLang = 'vi' | 'en';
 
@@ -476,8 +405,13 @@ function initTechnicalArticleSearch() {
 function initializeAll() {
   initAnalytics();
   initConsentBanner();
-  initMobileNavigation();
+  initMobileDrawer(document.querySelector<HTMLButtonElement>('.mobile-menu-toggle'), {
+    baseUrl: import.meta.env.BASE_URL || '/',
+    lang: getLang(),
+  });
+  initDesktopNavigation();
   initLanguageSwitcher();
+  initHeroSlider();
   initContactForm(getLang());
   initCompanyProfileLinks();
   initTechnicalArticleSearch();

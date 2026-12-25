@@ -1,15 +1,63 @@
 'use client';
 
-import React, { useState, useLayoutEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import {
+  initFloatingContactVisibility,
+  type FloatingContactVisibilityController,
+  type FloatingContactVisibilityDecision,
+} from '../src/navigation/floating-contact-visibility';
 
 const LIST_TOGGLE_GAP_PX = 16;
 const HEADER_CLEARANCE_PX = 8;
 
 export default function FloatingContact({ lang = 'vi' }: { lang?: 'vi' | 'en' }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [hiddenForHero, setHiddenForHero] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const isOpenRef = useRef(isOpen);
+  const hasFocusInsideRef = useRef(false);
+  const visibilityCtrlRef = useRef<FloatingContactVisibilityController | null>(null);
+
+  isOpenRef.current = isOpen;
+
+  useEffect(() => {
+    const toggleEl = toggleButtonRef.current;
+    if (!toggleEl) return;
+
+    const handleVisibilityChange = (decision: FloatingContactVisibilityDecision) => {
+      setHiddenForHero(decision.hiddenForHeroCollision);
+    };
+
+    const ctrl = initFloatingContactVisibility(toggleEl, {
+      isMenuOpen: () => isOpenRef.current,
+      hasFocusInside: () => hasFocusInsideRef.current,
+      onVisibilityChange: handleVisibilityChange,
+    });
+    visibilityCtrlRef.current = ctrl;
+
+    return () => {
+      ctrl?.destroy();
+      visibilityCtrlRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    visibilityCtrlRef.current?.recompute();
+  }, [isOpen]);
+
+  const toggleHidden = hiddenForHero && !isOpen;
+
+  useEffect(() => {
+    const toggleEl = toggleButtonRef.current;
+    if (!toggleEl) return;
+    if (toggleHidden) {
+      toggleEl.setAttribute('inert', '');
+    } else {
+      toggleEl.removeAttribute('inert');
+    }
+  }, [toggleHidden]);
 
   useLayoutEffect(() => {
     const listEl = listRef.current;
@@ -76,11 +124,26 @@ export default function FloatingContact({ lang = 'vi' }: { lang?: 'vi' | 'en' })
     };
   }, [isOpen]);
 
+  const handleWrapperFocus = () => {
+    hasFocusInsideRef.current = true;
+    visibilityCtrlRef.current?.recompute();
+  };
+
+  const handleWrapperBlur = (event: React.FocusEvent<HTMLDivElement>) => {
+    const nextTarget = event.relatedTarget as Node | null;
+    if (!wrapperRef.current || !nextTarget || !wrapperRef.current.contains(nextTarget)) {
+      hasFocusInsideRef.current = false;
+      visibilityCtrlRef.current?.recompute();
+    }
+  };
+
   const linkTabIndex = isOpen ? undefined : -1;
 
   return (
     <div
       ref={wrapperRef}
+      onFocus={handleWrapperFocus}
+      onBlur={handleWrapperBlur}
       className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[900] flex flex-col items-end max-w-[calc(100vw-2rem)] pointer-events-none"
     >
       <div
@@ -156,8 +219,15 @@ export default function FloatingContact({ lang = 'vi' }: { lang?: 'vi' | 'en' })
         aria-expanded={isOpen}
         aria-controls="floating-contact-menu"
         aria-label="Toggle Contact Menu"
+        aria-hidden={toggleHidden ? true : undefined}
+        tabIndex={toggleHidden ? -1 : undefined}
+        data-hl-fc-hidden={toggleHidden ? 'true' : undefined}
         onClick={() => setIsOpen((prev) => !prev)}
-        className="pointer-events-auto flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 shrink-0 bg-blue-600 text-white rounded-full shadow-xl hover:bg-blue-700 hover:scale-105 transition-[background-color,transform] duration-300 relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        className={`flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 shrink-0 bg-blue-600 text-white rounded-full shadow-xl hover:bg-blue-700 hover:scale-105 transition-[background-color,transform,opacity,visibility] duration-200 motion-reduce:transition-none relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+          toggleHidden
+            ? 'opacity-0 invisible pointer-events-none'
+            : 'opacity-100 visible pointer-events-auto'
+        }`}
       >
         <span className="sr-only">Toggle Contact Menu</span>
         {isOpen ? (

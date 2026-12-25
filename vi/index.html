@@ -163,8 +163,8 @@
     <link rel="alternate" hreflang="en" href="https://hailamec.com/en/" />
     <link rel="alternate" hreflang="x-default" href="https://hailamec.com/" />
     <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1080" media="(max-width: 768px)" fetchpriority="high">
-    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1920" media="(min-width: 769px)" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" href="/hero/01-instrumentation-control-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" href="/hero/01-instrumentation-control.webp" media="(min-width: 768px)" fetchpriority="high">
 
     
     <!-- Open Graph / Social Media -->
@@ -435,29 +435,9 @@
            HERO SECTION
            ========================================= */
         #hero {
-            /* High Quality Industrial Image */
-            background: linear-gradient(rgba(47, 66, 59, 0.85), rgba(47, 66, 59, 0.7)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1080'); 
-            background-size: cover;
-            background-position: center;
-            height: 85vh;
-            display: flex;
-            align-items: center;
+            background-color: #0F2420;
             color: var(--white);
             position: relative;
-        }
-        @media (min-width: 769px) {
-            #hero {
-                background-image: linear-gradient(rgba(47, 66, 59, 0.85), rgba(47, 66, 59, 0.7)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1920');
-            }
-        }
-        
-        #hero::after {
-            content: '';
-            position: absolute;
-            bottom: 0; left: 0; right: 0;
-            height: 100px;
-            background: linear-gradient(to top, var(--white), transparent);
-            pointer-events: none;
         }
 
         .hero-content { max-width: 900px; position: relative; z-index: 2; }
@@ -888,43 +868,216 @@
 <body>
 
     <!-- TOP BAR -->
-    <div class="top-bar">
-        <div class="container" style="display:flex; justify-content:space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-            <div style="display: flex; gap: 15px; flex-wrap: wrap; align-items: center;">
-                <a href="mailto:info@hailamec.com" class="contact-item" style="margin-bottom: 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="contact-icon" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> info@hailamec.com</a>
+    <div class="top-bar hl-topbar">
+        <div class="container hl-topbar-inner" style="display:flex; justify-content:space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div class="hl-topbar-links" style="display: flex; gap: 15px; flex-wrap: wrap; align-items: center;">
+                <a href="mailto:info@hailamec.com" class="contact-item hl-topbar-email" aria-label="info@hailamec.com" style="margin-bottom: 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="contact-icon" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> <span class="hl-topbar-email-text">info@hailamec.com</span></a>
                 <span class="top-bar-sep" style="opacity: 0.3;">|</span>
-                <a href="tel:+84364518980" class="contact-item" style="margin-bottom: 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="contact-icon" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (+84) 364 518 980</a>
+                <a href="tel:+84364518980" class="contact-item hl-topbar-phone" style="margin-bottom: 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="contact-icon" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span class="hl-topbar-phone-text">(+84) 364 518 980</span></a>
                 <span class="top-bar-sep" style="opacity: 0.3;">|</span>
-                <a href="https://www.tiktok.com/@hailam.ec" target="_blank" rel="noopener" class="contact-item" style="margin-bottom: 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="contact-icon social"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v7.2c0 1.26-.2 2.56-.81 3.69-.74 1.34-1.87 2.45-3.26 3.08-1.52.7-3.32.88-4.94.39-1.56-.47-2.94-1.48-3.82-2.83-1.04-1.6-1.33-3.69-.71-5.46.52-1.49 1.53-2.76 2.89-3.5 1.37-.75 2.99-1.03 4.54-.86v4.06c-.46-.03-.92-.01-1.37.1-.64.15-1.23.47-1.66 1-.41.51-.62 1.19-.55 1.84.07.72.44 1.41.97 1.86.63.53 1.52.7 2.33.51.79-.18 1.48-.7 1.86-1.42.34-.63.48-1.37.49-2.09V.02h-1.04z"/></svg> TikTok</a>
+                <a href="https://www.tiktok.com/@hailam.ec" target="_blank" rel="noopener" class="contact-item hl-topbar-social" style="margin-bottom: 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="contact-icon social"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v7.2c0 1.26-.2 2.56-.81 3.69-.74 1.34-1.87 2.45-3.26 3.08-1.52.7-3.32.88-4.94.39-1.56-.47-2.94-1.48-3.82-2.83-1.04-1.6-1.33-3.69-.71-5.46.52-1.49 1.53-2.76 2.89-3.5 1.37-.75 2.99-1.03 4.54-.86v4.06c-.46-.03-.92-.01-1.37.1-.64.15-1.23.47-1.66 1-.41.51-.62 1.19-.55 1.84.07.72.44 1.41.97 1.86.63.53 1.52.7 2.33.51.79-.18 1.48-.7 1.86-1.42.34-.63.48-1.37.49-2.09V.02h-1.04z"/></svg> TikTok</a>
                 <span class="top-bar-sep" style="opacity: 0.3;">|</span>
-                <a href="https://www.facebook.com/profile.php?id=61580355839912" target="_blank" rel="noopener" class="contact-item" style="margin-bottom: 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="contact-icon social"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg> Facebook</a>
+                <a href="https://www.facebook.com/profile.php?id=61580355839912" target="_blank" rel="noopener" class="contact-item hl-topbar-social" style="margin-bottom: 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="contact-icon social"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg> Facebook</a>
             </div>
-            <div class="contact-item" style="margin-bottom: 0;">
+            <div class="contact-item hl-topbar-hours" style="margin-bottom: 0;">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="contact-icon" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Giờ làm việc: Thứ 2 - Thứ 7 (8:00 - 17:00)
             </div>
         </div>
     </div>
 
     <!-- HEADER -->
-    <header class="site-header">
-        <div class="container header-inner">
-            <a href="%BASE_URL%" class="logo-box">
-                <img src="/hailam-ec-logo.png" width="924" height="596" fetchpriority="high" decoding="sync" class="site-logo" alt="Hai Lam Engineering & Construction Logo" onerror="this.style.display='none'" />
+    <header class="site-header hl-site-header">
+        <div class="container header-inner hl-nav-inner">
+            <a href="%BASE_URL%" class="logo-box hl-nav-logo">
+                <img src="/hailam-ec-logo.png" width="924" height="596" fetchpriority="high" decoding="sync" class="site-logo" alt="Hai Lam Engineering &amp; Construction Logo" onerror="this.style.display='none'" />
             </a>
 
-            <div class="header-controls">
-                <div class="lang-switcher">
+            <nav class="hl-nav-desktop" aria-label="Điều hướng chính">
+                    <div class="hl-nav-item">
+                        <button type="button" class="hl-nav-trigger" data-hl-nav-trigger="about" aria-expanded="false" aria-controls="hl-menu-about"><span>Giới thiệu</span><svg class="hl-nav-chevron" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6 3.5 3.5L11.5 6"/></svg></button>
+                        <div id="hl-menu-about" class="hl-dropdown-panel hl-dropdown-panel--about" hidden inert>
+                            <div class="hl-dropdown-list">
+                                <a href="#about" class="hl-dropdown-link">
+                                    <svg class="hl-dropdown-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M2 21h20M8 8h2M8 12h2M8 16h2"/></svg>
+                                    <span class="hl-dropdown-link-body">
+                                        <span class="hl-dropdown-link-title">Về Hải Lam E&amp;C</span>
+                                    </span>
+                                </a>
+                                <a href="#why-us" class="hl-dropdown-link">
+                                    <svg class="hl-dropdown-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.2 8.7-7 10-3.8-1.3-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                                    <span class="hl-dropdown-link-body">
+                                        <span class="hl-dropdown-link-title">Vì sao chọn Hải Lam</span>
+                                    </span>
+                                </a>
+                                <a href="#process" class="hl-dropdown-link">
+                                    <svg class="hl-dropdown-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M9 6.5h6M6 9v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9M12 13v2"/></svg>
+                                    <span class="hl-dropdown-link-body">
+                                        <span class="hl-dropdown-link-title">Quy trình thực hiện</span>
+                                    </span>
+                                </a>
+                                <a href="#profile" class="hl-dropdown-link">
+                                    <svg class="hl-dropdown-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg>
+                                    <span class="hl-dropdown-link-body">
+                                        <span class="hl-dropdown-link-title">Hồ sơ năng lực</span>
+                                    </span>
+                                </a>
+                                <a href="#contact" class="hl-dropdown-link">
+                                    <svg class="hl-dropdown-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg>
+                                    <span class="hl-dropdown-link-body">
+                                        <span class="hl-dropdown-link-title">Liên hệ</span>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hl-nav-item hl-nav-item--mega">
+                        <button type="button" class="hl-nav-trigger" data-hl-nav-trigger="services" aria-expanded="false" aria-controls="hl-menu-services"><span>Dịch vụ</span><svg class="hl-nav-chevron" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6 3.5 3.5L11.5 6"/></svg></button>
+                        <div id="hl-menu-services" class="hl-mega-panel" hidden inert>
+                            <div class="hl-mega-grid">
+                                <div class="hl-mega-col">
+                                    <p class="hl-mega-col-title">Đo lường &amp; Quan trắc</p>
+                                    <a href="/vi/services/instrumentation-control/" class="hl-mega-service" data-hl-service-slug="instrumentation-control">
+                                        <svg class="hl-mega-service-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4.5"/><path d="M10 8h4M12 12.5V17M7 17h10M4 20h16M5 17v3M19 17v3"/></svg>
+                                        <span class="hl-mega-service-body">
+                                            <span class="hl-mega-service-title"><span>Đo lường &amp; Điều khiển (I&amp;C)</span><svg class="hl-mega-service-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+                                            <span class="hl-mega-service-desc">Thiết bị đo, van điều khiển và hệ thống tín hiệu.</span>
+                                        </span>
+                                    </a>
+                                    <a href="/vi/services/environmental-monitoring/" class="hl-mega-service" data-hl-service-slug="environmental-monitoring">
+                                        <svg class="hl-mega-service-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2M3 20h18M7 13V6h3v7M14 13V4h3v9"/></svg>
+                                        <span class="hl-mega-service-body">
+                                            <span class="hl-mega-service-title"><span>Quan trắc môi trường</span><svg class="hl-mega-service-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+                                            <span class="hl-mega-service-desc">Quan trắc khí thải CEMS và chất lượng nước WQMS.</span>
+                                        </span>
+                                    </a>
+                                </div>
+                                <div class="hl-mega-col">
+                                    <p class="hl-mega-col-title">Điện &amp; Tự động hóa</p>
+                                    <a href="/vi/services/industrial-automation/" class="hl-mega-service" data-hl-service-slug="industrial-automation">
+                                        <svg class="hl-mega-service-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M8 4v16M13 4v16M18 4v16"/><circle cx="5.5" cy="8" r="0.7" fill="currentColor" stroke="none"/><circle cx="10.5" cy="8" r="0.7" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8" r="0.7" fill="currentColor" stroke="none"/></svg>
+                                        <span class="hl-mega-service-body">
+                                            <span class="hl-mega-service-title"><span>Tự động hóa công nghiệp</span><svg class="hl-mega-service-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+                                            <span class="hl-mega-service-desc">PLC, HMI, SCADA, DCS và tích hợp hệ thống.</span>
+                                        </span>
+                                    </a>
+                                    <a href="/vi/services/industrial-electrical/" class="hl-mega-service" data-hl-service-slug="industrial-electrical">
+                                        <svg class="hl-mega-service-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M7.5 8h2M7.5 11.5h2M14.5 8h2M15.5 13l-1.2 2.2h2.2l-1.2 2.3"/></svg>
+                                        <span class="hl-mega-service-body">
+                                            <span class="hl-mega-service-title"><span>Điện công nghiệp</span><svg class="hl-mega-service-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+                                            <span class="hl-mega-service-desc">Hệ thống điện, tủ điện và phân phối nguồn.</span>
+                                        </span>
+                                    </a>
+                                </div>
+                                <div class="hl-mega-col">
+                                    <p class="hl-mega-col-title">Dịch vụ kỹ thuật</p>
+                                    <a href="/vi/services/engineering-outsourcing/" class="hl-mega-service" data-hl-service-slug="engineering-outsourcing">
+                                        <svg class="hl-mega-service-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M8 9v11M12 13h6M12 16.5h4"/></svg>
+                                        <span class="hl-mega-service-body">
+                                            <span class="hl-mega-service-title"><span>Thuê ngoài kỹ thuật</span><svg class="hl-mega-service-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+                                            <span class="hl-mega-service-desc">Hồ sơ E&amp;I, I&amp;C, bản vẽ CAD và phối hợp BIM.</span>
+                                        </span>
+                                    </a>
+                                    <a href="/vi/services/commissioning-troubleshooting/" class="hl-mega-service" data-hl-service-slug="commissioning-troubleshooting">
+                                        <svg class="hl-mega-service-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4V3h6v1M8.5 10.5l1.5 1.5 2.5-2.5M14 11h2.5M8.5 15.5l1.5 1.5 2.5-2.5M14 16h2.5"/></svg>
+                                        <span class="hl-mega-service-body">
+                                            <span class="hl-mega-service-title"><span>Chạy thử &amp; Xử lý sự cố</span><svg class="hl-mega-service-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+                                            <span class="hl-mega-service-desc">Kiểm tra tín hiệu, chạy thử và khắc phục sự cố.</span>
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="hl-mega-footer">
+                                <a href="#services" class="hl-mega-footer-link"><span>Xem tất cả dịch vụ</span><svg class="hl-mega-footer-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                                <a href="#contact" class="hl-mega-footer-link"><span>Trao đổi với kỹ sư</span><svg class="hl-mega-footer-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hl-nav-item"><a href="#projects" class="hl-nav-direct-link">Hồ sơ kỹ thuật</a></div>
+                    <div class="hl-nav-item">
+                        <button type="button" class="hl-nav-trigger" data-hl-nav-trigger="knowledge" aria-expanded="false" aria-controls="hl-menu-knowledge"><span>Kiến thức</span><svg class="hl-nav-chevron" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6 3.5 3.5L11.5 6"/></svg></button>
+                        <div id="hl-menu-knowledge" class="hl-dropdown-panel hl-dropdown-panel--knowledge" hidden inert>
+                            <div class="hl-dropdown-list">
+                                <a href="/vi/knowledge/" class="hl-dropdown-link">
+                                    <svg class="hl-dropdown-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5.3 8.2 4.8 4 5v13c4.2-.2 6.4.3 8 1.5 1.6-1.2 3.8-1.7 8-1.5V5c-4.2-.2-6.4.3-8 1.5ZM12 6.5v13"/></svg>
+                                    <span class="hl-dropdown-link-body">
+                                        <span class="hl-dropdown-link-title">Thư viện kiến thức</span>
+                                    <span class="hl-dropdown-link-desc">Bài viết và hướng dẫn kỹ thuật.</span>
+                                    </span>
+                                </a>
+                                <a href="/vi/knowledge/?type=video" class="hl-dropdown-link">
+                                    <svg class="hl-dropdown-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="1.5"/><path d="m16 10 5-3v10l-5-3v-4Z"/></svg>
+                                    <span class="hl-dropdown-link-body">
+                                        <span class="hl-dropdown-link-title">Video kỹ thuật</span>
+                                    <span class="hl-dropdown-link-desc">Video đo lường, điện và tự động hóa.</span>
+                                    </span>
+                                </a>
+                                <a href="/vi/knowledge/?type=article" class="hl-dropdown-link">
+                                    <svg class="hl-dropdown-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="16" rx="1"/><path d="M17 8h3a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2h-2M6.5 8h7M6.5 12h7M6.5 16h4"/></svg>
+                                    <span class="hl-dropdown-link-body">
+                                        <span class="hl-dropdown-link-title">Bài viết kỹ thuật</span>
+                                    <span class="hl-dropdown-link-desc">Kiến thức chuyên môn và tài liệu tham khảo.</span>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hl-nav-item">
+                        <button type="button" class="hl-nav-trigger" data-hl-nav-trigger="tools" aria-expanded="false" aria-controls="hl-menu-tools"><span>Công cụ</span><svg class="hl-nav-chevron" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6 3.5 3.5L11.5 6"/></svg></button>
+                        <div id="hl-menu-tools" class="hl-dropdown-panel hl-dropdown-panel--tools" hidden inert>
+                            <div class="hl-dropdown-list">
+                                <a href="/vi/tools/voltage-drop/" class="hl-dropdown-link">
+                                    <svg class="hl-dropdown-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13h6.5l-1 9L19.5 11H13V2Z"/></svg>
+                                    <span class="hl-dropdown-link-body">
+                                        <span class="hl-dropdown-link-title"><span class="hl-dropdown-tool-code">01.</span>Tính sụt áp</span>
+                                    </span>
+                                </a>
+                                <a href="/vi/tools/motor-rated-current/" class="hl-dropdown-link">
+                                    <svg class="hl-dropdown-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 18.5A9 9 0 1 1 18.8 18.5"/><path d="m12 13 4-4M12 13h.01M8 18.5h8"/></svg>
+                                    <span class="hl-dropdown-link-body">
+                                        <span class="hl-dropdown-link-title"><span class="hl-dropdown-tool-code">02.</span>Dòng điện động cơ</span>
+                                    </span>
+                                </a>
+                                <a href="/vi/tools/plc-analog-scaling/" class="hl-dropdown-link">
+                                    <svg class="hl-dropdown-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M4 12h16"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+                                    <span class="hl-dropdown-link-body">
+                                        <span class="hl-dropdown-link-title"><span class="hl-dropdown-tool-code">03.</span>Quy đổi tín hiệu Analog PLC</span>
+                                    </span>
+                                </a>
+                                <a href="/vi/tools/plc-io-estimator/" class="hl-dropdown-link">
+                                    <svg class="hl-dropdown-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M9 4v3M15 4v3M9 17v3M15 17v3M4 9h3M4 15h3M17 9h3M17 15h3"/></svg>
+                                    <span class="hl-dropdown-link-body">
+                                        <span class="hl-dropdown-link-title"><span class="hl-dropdown-tool-code">04.</span>Ước tính I/O PLC</span>
+                                    </span>
+                                </a>
+                                <a href="/vi/tools/4-20ma-loop-scaling/" class="hl-dropdown-link">
+                                    <svg class="hl-dropdown-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>
+                                    <span class="hl-dropdown-link-body">
+                                        <span class="hl-dropdown-link-title"><span class="hl-dropdown-tool-code">05.</span>Quy đổi tín hiệu 4–20 mA</span>
+                                    </span>
+                                </a>
+                            </div>
+                            <div class="hl-dropdown-footer">
+                                <a href="/vi/tools/" class="hl-mega-footer-link"><span>Xem tất cả công cụ</span><svg class="hl-mega-footer-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                            </div>
+                        </div>
+                    </div>
+            </nav>
+
+            <div class="header-controls hl-nav-actions">
+                <div class="lang-switcher hl-language-switcher">
                     <a href="%BASE_URL%vi/" id="lang-vi" class="active" hreflang="vi" lang="vi" aria-label="VI — Tiếng Việt" aria-current="page">VI</a>
                     <span>|</span>
                     <a href="%BASE_URL%en/" id="lang-en" hreflang="en" lang="en" aria-label="EN — English">EN</a>
                 </div>
+
+                <a href="#contact" class="hl-nav-cta"><span class="hl-nav-cta-label-desktop">Yêu cầu báo giá</span><span class="hl-nav-cta-label-mobile">Báo giá</span><svg class="hl-nav-cta-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
 
                 <button type="button" class="mobile-menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Mở menu điều hướng">
                     <svg class="icon-hamburger" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
                     <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
 
-                <nav id="primary-navigation" class="main-nav" aria-label="Điều hướng chính">
+                <nav id="primary-navigation" class="main-nav" aria-label="Menu di động">
                     <a href="#about" class="nav-link">Về chúng tôi</a>
                     <a href="#services" class="nav-link">Dịch vụ</a>
                     <a href="#projects" class="nav-link">Hồ sơ kỹ thuật</a>
@@ -936,18 +1089,150 @@
             </div>
         </div>
     </header>
+    <noscript><style>@media (max-width: 1199px){.hl-site-header{height:auto!important;position:static!important}.hl-site-header .hl-nav-inner{flex-wrap:wrap!important;padding-top:10px!important;padding-bottom:10px!important}.hl-site-header .mobile-menu-toggle{display:none!important}.hl-site-header #primary-navigation{display:flex!important;flex-wrap:wrap;gap:8px 14px;width:100%;padding:10px 0 4px;border-top:1px solid #DCE6E2;position:static!important;box-shadow:none!important}.hl-site-header #primary-navigation .nav-link{font-size:14px;white-space:nowrap}.hl-site-header #primary-navigation .contact-button{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;font-size:13.5px}}</style></noscript>
 
     <main id="main-content">
     <!-- HERO SECTION -->
-    <section id="hero">
-        <div class="container">
-            <div class="hero-content">
-                <span class="hero-tagline">ĐỐI TÁC KỸ THUẬT TOÀN CẦU VỀ INSTRUMENTATION, CONTROL & AUTOMATION</span>
-                <h1 class="hero-title">HẢI LAM E&C<br>– GIẢI PHÁP I&C, PLC/SCADA/DCS,<br>ELECTRICAL & AUTOMATION</h1>
-                <p class="hero-sub">HẢI LAM E&C chuyên cung cấp các giải pháp thiết kế, tích hợp và triển khai hệ thống Instrumentation & Control (I&C), PLC/SCADA/DCS, Electrical & Automation cho các dự án công nghiệp. Chúng tôi đồng hành cùng khách hàng từ thiết kế, mua sắm, thi công đến vận hành, đáp ứng tiêu chuẩn kỹ thuật quốc tế.</p>
-                <div class="hero-btns">
-                    <a href="#contact" class="btn btn-primary">Yêu Cầu Hỗ Trợ Kỹ Thuật</a>
-                    <a href="#services" class="btn btn-outline">Xem Năng Lực Cốt Lõi</a>
+    <section id="hero" class="hl-hero" data-hero-lang="vi" role="region" aria-roledescription="carousel" aria-label="Các giải pháp kỹ thuật tiêu biểu của Hải Lam E&amp;C">
+        <div class="hl-hero-stage">
+            <article id="hero-slide-01" class="hl-hero-slide is-active" data-hl-hero-slide="0" role="group" aria-roledescription="slide" aria-label="Slide 01 trên 06: Đo lường &amp; Điều khiển cho nhà máy công nghiệp" aria-hidden="false">
+                <div class="hl-hero-media">
+                    <picture class="hl-hero-picture">
+                        <source media="(max-width: 767px)" srcset="/hero/01-instrumentation-control-mobile.webp" type="image/webp" width="960" height="540">
+                        <img class="hl-hero-img" src="/hero/01-instrumentation-control.webp" alt="Thiết bị đo áp suất và van điều khiển lắp đặt trên đường ống công nghiệp" width="2048" height="1152" loading="eager" fetchpriority="high" decoding="async" style="--hl-focal-desktop: 82% 56%; --hl-focal-mobile: 78% 52%;">
+                    </picture>
+                </div>
+                <div class="hl-hero-overlay" aria-hidden="true"></div>
+                <div class="hl-hero-body">
+                    <div class="hl-hero-content">
+                        <span class="hl-hero-eyebrow">01 / INSTRUMENTATION &amp; CONTROL</span>
+                        <h1 class="hl-hero-title">Đo lường &amp; Điều khiển cho nhà máy công nghiệp</h1>
+                        <p class="hl-hero-desc">Hải Lam E&amp;C thiết kế, cung cấp thiết bị, tích hợp và chạy thử hệ thống đo lường, điều khiển và tự động hóa công nghiệp.</p>
+                        <div class="hl-hero-actions">
+                            <a href="/vi/?service=instrumentation-control&amp;intent=consultation#contact" class="hl-hero-cta-primary"><span>Trao đổi với kỹ sư</span><svg class="hl-hero-cta-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                            <a href="#services" class="hl-hero-cta-secondary">Khám phá năng lực</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article id="hero-slide-02" class="hl-hero-slide" data-hl-hero-slide="1" role="group" aria-roledescription="slide" aria-label="Slide 02 trên 06: Tự động hóa PLC • HMI • SCADA • DCS" aria-hidden="true" inert>
+                <div class="hl-hero-media">
+                    <picture class="hl-hero-picture">
+                        <source media="(max-width: 767px)" data-srcset="/hero/02-industrial-automation-mobile.webp" type="image/webp" width="960" height="540">
+                        <img class="hl-hero-img" data-src="/hero/02-industrial-automation.webp" alt="Phòng điều khiển tự động hóa công nghiệp với màn hình SCADA và tủ điện PLC" width="2048" height="1152" decoding="async" style="--hl-focal-desktop: 91% 60%; --hl-focal-mobile: 78% 56%;">
+                    </picture>
+                </div>
+                <div class="hl-hero-overlay" aria-hidden="true"></div>
+                <div class="hl-hero-body">
+                    <div class="hl-hero-content">
+                        <span class="hl-hero-eyebrow">02 / INDUSTRIAL AUTOMATION</span>
+                        <h2 class="hl-hero-title">Tự động hóa PLC • HMI • SCADA • DCS</h2>
+                        <p class="hl-hero-desc">Lập trình, tích hợp và nâng cấp hệ thống điều khiển, giám sát vận hành cho nhà máy.</p>
+                        <div class="hl-hero-actions">
+                            <a href="/vi/?service=industrial-automation&amp;intent=consultation#contact" class="hl-hero-cta-primary" tabindex="-1"><span>Trao đổi với kỹ sư</span><svg class="hl-hero-cta-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                            <a href="/vi/services/industrial-automation/" class="hl-hero-cta-secondary" tabindex="-1">Xem dịch vụ</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article id="hero-slide-03" class="hl-hero-slide" data-hl-hero-slide="2" role="group" aria-roledescription="slide" aria-label="Slide 03 trên 06: Giải pháp điện công nghiệp" aria-hidden="true" inert>
+                <div class="hl-hero-media">
+                    <picture class="hl-hero-picture">
+                        <source media="(max-width: 767px)" data-srcset="/hero/03-industrial-electrical-mobile.webp" type="image/webp" width="960" height="540">
+                        <img class="hl-hero-img" data-src="/hero/03-industrial-electrical.webp" alt="Hệ thống tủ điện phân phối và thang máng cáp trong phòng điện công nghiệp" width="2048" height="1152" decoding="async" style="--hl-focal-desktop: 72% 55%; --hl-focal-mobile: 68% 52%;">
+                    </picture>
+                </div>
+                <div class="hl-hero-overlay" aria-hidden="true"></div>
+                <div class="hl-hero-body">
+                    <div class="hl-hero-content">
+                        <span class="hl-hero-eyebrow">03 / INDUSTRIAL ELECTRICAL</span>
+                        <h2 class="hl-hero-title">Giải pháp điện công nghiệp</h2>
+                        <p class="hl-hero-desc">Thiết kế hệ thống điện, tủ điều khiển và phân phối nguồn cho dây chuyền sản xuất.</p>
+                        <div class="hl-hero-actions">
+                            <a href="/vi/?service=industrial-electrical&amp;intent=quote#contact" class="hl-hero-cta-primary" tabindex="-1"><span>Yêu cầu báo giá</span><svg class="hl-hero-cta-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                            <a href="/vi/services/industrial-electrical/" class="hl-hero-cta-secondary" tabindex="-1">Xem dịch vụ</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article id="hero-slide-04" class="hl-hero-slide" data-hl-hero-slide="3" role="group" aria-roledescription="slide" aria-label="Slide 04 trên 06: Quan trắc môi trường tự động và liên tục" aria-hidden="true" inert>
+                <div class="hl-hero-media">
+                    <picture class="hl-hero-picture">
+                        <source media="(max-width: 767px)" data-srcset="/hero/04-environmental-monitoring-mobile.webp" type="image/webp" width="960" height="540">
+                        <img class="hl-hero-img" data-src="/hero/04-environmental-monitoring.webp" alt="Trạm quan trắc nước thải tự động WQMS tại nhà máy xử lý công nghiệp" width="2048" height="1152" decoding="async" style="--hl-focal-desktop: 70% 52%; --hl-focal-mobile: 66% 50%;">
+                    </picture>
+                </div>
+                <div class="hl-hero-overlay" aria-hidden="true"></div>
+                <div class="hl-hero-body">
+                    <div class="hl-hero-content">
+                        <span class="hl-hero-eyebrow">04 / ENVIRONMENTAL MONITORING</span>
+                        <h2 class="hl-hero-title">Quan trắc môi trường tự động và liên tục</h2>
+                        <p class="hl-hero-desc">Tích hợp hệ thống quan trắc khí thải CEMS và nước thải WQMS, thu thập và truyền dữ liệu.</p>
+                        <div class="hl-hero-actions">
+                            <a href="/vi/?service=environmental-monitoring&amp;intent=consultation#contact" class="hl-hero-cta-primary" tabindex="-1"><span>Trao đổi với kỹ sư</span><svg class="hl-hero-cta-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                            <a href="/vi/services/environmental-monitoring/" class="hl-hero-cta-secondary" tabindex="-1">Xem dịch vụ</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article id="hero-slide-05" class="hl-hero-slide" data-hl-hero-slide="4" role="group" aria-roledescription="slide" aria-label="Slide 05 trên 06: Thuê ngoài kỹ thuật cho dự án công nghiệp" aria-hidden="true" inert>
+                <div class="hl-hero-media">
+                    <picture class="hl-hero-picture">
+                        <source media="(max-width: 767px)" data-srcset="/hero/05-engineering-outsourcing-mobile.webp" type="image/webp" width="960" height="540">
+                        <img class="hl-hero-img" data-src="/hero/05-engineering-outsourcing.webp" alt="Kỹ sư Hải Lam E&amp;C triển khai bản vẽ P&amp;ID, mô hình 3D và danh mục thiết bị đo trên ba màn hình" width="2048" height="1152" decoding="async" style="--hl-focal-desktop: 96% 48%; --hl-focal-mobile: 84% 42%;">
+                    </picture>
+                </div>
+                <div class="hl-hero-overlay" aria-hidden="true"></div>
+                <div class="hl-hero-body">
+                    <div class="hl-hero-content">
+                        <span class="hl-hero-eyebrow">05 / ENGINEERING OUTSOURCING</span>
+                        <h2 class="hl-hero-title">Thuê ngoài kỹ thuật cho dự án công nghiệp</h2>
+                        <p class="hl-hero-desc">Hỗ trợ nhà thầu EPC và đơn vị tư vấn lập Instrument Index, Datasheet, I/O List và Loop Diagram.</p>
+                        <div class="hl-hero-actions">
+                            <a href="/vi/?service=engineering-outsourcing&amp;intent=sample#contact" class="hl-hero-cta-primary" tabindex="-1"><span>Yêu cầu hồ sơ mẫu</span><svg class="hl-hero-cta-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                            <a href="/vi/services/engineering-outsourcing/" class="hl-hero-cta-secondary" tabindex="-1">Xem dịch vụ</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article id="hero-slide-06" class="hl-hero-slide" data-hl-hero-slide="5" role="group" aria-roledescription="slide" aria-label="Slide 06 trên 06: Chạy thử và xử lý sự cố hệ thống" aria-hidden="true" inert>
+                <div class="hl-hero-media">
+                    <picture class="hl-hero-picture">
+                        <source media="(max-width: 767px)" data-srcset="/hero/06-commissioning-troubleshooting-mobile.webp" type="image/webp" width="960" height="527">
+                        <img class="hl-hero-img" data-src="/hero/06-commissioning-troubleshooting.webp" alt="Kỹ sư chạy thử dùng thiết bị hiệu chuẩn kiểm tra transmitter áp suất tại hiện trường" width="2048" height="1125" decoding="async" style="--hl-focal-desktop: 80% 38%; --hl-focal-mobile: 70% 34%;">
+                    </picture>
+                </div>
+                <div class="hl-hero-overlay" aria-hidden="true"></div>
+                <div class="hl-hero-body">
+                    <div class="hl-hero-content">
+                        <span class="hl-hero-eyebrow">06 / COMMISSIONING &amp; TROUBLESHOOTING</span>
+                        <h2 class="hl-hero-title">Chạy thử và xử lý sự cố hệ thống</h2>
+                        <p class="hl-hero-desc">Kiểm tra vòng tín hiệu, hiệu chỉnh thiết bị và xử lý sự cố hệ thống điện, đo lường và điều khiển.</p>
+                        <div class="hl-hero-actions">
+                            <a href="/vi/?service=commissioning-troubleshooting&amp;intent=consultation#contact" class="hl-hero-cta-primary" tabindex="-1"><span>Trao đổi với kỹ sư</span><svg class="hl-hero-cta-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                            <a href="/vi/services/commissioning-troubleshooting/" class="hl-hero-cta-secondary" tabindex="-1">Xem dịch vụ</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+        <div class="hl-hero-nav">
+            <div class="hl-hero-nav-inner">
+                <div class="hl-hero-ctrl-row">
+                    <div class="hl-hero-counter" aria-live="off"><span data-hl-hero-current>01</span> <span class="hl-hero-counter-total">/ 06</span></div>
+                    <div class="hl-hero-ctrl-buttons">
+                        <button type="button" class="hl-hero-ctrl-btn" data-hl-hero-prev aria-label="Slide trước"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+                        <button type="button" class="hl-hero-ctrl-btn" data-hl-hero-next aria-label="Slide tiếp theo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+                        <button type="button" class="hl-hero-ctrl-btn" data-hl-hero-toggle aria-pressed="false" aria-label="Tạm dừng chuyển slide"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="0.5"/><rect x="9.5" y="2.5" width="3" height="11" rx="0.5"/></svg></button>
+                    </div>
+                </div>
+                <div class="hl-hero-tabs" role="tablist" aria-label="Chọn slide giải pháp kỹ thuật">
+                    <button type="button" class="hl-hero-tab is-active" role="tab" aria-controls="hero-slide-01" aria-selected="true" aria-current="true" aria-label="01 — I&amp;C: Đo lường &amp; Điều khiển cho nhà máy công nghiệp" data-hl-hero-tab="0"><span class="hl-hero-tab-num">01</span><span class="hl-hero-tab-sep" aria-hidden="true"> — </span><span class="hl-hero-tab-label">I&amp;C</span></button>
+                    <button type="button" class="hl-hero-tab" role="tab" aria-controls="hero-slide-02" aria-selected="false" aria-current="false" aria-label="02 — Automation: Tự động hóa PLC • HMI • SCADA • DCS" data-hl-hero-tab="1"><span class="hl-hero-tab-num">02</span><span class="hl-hero-tab-sep" aria-hidden="true"> — </span><span class="hl-hero-tab-label">Automation</span></button>
+                    <button type="button" class="hl-hero-tab" role="tab" aria-controls="hero-slide-03" aria-selected="false" aria-current="false" aria-label="03 — Electrical: Giải pháp điện công nghiệp" data-hl-hero-tab="2"><span class="hl-hero-tab-num">03</span><span class="hl-hero-tab-sep" aria-hidden="true"> — </span><span class="hl-hero-tab-label">Electrical</span></button>
+                    <button type="button" class="hl-hero-tab" role="tab" aria-controls="hero-slide-04" aria-selected="false" aria-current="false" aria-label="04 — CEMS/WQMS: Quan trắc môi trường tự động và liên tục" data-hl-hero-tab="3"><span class="hl-hero-tab-num">04</span><span class="hl-hero-tab-sep" aria-hidden="true"> — </span><span class="hl-hero-tab-label">CEMS/WQMS</span></button>
+                    <button type="button" class="hl-hero-tab" role="tab" aria-controls="hero-slide-05" aria-selected="false" aria-current="false" aria-label="05 — Engineering: Thuê ngoài kỹ thuật cho dự án công nghiệp" data-hl-hero-tab="4"><span class="hl-hero-tab-num">05</span><span class="hl-hero-tab-sep" aria-hidden="true"> — </span><span class="hl-hero-tab-label">Engineering</span></button>
+                    <button type="button" class="hl-hero-tab" role="tab" aria-controls="hero-slide-06" aria-selected="false" aria-current="false" aria-label="06 — Commissioning: Chạy thử và xử lý sự cố hệ thống" data-hl-hero-tab="5"><span class="hl-hero-tab-num">06</span><span class="hl-hero-tab-sep" aria-hidden="true"> — </span><span class="hl-hero-tab-label">Commissioning</span></button>
                 </div>
             </div>
         </div>

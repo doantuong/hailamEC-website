@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsx scripts/import-video-catalog.ts && tsx scripts/generate-knowledge-pages.ts && tsx scripts/generate-service-pages.ts && vite build",
+    "build": "tsx scripts/import-video-catalog.ts && tsx scripts/generate-knowledge-pages.ts && tsx scripts/generate-service-pages.ts && tsx scripts/generate-project-pages.ts && vite build",
     "catalog:validate": "tsx scripts/import-video-catalog.ts --check",
     "preview:editorial": "tsx scripts/build-editorial-preview.ts",
+    "preview:projects": "tsx scripts/build-project-preview.ts",
     "preview": "vite preview --host 0.0.0.0 --port 3000",
     "start": "vite preview --host 0.0.0.0 --port 3000"
   },

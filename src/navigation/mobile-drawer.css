@@ -1,0 +1,490 @@
+/* =========================================================================
+   HAILAM E&C — PHASE 12I.4.2
+   Strictly scoped Premium Mobile Navigation Drawer CSS.
+   Namespaces: .hl-mobile-drawer, .hl-md-*, html.hl-mobile-drawer-open
+   No bare global element selectors.
+   ========================================================================= */
+
+html.hl-mobile-drawer-open #hailamec-floating-contact-root {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* While enhanced mobile drawer is active, suppress legacy dropdown nav */
+.hl-site-header #primary-navigation[data-hl-legacy-nav-superseded="true"] {
+  display: none !important;
+}
+
+.hl-mobile-drawer {
+  --hl-md-forest: #0F2420;
+  --hl-md-green: #124E40;
+  --hl-md-green-2: #2F7D62;
+  --hl-md-mint: #64D8BA;
+  --hl-md-bg-tech: #F1F6F4;
+  --hl-md-graphite: #202B29;
+  --hl-md-white: #FFFFFF;
+  --hl-md-red: #C81010;
+  --hl-md-red-hover: #A90D0D;
+  --hl-md-border: #DCE6E2;
+  --hl-md-muted: #52635F;
+
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  z-index: 1200;
+}
+
+.hl-mobile-drawer:not([open]) {
+  display: none;
+}
+
+.hl-mobile-drawer[open] {
+  display: block;
+}
+
+/* Native dialog modal backdrop */
+.hl-mobile-drawer::backdrop {
+  background-color: rgba(15, 36, 32, 0.48);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.hl-mobile-drawer.is-open::backdrop {
+  opacity: 1;
+}
+
+.hl-mobile-drawer.is-closing::backdrop {
+  opacity: 0;
+}
+
+/* Surface panel slides from right without shifting page content */
+.hl-mobile-drawer__surface {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(90vw, 420px);
+  height: 100vh;
+  height: 100dvh;
+  background-color: var(--hl-md-white);
+  color: var(--hl-md-forest);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  box-shadow: -8px 0 28px rgba(15, 36, 32, 0.14);
+  transform: translateX(100%);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hl-mobile-drawer.is-open .hl-mobile-drawer__surface {
+  transform: translateX(0);
+}
+
+.hl-mobile-drawer.is-closing .hl-mobile-drawer__surface {
+  transform: translateX(100%);
+}
+
+/* Fallback backdrop tint if browser lacks dialog::backdrop (non-modal open) */
+@supports not selector(dialog::backdrop) {
+  .hl-mobile-drawer.is-open {
+    background-color: rgba(15, 36, 32, 0.48);
+  }
+}
+
+/* Zone A: Drawer Header */
+.hl-mobile-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 72px;
+  padding: env(safe-area-inset-top, 0px) 16px 0 20px;
+  background-color: var(--hl-md-white);
+  border-bottom: 1px solid var(--hl-md-border);
+}
+
+.hl-mobile-drawer__logo {
+  display: inline-flex;
+  align-items: center;
+  height: 72px;
+  padding: 6px 0;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.hl-mobile-drawer__logo img {
+  height: 48px;
+  max-height: 50px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.hl-mobile-drawer__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--hl-md-forest);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.hl-mobile-drawer__close:hover {
+  background-color: var(--hl-md-bg-tech);
+  color: var(--hl-md-green);
+}
+
+.hl-mobile-drawer__close:focus-visible,
+.hl-mobile-drawer__logo:focus-visible,
+.hl-md-row:focus-visible,
+.hl-md-sublink:focus-visible,
+.hl-md-subfooter-link:focus-visible,
+.hl-md-contact-link:focus-visible,
+.hl-mobile-drawer__cta:focus-visible {
+  outline: 2px solid var(--hl-md-green);
+  outline-offset: -2px;
+}
+
+.hl-md-close-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+/* Zone B: Scrollable Navigation Body */
+.hl-mobile-drawer__body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background-color: var(--hl-md-white);
+}
+
+.hl-md-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hl-md-item {
+  border-bottom: 1px solid var(--hl-md-border);
+}
+
+.hl-md-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 20px;
+  border: 0;
+  background-color: transparent;
+  color: var(--hl-md-forest);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.hl-md-row:hover,
+.hl-md-acc-trigger.is-open {
+  background-color: var(--hl-md-bg-tech);
+  color: var(--hl-md-green);
+}
+
+.hl-md-row-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hl-md-row-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--hl-md-green);
+  flex-shrink: 0;
+}
+
+.hl-md-row-label {
+  min-width: 0;
+}
+
+.hl-md-chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--hl-md-muted);
+  flex-shrink: 0;
+  transition: transform 200ms ease, color 180ms ease;
+}
+
+.hl-md-acc-trigger.is-open .hl-md-chevron {
+  color: var(--hl-md-green);
+  transform: rotate(180deg);
+}
+
+/* Accordion panel using CSS Grid 0fr -> 1fr (no fixed max-height clipping) */
+.hl-md-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  background-color: var(--hl-md-bg-tech);
+  transition: grid-template-rows 200ms ease;
+}
+
+.hl-md-panel[hidden] {
+  display: none;
+}
+
+.hl-md-panel.is-expanded {
+  grid-template-rows: 1fr;
+}
+
+.hl-md-panel-inner {
+  overflow: hidden;
+  border-top: 1px solid var(--hl-md-border);
+}
+
+.hl-md-sublist {
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+}
+
+.hl-md-sublink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 20px 10px 32px;
+  color: var(--hl-md-graphite);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.hl-md-sublink:hover {
+  background-color: #E5EFEA;
+  color: var(--hl-md-green);
+}
+
+.hl-md-sublink--service {
+  padding-right: 20px;
+}
+
+.hl-md-subicon {
+  width: 18px;
+  height: 18px;
+  color: var(--hl-md-green);
+  flex-shrink: 0;
+}
+
+.hl-md-subicon--service {
+  width: 20px;
+  height: 20px;
+}
+
+.hl-md-sublabel {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hl-md-subarrow {
+  width: 14px;
+  height: 14px;
+  color: var(--hl-md-green-2);
+  flex-shrink: 0;
+}
+
+.hl-md-tool-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--hl-md-green-2);
+  margin-right: 6px;
+}
+
+.hl-md-subfooter {
+  padding: 4px 20px 14px 32px;
+  border-top: 1px solid var(--hl-md-border);
+}
+
+.hl-md-subfooter-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding-top: 6px;
+  color: var(--hl-md-green);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hl-md-subfooter-link:hover {
+  color: var(--hl-md-forest);
+}
+
+.hl-md-subfooter-arrow {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Contact Information Block */
+.hl-md-contact {
+  padding: 20px 20px 24px;
+  background-color: var(--hl-md-bg-tech);
+  border-top: 1px solid var(--hl-md-border);
+}
+
+.hl-md-contact-heading {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hl-md-muted);
+}
+
+.hl-md-contact-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hl-md-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--hl-md-graphite);
+  text-decoration: none;
+  min-height: 32px;
+}
+
+.hl-md-contact-link:hover {
+  color: var(--hl-md-green);
+}
+
+.hl-md-contact-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--hl-md-green);
+  flex-shrink: 0;
+}
+
+/* Zone C: Fixed Bottom RFQ CTA */
+.hl-mobile-drawer__footer {
+  padding: 16px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+  background-color: var(--hl-md-white);
+  border-top: 1px solid var(--hl-md-border);
+}
+
+.hl-mobile-drawer__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 52px;
+  padding: 0 20px;
+  border-radius: 6px;
+  background-color: var(--hl-md-red);
+  color: var(--hl-md-white);
+  font-size: 15.5px;
+  font-weight: 650;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+
+.hl-mobile-drawer__cta:hover {
+  background-color: var(--hl-md-red-hover);
+  color: var(--hl-md-white);
+}
+
+.hl-md-cta-arrow {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Narrow mobile (<= 359px): full viewport drawer width */
+@media (max-width: 359px) {
+  .hl-mobile-drawer__surface {
+    width: 100vw;
+  }
+
+  .hl-mobile-drawer__header {
+    padding-left: 16px;
+    padding-right: 12px;
+  }
+
+  .hl-md-row {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .hl-md-sublink {
+    padding-left: 26px;
+  }
+
+  .hl-md-contact {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .hl-mobile-drawer__footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* Strictly hide drawer on desktop (>= 1200px) */
+@media (min-width: 1200px) {
+  .hl-mobile-drawer {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hl-mobile-drawer::backdrop,
+  .hl-mobile-drawer__surface,
+  .hl-mobile-drawer__close,
+  .hl-md-row,
+  .hl-md-chevron,
+  .hl-md-panel,
+  .hl-md-sublink,
+  .hl-mobile-drawer__cta {
+    transition: none !important;
+  }
+}

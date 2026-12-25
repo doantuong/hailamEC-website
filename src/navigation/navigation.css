@@ -1,0 +1,973 @@
+/* =========================================================================
+   HAILAM E&C — PHASE 12I.2, 12I.3 & 12I.4.1
+   Strictly scoped Header, Mega Menu & Compact Mobile Top Bar CSS.
+   Namespaces: .hl-topbar, .hl-site-header, .hl-nav-*, .hl-mega-*, .hl-dropdown-*, .hl-language-*
+   No global element selectors; preserves desktop header (>= 1200px) and mobile nav drawer JS.
+   ========================================================================= */
+
+.hl-site-header {
+  --hl-hd-forest: #0F2420;
+  --hl-hd-green: #124E40;
+  --hl-hd-green-2: #2F7D62;
+  --hl-hd-mint: #64D8BA;
+  --hl-hd-bg-tech: #F1F6F4;
+  --hl-hd-graphite: #202B29;
+  --hl-hd-white: #FFFFFF;
+  --hl-hd-red: #C81010;
+  --hl-hd-red-hover: #A90D0D;
+  --hl-hd-border: #DCE6E2;
+  --hl-hd-muted: #52635F;
+
+  background-color: var(--hl-hd-white);
+  border-bottom: 1px solid var(--hl-hd-border);
+  box-shadow: none;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.hl-site-header.is-scrolled {
+  border-bottom-color: #CBD9D3;
+  box-shadow: 0 4px 16px rgba(15, 36, 32, 0.06);
+}
+
+/* Prevent sticky 80px header from obscuring in-page anchor targets */
+#hero,
+#about,
+#why-us,
+#process,
+#profile,
+#projects,
+#services,
+#technical,
+#contact {
+  scroll-margin-top: 88px;
+}
+
+/* Default (mobile < 1200px): keep desktop nav hidden; show compact mobile CTA label */
+.hl-nav-desktop,
+.hl-nav-cta-label-desktop {
+  display: none;
+}
+
+.hl-nav-cta-label-mobile {
+  display: inline;
+}
+
+/* Keep language switcher crisp on both mobile and desktop */
+.hl-site-header .hl-language-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--hl-hd-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hl-site-header .hl-language-switcher a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 44px;
+  color: var(--hl-hd-muted);
+  text-decoration: none;
+  padding: 0 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.hl-site-header .hl-language-switcher a:hover {
+  color: var(--hl-hd-green);
+}
+
+.hl-site-header .hl-language-switcher a.active {
+  color: var(--hl-hd-green);
+  font-weight: 700;
+  border-bottom-color: var(--hl-hd-green);
+  box-shadow: none;
+}
+
+.hl-site-header .hl-language-switcher span {
+  color: #B4C4BE;
+  opacity: 1;
+  font-weight: 400;
+}
+
+/* =========================================================================
+   Desktop Header & Mega Menu (>= 1200px)
+   ========================================================================= */
+@media (min-width: 1200px) {
+  .hl-site-header {
+    height: 80px;
+  }
+
+  .hl-site-header .hl-language-switcher a {
+    min-width: auto;
+    min-height: 28px;
+    padding: 4px 2px;
+  }
+
+  .hl-site-header .hl-nav-inner {
+    position: relative;
+    width: 100%;
+    max-width: var(--container-width, 1200px);
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .hl-site-header .hl-nav-logo {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    padding: 0;
+    flex-shrink: 0;
+    text-decoration: none;
+  }
+
+  .hl-site-header .hl-nav-logo img {
+    height: 56px;
+    max-height: 60px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* Primary desktop nav */
+  .hl-nav-desktop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 100%;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .hl-nav-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+  }
+
+  /* Center the Services Mega Menu relative to the Header container */
+  .hl-nav-item--mega {
+    position: static;
+  }
+
+  .hl-nav-trigger,
+  .hl-nav-direct-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 100%;
+    padding: 0 12px;
+    border: 0;
+    background: transparent;
+    color: var(--hl-hd-graphite);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-transform: none;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 180ms ease;
+  }
+
+  .hl-nav-trigger::after,
+  .hl-nav-direct-link::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--hl-hd-green);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 200ms ease;
+  }
+
+  .hl-nav-trigger:hover,
+  .hl-nav-direct-link:hover,
+  .hl-nav-item.is-open > .hl-nav-trigger,
+  .hl-nav-direct-link.is-active {
+    color: var(--hl-hd-green);
+  }
+
+  .hl-nav-trigger:hover::after,
+  .hl-nav-direct-link:hover::after,
+  .hl-nav-item.is-open > .hl-nav-trigger::after,
+  .hl-nav-direct-link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .hl-nav-trigger:focus-visible,
+  .hl-nav-direct-link:focus-visible,
+  .hl-nav-cta:focus-visible,
+  .hl-dropdown-link:focus-visible,
+  .hl-mega-service:focus-visible,
+  .hl-mega-footer-link:focus-visible,
+  .hl-site-header .hl-language-switcher a:focus-visible,
+  .hl-site-header .hl-nav-logo:focus-visible {
+    outline: 2px solid var(--hl-hd-green);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .hl-nav-chevron {
+    width: 13px;
+    height: 13px;
+    color: var(--hl-hd-muted);
+    flex-shrink: 0;
+    transition: transform 200ms ease, color 180ms ease;
+  }
+
+  .hl-nav-item.is-open > .hl-nav-trigger .hl-nav-chevron,
+  .hl-nav-trigger:hover .hl-nav-chevron {
+    color: var(--hl-hd-green);
+  }
+
+  .hl-nav-item.is-open > .hl-nav-trigger .hl-nav-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Right cluster: Language Switcher + Primary RFQ CTA */
+  .hl-site-header .hl-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 100%;
+    flex-shrink: 0;
+  }
+
+  .hl-nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 46px;
+    padding: 0 22px;
+    border-radius: 6px;
+    background-color: var(--hl-hd-red);
+    border: 1px solid var(--hl-hd-red);
+    color: var(--hl-hd-white);
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1;
+    text-transform: none;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .hl-nav-cta:hover {
+    background-color: var(--hl-hd-red-hover);
+    border-color: var(--hl-hd-red-hover);
+    color: var(--hl-hd-white);
+  }
+
+  .hl-nav-cta-arrow {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    transition: transform 180ms ease;
+  }
+
+  .hl-nav-cta:hover .hl-nav-cta-arrow {
+    transform: translateX(3px);
+  }
+
+  .hl-nav-cta-label-desktop {
+    display: inline;
+  }
+
+  .hl-nav-cta-label-mobile {
+    display: none;
+  }
+
+  /* Hide existing mobile toggle & mobile drawer strictly on desktop */
+  .hl-site-header .mobile-menu-toggle,
+  .hl-site-header #primary-navigation {
+    display: none;
+  }
+
+  /* =======================================================================
+     Dropdown & Mega Menu Panels
+     ======================================================================= */
+  .hl-dropdown-panel,
+  .hl-mega-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1020;
+    background-color: var(--hl-hd-white);
+    border: 1px solid var(--hl-hd-border);
+    border-radius: 8px;
+    box-shadow: 0 14px 36px rgba(15, 36, 32, 0.11), 0 2px 6px rgba(15, 36, 32, 0.04);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(6px);
+    transition: opacity 190ms ease, transform 190ms ease, visibility 190ms step-end;
+  }
+
+  /* Invisible hover bridge so moving from trigger to panel never flickers */
+  .hl-dropdown-panel::before,
+  .hl-mega-panel::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -12px;
+    height: 12px;
+  }
+
+  .hl-dropdown-panel[hidden],
+  .hl-mega-panel[hidden] {
+    display: none;
+  }
+
+  .hl-dropdown-panel.is-open,
+  .hl-mega-panel.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition: opacity 190ms ease, transform 190ms ease, visibility 0ms step-start;
+  }
+
+  /* Compact About dropdown */
+  .hl-dropdown-panel--about {
+    width: 296px;
+    padding: 8px;
+  }
+
+  /* Knowledge dropdown */
+  .hl-dropdown-panel--knowledge {
+    width: 360px;
+    padding: 8px;
+  }
+
+  /* Tools dropdown */
+  .hl-dropdown-panel--tools {
+    width: 410px;
+    padding: 8px;
+    left: auto;
+    right: 0;
+  }
+
+  .hl-dropdown-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .hl-dropdown-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--hl-hd-graphite);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .hl-dropdown-link:hover {
+    background-color: var(--hl-hd-bg-tech);
+    color: var(--hl-hd-green);
+  }
+
+  .hl-dropdown-icon {
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    color: var(--hl-hd-green);
+    flex-shrink: 0;
+  }
+
+  .hl-dropdown-link-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .hl-dropdown-link-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--hl-hd-graphite);
+  }
+
+  .hl-dropdown-link:hover .hl-dropdown-link-title {
+    color: var(--hl-hd-green);
+  }
+
+  .hl-dropdown-link-desc {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--hl-hd-muted);
+  }
+
+  .hl-dropdown-tool-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--hl-hd-green-2);
+    margin-right: 6px;
+  }
+
+  .hl-dropdown-footer {
+    margin-top: 6px;
+    padding: 10px 12px 6px;
+    border-top: 1px solid var(--hl-hd-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Services Mega Menu (centered under Header container) */
+  .hl-mega-panel {
+    left: 50%;
+    width: min(1120px, calc(100vw - 32px));
+    overflow: hidden;
+    transform: translateX(-50%) translateY(6px);
+  }
+
+  .hl-mega-panel.is-open {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .hl-mega-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    padding: 24px 28px 20px;
+  }
+
+  .hl-mega-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .hl-mega-col-title {
+    margin: 0 0 6px;
+    padding: 0 10px 8px;
+    border-bottom: 1px solid var(--hl-hd-border);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--hl-hd-muted);
+    line-height: 1.3;
+  }
+
+  .hl-mega-service {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--hl-hd-graphite);
+    transition: background-color 180ms ease;
+  }
+
+  .hl-mega-service:hover {
+    background-color: var(--hl-hd-bg-tech);
+  }
+
+  .hl-mega-service-icon {
+    width: 26px;
+    height: 26px;
+    color: var(--hl-hd-green);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .hl-mega-service-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .hl-mega-service-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 15.5px;
+    font-weight: 650;
+    line-height: 1.3;
+    color: var(--hl-hd-graphite);
+    transition: color 180ms ease;
+  }
+
+  .hl-mega-service:hover .hl-mega-service-title {
+    color: var(--hl-hd-green);
+  }
+
+  .hl-mega-service-arrow {
+    width: 14px;
+    height: 14px;
+    color: var(--hl-hd-green);
+    flex-shrink: 0;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+
+  .hl-mega-service:hover .hl-mega-service-arrow,
+  .hl-mega-service:focus-visible .hl-mega-service-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .hl-mega-service-desc {
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.48;
+    color: var(--hl-hd-muted);
+  }
+
+  .hl-mega-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 28px;
+    background-color: var(--hl-hd-bg-tech);
+    border-top: 1px solid var(--hl-hd-border);
+  }
+
+  .hl-mega-footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--hl-hd-green);
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .hl-mega-footer-link:hover {
+    color: var(--hl-hd-forest);
+  }
+
+  .hl-mega-footer-link svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 180ms ease;
+  }
+
+  .hl-mega-footer-link:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+@media (min-width: 1400px) {
+  .hl-nav-trigger,
+  .hl-nav-direct-link {
+    padding: 0 15px;
+    font-size: 15.5px;
+  }
+
+  .hl-nav-trigger::after,
+  .hl-nav-direct-link::after {
+    left: 15px;
+    right: 15px;
+  }
+
+  .hl-nav-cta {
+    padding: 0 24px;
+    font-size: 15px;
+  }
+}
+
+/* =========================================================================
+   Compact Mobile Top Bar & Premium Mobile Header (< 1200px) — Phase 12I.4.1
+   Desktop (>= 1200px) Top Bar & Header remain untouched.
+   ========================================================================= */
+@media (max-width: 1199px) {
+  .hl-topbar {
+    background-color: #0F2420;
+    color: #FFFFFF;
+    padding: 0;
+    height: 36px;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(100, 216, 186, 0.14);
+  }
+
+  .hl-topbar .container.hl-topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    padding: 0 16px;
+  }
+
+  .hl-topbar .hl-topbar-inner .hl-topbar-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hl-topbar .contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 0;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1;
+    color: #FFFFFF;
+    text-decoration: none;
+    white-space: nowrap;
+    min-height: 28px;
+  }
+
+  /* Higher specificity + later source order ensures social, hours, and separators stay hidden < 1200px */
+  .hl-topbar .contact-item.hl-topbar-social,
+  .hl-topbar .contact-item.hl-topbar-hours,
+  .hl-topbar .hl-topbar-inner .top-bar-sep {
+    display: none;
+  }
+
+  .hl-topbar .hl-topbar-email {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .hl-topbar .hl-topbar-email-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hl-topbar a[href^="tel:"].hl-topbar-phone {
+    padding: 0;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    color: #FFFFFF;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .hl-topbar .contact-icon,
+  .hl-topbar a[href^="tel:"].hl-topbar-phone .contact-icon {
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    padding: 0;
+    background-color: transparent;
+    border-radius: 0;
+    color: #64D8BA;
+    stroke: currentColor;
+    flex-shrink: 0;
+  }
+
+  .hl-topbar .hl-topbar-email:hover,
+  .hl-topbar a[href^="tel:"].hl-topbar-phone:hover {
+    color: #64D8BA;
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  .hl-topbar .hl-topbar-email:focus-visible,
+  .hl-topbar a[href^="tel:"].hl-topbar-phone:focus-visible {
+    outline: 2px solid #64D8BA;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Premium Mobile Header */
+  .hl-site-header {
+    background-color: var(--hl-hd-white);
+    height: 68px;
+    min-height: 68px;
+    position: sticky;
+    top: 0;
+    border-bottom: 1px solid var(--hl-hd-border);
+    box-shadow: 0 2px 10px rgba(15, 36, 32, 0.05);
+  }
+
+  .hl-site-header .hl-nav-inner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .hl-site-header .hl-nav-logo {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+    text-decoration: none;
+  }
+
+  .hl-site-header .hl-nav-logo img {
+    height: 52px;
+    max-height: 52px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .hl-site-header .hl-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+    flex-shrink: 0;
+  }
+
+  .hl-site-header .hl-language-switcher {
+    font-size: 13.5px;
+    gap: 6px;
+    min-height: 44px;
+  }
+
+  .hl-site-header .hl-language-switcher a {
+    min-width: 28px;
+    min-height: 44px;
+    padding: 0 3px;
+    color: var(--hl-hd-muted);
+    border-bottom: 2px solid transparent;
+  }
+
+  .hl-site-header .hl-language-switcher a.active {
+    color: var(--hl-hd-green);
+    font-weight: 700;
+    border-bottom-color: var(--hl-hd-green);
+  }
+
+  .hl-site-header .hl-nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 6px;
+    background-color: var(--hl-hd-red);
+    border: 1px solid var(--hl-hd-red);
+    color: var(--hl-hd-white);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .hl-site-header .hl-nav-cta:hover {
+    background-color: var(--hl-hd-red-hover);
+    border-color: var(--hl-hd-red-hover);
+    color: var(--hl-hd-white);
+  }
+
+  .hl-site-header .hl-nav-cta:focus-visible,
+  .hl-site-header .hl-language-switcher a:focus-visible,
+  .hl-site-header .hl-nav-logo:focus-visible {
+    outline: 2px solid var(--hl-hd-green);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .hl-site-header .hl-nav-cta-arrow {
+    display: none;
+  }
+
+  .hl-site-header .mobile-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background-color: transparent;
+    border: 0;
+    border-radius: 6px;
+    color: var(--hl-hd-forest);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .hl-site-header .mobile-menu-toggle svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.9;
+  }
+
+  .hl-site-header .mobile-menu-toggle:hover {
+    background-color: var(--hl-hd-bg-tech);
+    color: var(--hl-hd-green);
+  }
+
+  .hl-site-header .mobile-menu-toggle:focus-visible {
+    outline: 2px solid var(--hl-hd-green);
+    outline-offset: 2px;
+  }
+}
+
+/* Mobile (390px–767px) */
+@media (max-width: 767px) {
+  .hl-topbar {
+    height: 34px;
+    min-height: 34px;
+  }
+
+  .hl-topbar .container.hl-topbar-inner {
+    padding: 0 12px;
+    gap: 8px !important;
+  }
+
+  .hl-topbar .hl-topbar-inner .hl-topbar-links {
+    gap: 8px !important;
+  }
+
+  .hl-topbar .contact-item {
+    font-size: 12px;
+  }
+
+  .hl-site-header {
+    height: 64px;
+    min-height: 64px;
+  }
+
+  .hl-site-header .hl-nav-inner {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .hl-site-header .hl-nav-logo img {
+    height: 46px;
+    max-height: 46px;
+  }
+
+  .hl-site-header .hl-nav-actions {
+    gap: 8px;
+  }
+
+  .hl-site-header .hl-language-switcher {
+    font-size: 13px;
+    gap: 4px;
+  }
+
+  .hl-site-header .hl-language-switcher a {
+    min-width: 24px;
+    padding: 0 2px;
+  }
+
+  .hl-site-header .hl-nav-cta {
+    height: 40px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}
+
+/* Small mobile (360px–389px): hide CTA cleanly to keep Logo | VI / EN | Hamburger spacious */
+@media (max-width: 389px) {
+  .hl-site-header .hl-nav-inner {
+    padding: 0 12px;
+    gap: 6px;
+  }
+
+  .hl-site-header .hl-nav-logo img {
+    height: 44px;
+    max-height: 44px;
+  }
+
+  .hl-site-header .hl-nav-actions {
+    gap: 6px;
+  }
+
+  .hl-site-header .hl-nav-cta {
+    display: none;
+  }
+}
+
+/* Narrow mobile (320px–359px): collapse email text to accessible icon, keep hotline full */
+@media (max-width: 359px) {
+  .hl-topbar .hl-topbar-email-text {
+    display: none;
+  }
+
+  .hl-topbar .hl-topbar-email {
+    min-width: 28px;
+    min-height: 28px;
+    justify-content: center;
+  }
+
+  .hl-site-header .hl-nav-logo img {
+    height: 42px;
+    max-height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hl-site-header,
+  .hl-site-header .mobile-menu-toggle,
+  .hl-nav-trigger,
+  .hl-nav-trigger::after,
+  .hl-nav-direct-link,
+  .hl-nav-direct-link::after,
+  .hl-nav-chevron,
+  .hl-nav-cta,
+  .hl-nav-cta-arrow,
+  .hl-dropdown-panel,
+  .hl-mega-panel,
+  .hl-dropdown-link,
+  .hl-mega-service,
+  .hl-mega-service-arrow,
+  .hl-mega-footer-link svg {
+    transition: none !important;
+  }
+}
