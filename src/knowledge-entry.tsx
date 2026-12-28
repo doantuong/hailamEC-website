@@ -6,8 +6,8 @@ import KnowledgeHub from './components/KnowledgeHub';
 import { getVisibleArticles } from './knowledge/articles';
 import { getCategoryById } from './knowledge/categories';
 import type { Lang } from './knowledge/types';
+import { initSiteHeader } from './navigation/site-header-controller';
 import { initAnalytics } from './utils/analytics';
-import './knowledge.css';
 
 const ConsentBanner = lazy(() => import('./components/ConsentBanner'));
 const FloatingContact = lazy(() => import('../components/FloatingContact'));
@@ -61,11 +61,21 @@ function initFloatingContact(lang: Lang) {
 function bootKnowledgePage() {
   initAnalytics();
   const lang = getLang();
+  const siteHeader = initSiteHeader({
+    lang,
+    baseUrl: '/',
+    allowProjectRoutes: false,
+  });
 
   const hubRoot = document.getElementById('react-knowledge-root');
   if (hubRoot && !hubRoot.hasAttribute('data-mounted')) {
     hubRoot.setAttribute('data-mounted', 'true');
-    createRoot(hubRoot).render(<KnowledgeHub lang={lang} />);
+    createRoot(hubRoot).render(
+      <KnowledgeHub
+        lang={lang}
+        onUrlChange={() => siteHeader?.syncLanguageLinks()}
+      />
+    );
   }
 
   const videoRoot = document.getElementById('react-video-player-root');

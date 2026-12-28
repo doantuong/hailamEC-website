@@ -544,6 +544,90 @@ async function main() {
     );
   });
 
+  await run('collectVisibleAboutProtectedRects protects pillar titles, descriptions, CTA links, and future pillar CTAs using line-box rects (Phase 12J.2-R1)', async () => {
+    const mod = await import('./floating-contact-visibility');
+    const about = new MockEl();
+    const title = new MockEl({ rect: rect(36, 560, 354, 600) });
+    const desc = new MockEl({ rect: rect(36, 610, 354, 730) });
+    // Simulate wrapped text lines where the final line ends left of the toggle button
+    (desc as unknown as { getClientRects: () => RectLike[] }).getClientRects = () => [
+      rect(36, 610, 354, 640),
+      rect(36, 644, 354, 674),
+      rect(36, 678, 220, 708), // shorter last line
+    ];
+    const ctaLink = new MockEl({ rect: rect(40, 740, 310, 764) });
+    const futurePillarCta = new MockEl({ rect: rect(36, 770, 210, 814) });
+    const hiddenEl = new MockEl({
+      rect: rect(320, 690, 380, 740),
+      attrs: { 'aria-hidden': 'true' },
+    });
+
+    about.queryMap.set('.hl-about-pillar-title', [title]);
+    about.queryMap.set('.hl-about-pillar-description', [desc]);
+    about.queryMap.set('.about-cta-box a', [ctaLink, hiddenEl]);
+    about.queryMap.set('.hl-about-pillar-cta', [futurePillarCta]);
+
+    await withMockBrowser(null, () => {
+      const rects = mod.collectVisibleAboutProtectedRects(about as unknown as Element);
+      // 1 title + 3 description lines + 1 visible ctaLink + 1 futurePillarCta (hiddenEl skipped)
+      assert.equal(rects.length, 6);
+      assert.equal(mod.ABOUT_PROTECTED_SELECTORS.includes('.hl-about-pillar-title'), true);
+      assert.equal(mod.ABOUT_PROTECTED_SELECTORS.includes('.hl-about-pillar-description'), true);
+      assert.equal(mod.ABOUT_PROTECTED_SELECTORS.includes('.about-cta-box a'), true);
+      assert.equal(mod.ABOUT_PROTECTED_SELECTORS.includes('.hl-about-pillar-cta'), true);
+
+      // Mobile toggle at 390x760: bottom 16, right 16, size 48x48 -> (326, 696, 374, 744)
+      const toggle = rect(326, 696, 374, 744);
+      // Overlaps line 2 when scrolled near (644..674), does NOT overlap shorter line 3 (right=220)
+      assert.equal(mod.rectsOverlapWithMargin(toggle, rects[3], 12), false);
+      // Overlaps .about-cta-box a (right=310, gap to 326 = 16 > 12 => false; when top overlaps y=740 and right=320 => true)
+      assert.equal(mod.rectsOverlapWithMargin(toggle, rect(40, 700, 320, 728), 12), true);
+    });
+  });
+
+  await run('initFloatingContactVisibility protects English About Pillar 01 description on mobile without hiding across empty spacing (Phase 12J.2-R1)', async () => {
+    const toggle = new MockEl({ rect: rect(326, 696, 374, 744) }); // 390x760 mobile bottom-right
+    const hero = new MockEl();
+    const about = new MockEl();
+    const pillar1Desc = new MockEl({ rect: rect(36, 660, 354, 740) }); // overlaps toggle!
+    about.queryMap.set('.hl-about-pillar-description', [pillar1Desc]);
+
+    await withMockBrowser(hero, (ctx) => {
+      const origQuery = ctx.doc.querySelector;
+      ctx.doc.querySelector = (sel: string) => {
+        if (sel === '#about.hl-about') return about;
+        return origQuery.call(ctx.doc, sel);
+      };
+
+      const ctrl = initFloatingContactVisibility(toggle as unknown as HTMLElement);
+      assert.ok(ctrl);
+      // Overlapping Pillar 01 description => hidden & inert
+      assert.equal(ctrl.getState().hiddenForHeroCollision, true);
+      assert.equal(ctrl.getState().visuallyHidden, true);
+      assert.equal(ctrl.getState().inert, true);
+
+      // Scrolled to empty spacing above Pillar 02 (no element near toggle) => visible again!
+      pillar1Desc.boundingRect = rect(36, 120, 354, 210);
+      ctx.win.dispatch('scroll');
+      ctx.win.flushRaf();
+      assert.equal(ctrl.getState().hiddenForHeroCollision, false);
+      assert.equal(ctrl.getState().visuallyHidden, false);
+
+      // Opening Mobile Drawer still takes priority
+      ctx.doc.documentElement.classList.add(MOBILE_DRAWER_OPEN_CLASS);
+      ctx.moRecords[1].trigger();
+      ctx.win.flushRaf();
+      assert.equal(ctrl.getState().hiddenForDrawer, true);
+
+      // Destroy disconnects all observers including aboutMo
+      ctrl.destroy();
+      assert.ok(ctx.ioRecords.every((r) => r.disconnected));
+      assert.ok(ctx.roRecords.every((r) => r.disconnected));
+      assert.ok(ctx.moRecords.every((r) => r.disconnected));
+      assert.equal(ctx.moRecords.length, 3, 'Expected heroMo, htmlMo, and aboutMo');
+    });
+  });
+
   console.log(`\nALL ${passed} FLOATING CONTACT VISIBILITY TESTS PASSED`);
 }
 

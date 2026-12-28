@@ -195,7 +195,7 @@ for (const cap of ENGINEERING_CAPABILITIES) {
 for (const viFile of ['index.html', 'vi/index.html']) {
   const html = fs.readFileSync(path.join(process.cwd(), viFile), 'utf8');
   assert.ok(html.includes('<a href="#projects" class="nav-link">Hồ sơ kỹ thuật</a>'), `${viFile}: nav label mismatch`);
-  assert.ok(html.includes('<a href="#projects">Xem năng lực triển khai và hồ sơ kỹ thuật</a>'), `${viFile}: about link mismatch`);
+  assert.ok(!html.includes('about-cta-box'), `${viFile}: legacy .about-cta-box removed in Phase 12J.3`);
   assert.ok(html.includes('<li><a href="#projects">Hồ sơ kỹ thuật</a></li>'), `${viFile}: footer link mismatch`);
   assert.ok(!html.includes('Dự án tiêu biểu'), `${viFile}: outdated footer label remains`);
   assert.ok(html.includes('id="projects"') && html.includes('id="react-projects-root"') && html.includes('id="react-faq-root"'));
@@ -204,10 +204,7 @@ for (const viFile of ['index.html', 'vi/index.html']) {
 {
   const enPage = fs.readFileSync(path.join(process.cwd(), 'en/index.html'), 'utf8');
   assert.ok(enPage.includes('<a href="#projects" class="nav-link">Deliverables</a>'), 'en/index.html: nav label mismatch');
-  assert.ok(
-    enPage.includes('<a href="#projects">Explore our engineering capabilities and deliverables</a>'),
-    'en/index.html: about link mismatch'
-  );
+  assert.ok(!enPage.includes('about-cta-box'), 'en/index.html: legacy .about-cta-box removed in Phase 12J.3');
   assert.ok(enPage.includes('<li><a href="#projects">Engineering Deliverables</a></li>'), 'en/index.html: footer link mismatch');
   assert.ok(!enPage.includes('Featured Projects'), 'en/index.html: outdated footer label remains');
   assert.ok(enPage.includes('id="projects"') && enPage.includes('id="react-projects-root"') && enPage.includes('id="react-faq-root"'));

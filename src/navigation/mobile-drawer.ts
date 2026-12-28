@@ -402,6 +402,7 @@ export function buildMobileDrawerInnerHtml(
 export interface InitMobileDrawerOptions {
   baseUrl?: string;
   lang?: NavigationLanguage;
+  onAnchorNavigate?: (href: string) => void;
 }
 
 export function initMobileDrawer(
@@ -732,6 +733,7 @@ export function initMobileDrawer(
       } catch {
         // Ignore history restrictions
       }
+      options.onAnchorNavigate?.(href);
       if (typeof target.scrollIntoView === 'function') {
         target.scrollIntoView({ behavior: 'auto', block: 'start' });
       }

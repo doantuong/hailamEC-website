@@ -136,13 +136,13 @@ export const NAVIGATION_PRIMARY_ITEMS: readonly NavigationTopItem[] = [
 export const NAVIGATION_ABOUT_ITEMS: readonly NavigationLink[] = [
   {
     id: 'about-company',
-    label: { vi: 'Về Hải Lam E&C', en: 'About HAILAM E&C' },
+    label: { vi: 'Về Hải Lam E&C', en: 'About Hải Lam E&C' },
     href: '#about',
     icon: 'building',
   },
   {
     id: 'about-why-us',
-    label: { vi: 'Vì sao chọn Hải Lam', en: 'Why HAILAM E&C' },
+    label: { vi: 'Vì sao chọn Hải Lam', en: 'Why Hải Lam E&C' },
     href: '#why-us',
     icon: 'shield-check',
   },
@@ -257,12 +257,12 @@ export const NAVIGATION_SERVICE_GROUPS: readonly NavigationGroup[] = [
         slug: 'engineering-outsourcing',
         groupId: 'engineering-services',
         label: {
-          vi: 'Thuê ngoài kỹ thuật',
+          vi: 'Dịch vụ kỹ thuật thuê ngoài',
           en: 'Engineering Outsourcing',
         },
         description: {
-          vi: 'Hồ sơ E&I, I&C, bản vẽ CAD và phối hợp BIM.',
-          en: 'E&I and I&C documentation, CAD and BIM coordination.',
+          vi: 'Hồ sơ E&I, I&C, bản vẽ 2D và hỗ trợ kỹ thuật từ xa.',
+          en: 'E&I and I&C documentation, 2D drawings and remote engineering support.',
         },
         href: '/{lang}/services/engineering-outsourcing/',
         icon: 'drawing',

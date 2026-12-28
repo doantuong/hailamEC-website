@@ -1,0 +1,203 @@
+/* =========================================================================
+   HAILAM E&C — PHASE 12I.6A
+   Standalone Base CSS Layer for Shared Site Header on Subpages.
+   Strictly scoped to `.hl-topbar`, `.hl-site-header`, and `.hl-mobile-drawer`.
+   - Zero bare global element selectors (safe with or without index.css / Tailwind).
+   - Zero `overflow-x: hidden`.
+   - Preserves clean Calculator print sheets via `@media print`.
+   ========================================================================= */
+
+.hl-topbar,
+.hl-site-header,
+.hl-mobile-drawer {
+  --hl-hd-forest: #0F2420;
+  --hl-hd-green: #124E40;
+  --hl-hd-green-2: #2F7D62;
+  --hl-hd-mint: #64D8BA;
+  --hl-hd-turquoise: #55E6C1;
+  --hl-hd-bg-tech: #F1F6F4;
+  --hl-hd-graphite: #202B29;
+  --hl-hd-white: #FFFFFF;
+  --hl-hd-red: #C81010;
+  --hl-hd-red-hover: #A90D0D;
+  --hl-hd-border: #DCE6E2;
+  --hl-hd-muted: #52635F;
+  --hl-hd-topbar-text: #D6E2DF;
+  --hl-hd-container: 1200px;
+  --hl-hd-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  font-family: var(--hl-hd-font-sans);
+  line-height: 1.4;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hl-topbar *,
+.hl-topbar *::before,
+.hl-topbar *::after,
+.hl-site-header *,
+.hl-site-header *::before,
+.hl-site-header *::after,
+.hl-mobile-drawer *,
+.hl-mobile-drawer *::before,
+.hl-mobile-drawer *::after {
+  box-sizing: border-box;
+}
+
+/* Base container inside shared header & top bar (independent of index.css) */
+.hl-topbar .hl-topbar-inner {
+  width: 100%;
+  max-width: var(--hl-hd-container);
+  margin: 0 auto;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hl-topbar .hl-topbar-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.hl-topbar .contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  color: inherit;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.hl-topbar .contact-icon {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  padding: 4px;
+  color: var(--hl-hd-mint);
+  flex-shrink: 0;
+  display: block;
+}
+
+.hl-topbar .contact-icon.social {
+  padding: 3px;
+}
+
+/* Desktop Top Bar (>= 1200px) — reproduces homepage index.css chrome cleanly */
+@media (min-width: 1200px) {
+  .hl-topbar {
+    background-color: var(--hl-hd-forest);
+    color: var(--hl-hd-topbar-text);
+    border-bottom: 1px solid rgba(85, 230, 193, 0.14);
+    padding: 6px 0;
+    font-size: 13px;
+  }
+
+  .hl-topbar .top-bar-sep {
+    opacity: 0.3;
+    color: currentColor;
+    user-select: none;
+  }
+
+  .hl-topbar .hl-topbar-email:hover,
+  .hl-topbar .hl-topbar-social:hover {
+    color: var(--hl-hd-turquoise);
+  }
+
+  .hl-topbar a[href^="tel:"].hl-topbar-phone {
+    padding: 3px 10px 3px 5px;
+    border-radius: 4px;
+    background-color: rgba(200, 16, 16, 0.2);
+    border: 1px solid rgba(255, 107, 107, 0.45);
+    color: var(--hl-hd-white);
+    font-weight: 700;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+
+  .hl-topbar a[href^="tel:"].hl-topbar-phone .contact-icon {
+    background-color: var(--hl-hd-red);
+    color: var(--hl-hd-white);
+    border-radius: 3px;
+  }
+
+  .hl-topbar a[href^="tel:"].hl-topbar-phone:hover {
+    background-color: var(--hl-hd-red);
+    border-color: var(--hl-hd-red);
+    color: var(--hl-hd-white);
+  }
+
+  .hl-topbar a[href^="tel:"].hl-topbar-phone:focus-visible,
+  .hl-topbar .hl-topbar-email:focus-visible,
+  .hl-topbar .hl-topbar-social:focus-visible {
+    outline: 2px solid var(--hl-hd-white);
+    outline-offset: 2px;
+  }
+}
+
+/* Keep legacy mobile nav hidden by default until <noscript> activates it */
+.hl-site-header #primary-navigation {
+  display: none;
+}
+
+/* Active visual state for subpage dropdown triggers (e.g. Services / Knowledge / Tools) */
+@media (min-width: 1200px) {
+  .hl-site-header .hl-nav-trigger.is-active {
+    color: var(--hl-hd-green);
+  }
+
+  .hl-site-header .hl-nav-trigger.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .hl-site-header .hl-nav-trigger.is-active .hl-nav-chevron {
+    color: var(--hl-hd-green);
+  }
+
+  .hl-site-header .hl-dropdown-link[aria-current="page"],
+  .hl-site-header .hl-mega-service[aria-current="page"],
+  .hl-site-header .hl-mega-footer-link[aria-current="page"] {
+    background-color: var(--hl-hd-bg-tech);
+    color: var(--hl-hd-green);
+  }
+
+  .hl-site-header .hl-dropdown-link[aria-current="page"] .hl-dropdown-link-title,
+  .hl-site-header .hl-mega-service[aria-current="page"] .hl-mega-service-title {
+    color: var(--hl-hd-green);
+  }
+}
+
+/* Current page highlight inside Mobile Drawer */
+.hl-mobile-drawer .hl-md-row[aria-current="page"],
+.hl-mobile-drawer .hl-md-sublink[aria-current="page"] {
+  background-color: #E5EFEA;
+  color: var(--hl-hd-green);
+  font-weight: 600;
+}
+
+.hl-mobile-drawer .hl-md-acc-trigger.is-active {
+  color: var(--hl-hd-green);
+}
+
+/* Clean Calculator / documentation print sheets */
+@media print {
+  .hl-topbar,
+  .hl-site-header,
+  .hl-mobile-drawer {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hl-topbar a[href^="tel:"].hl-topbar-phone {
+    transition: none !important;
+  }
+}

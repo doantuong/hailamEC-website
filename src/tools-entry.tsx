@@ -3,8 +3,8 @@ import React, { Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
 import Calculators from './components/Calculators';
 import type { CalculatorSlug } from './engineering/formulas';
+import { initSiteHeader } from './navigation/site-header-controller';
 import { initAnalytics } from './utils/analytics';
-import './tools.css';
 
 const ConsentBanner = lazy(() => import('./components/ConsentBanner'));
 const FloatingContact = lazy(() => import('../components/FloatingContact'));
@@ -58,6 +58,11 @@ function initFloatingContact(lang: 'vi' | 'en') {
 function bootToolsPage() {
   initAnalytics();
   const lang = getLang();
+  const siteHeader = initSiteHeader({
+    lang,
+    baseUrl: '/',
+    allowProjectRoutes: false,
+  });
 
   const calculatorsRoot = document.getElementById('react-calculators-root');
   if (calculatorsRoot && !calculatorsRoot.hasAttribute('data-mounted')) {
@@ -73,6 +78,7 @@ function bootToolsPage() {
         initialTool={rawTool}
         isDedicatedToolPage={isDedicated}
         renderPageChrome={!hasStaticChrome}
+        onActiveToolChange={() => siteHeader?.syncLanguageLinks()}
       />
     );
   }

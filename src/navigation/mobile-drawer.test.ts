@@ -603,23 +603,134 @@ async function main() {
     assert.ok(!/(^|\n)\s*(header|nav|button|dialog|ul|a|svg|\*|html|body)\s*[,{]/m.test(css));
 
     const entry = fs.readFileSync(path.join(ROOT, 'index.tsx'), 'utf8');
-    assert.ok(entry.includes("import './src/navigation/mobile-drawer.css';"));
+    assert.ok(!entry.includes("import './src/hero/hero-slider.css';"), 'index.tsx must not duplicate hero-slider.css import');
+    assert.ok(!entry.includes("import './src/navigation/navigation.css';"), 'index.tsx must not duplicate navigation.css import');
+    assert.ok(!entry.includes("import './src/navigation/mobile-drawer.css';"), 'index.tsx must not duplicate mobile-drawer.css import');
     assert.ok(entry.includes('initMobileDrawer('));
     assert.ok(!entry.includes('function initMobileNavigation()'));
     assert.ok(!entry.includes('initMobileNavigation();'));
 
-    // Host pages preserve byte parity, Hero Slider, language switcher, and noscript fallback
+    // Host pages preserve byte parity, exact stylesheet order in <head>, Hero Slider, language switcher, and noscript fallback
+    const expectedStylesheets = [
+      '/index.css',
+      '/src/hero/hero-slider.css',
+      '/src/navigation/navigation.css',
+      '/src/navigation/mobile-drawer.css',
+    ];
     const rootHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
     const viHtml = fs.readFileSync(path.join(ROOT, 'vi', 'index.html'), 'utf8');
     const enHtml = fs.readFileSync(path.join(ROOT, 'en', 'index.html'), 'utf8');
     assert.equal(rootHtml, viHtml);
     for (const html of [rootHtml, viHtml, enHtml]) {
+      const headEnd = html.indexOf('</head>');
+      assert.ok(headEnd !== -1, 'missing </head>');
+      const head = html.slice(0, headEnd);
+      const hrefs = Array.from(
+        head.matchAll(/<link\s+rel="stylesheet"\s+href="([^"]+)"\s*>/g),
+        (m) => m[1]
+      );
+      assert.deepEqual(hrefs, expectedStylesheets, 'stylesheet links in <head> must match exact Phase 12J.3-R1 order');
       assert.equal((html.match(/data-hl-hero-slide=/g) ?? []).length, 6);
       assert.ok(!html.includes('hl-hero-progress'));
       assert.ok(html.includes('<noscript><style>'));
       assert.equal((html.match(/id="lang-vi"/g) ?? []).length, 1);
       assert.equal((html.match(/id="lang-en"/g) ?? []).length, 1);
     }
+  });
+
+  await run('Phase 12J.3-R2 noscript mobile navigation fallback wraps cleanly inside <noscript> only and keeps 7 fallback links', () => {
+    const rootHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    const viHtml = fs.readFileSync(path.join(ROOT, 'vi', 'index.html'), 'utf8');
+    const enHtml = fs.readFileSync(path.join(ROOT, 'en', 'index.html'), 'utf8');
+    assert.equal(rootHtml, viHtml, 'index.html and vi/index.html must remain byte-for-byte identical');
+
+    const expectedStylesheets = [
+      '/index.css',
+      '/src/hero/hero-slider.css',
+      '/src/navigation/navigation.css',
+      '/src/navigation/mobile-drawer.css',
+    ];
+
+    for (const [label, html] of [
+      ['index.html', rootHtml],
+      ['vi/index.html', viHtml],
+      ['en/index.html', enHtml],
+    ] as const) {
+      // 1. Preserve 4 head stylesheets in exact order
+      const head = html.slice(0, html.indexOf('</head>'));
+      const hrefs = Array.from(
+        head.matchAll(/<link\s+rel="stylesheet"\s+href="([^"]+)"\s*>/g),
+        (m) => m[1]
+      );
+      assert.deepEqual(hrefs, expectedStylesheets, `${label}: <head> stylesheet order changed`);
+
+      // 2. Extract <noscript><style>...</style></noscript> block and confirm new rules exist inside it
+      const noscriptMatches = [...html.matchAll(/<noscript><style>([\s\S]*?)<\/style><\/noscript>/g)];
+      assert.equal(noscriptMatches.length, 1, `${label}: expected exactly 1 <noscript><style> block`);
+      const nsCss = noscriptMatches[0][1];
+      assert.ok(nsCss.includes('@media (max-width: 1199px)'), `${label}: noscript must scope rules to max-width: 1199px`);
+      assert.match(
+        nsCss,
+        /\.hl-site-header\s+\.header-controls\.hl-nav-actions\s*\{\s*display:\s*contents\s*!important\s*;?\s*\}/,
+        `${label}: noscript missing display:contents unwrap rule for .header-controls.hl-nav-actions`
+      );
+      const navRuleMatch = nsCss.match(/\.hl-site-header\s+#primary-navigation\.main-nav\s*\{([^}]*)\}/);
+      assert.ok(navRuleMatch, `${label}: noscript missing #primary-navigation.main-nav wrap rule`);
+      const navRule = navRuleMatch[1];
+      for (const decl of [
+        'flex:0 0 100%',
+        'flex-wrap:wrap!important',
+        'justify-content:flex-start',
+        'max-height:none',
+        'visibility:visible',
+        'opacity:1',
+        'pointer-events:auto',
+        'transform:none',
+      ]) {
+        assert.ok(
+          navRule.replace(/\s+/g, '').includes(decl.replace(/\s+/g, '')),
+          `${label}: noscript #primary-navigation.main-nav missing ${decl}`
+        );
+      }
+      assert.doesNotMatch(nsCss, /overflow-x\s*:\s*(?:hidden|clip)/i, `${label}: noscript must not mask overflow`);
+
+      // 3. Ensure new rules do NOT appear outside <noscript> in the HTML document
+      const withoutNoscript = html.replace(/<noscript><style>[\s\S]*?<\/style><\/noscript>/g, '');
+      assert.ok(
+        !withoutNoscript.includes('.hl-site-header .header-controls.hl-nav-actions'),
+        `${label}: noscript unwrap rule leaked outside <noscript>`
+      );
+      assert.ok(
+        !withoutNoscript.includes('.hl-site-header #primary-navigation.main-nav'),
+        `${label}: noscript nav wrap rule leaked outside <noscript>`
+      );
+
+      // 4. Confirm all 7 fallback navigation links remain inside #primary-navigation
+      const navMatch = html.match(/<nav id="primary-navigation"[^>]*>([\s\S]*?)<\/nav>/);
+      assert.ok(navMatch, `${label}: missing #primary-navigation`);
+      const links = [...navMatch[1].matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1]);
+      assert.equal(links.length, 7, `${label}: expected exactly 7 fallback navigation links`);
+    }
+
+    // 5. Ensure new noscript-only rules never leak into active CSS files or override Hero R2
+    for (const relCss of ['index.css', 'src/navigation/navigation.css', 'src/navigation/mobile-drawer.css']) {
+      const activeCss = fs.readFileSync(path.join(ROOT, relCss), 'utf8');
+      assert.ok(
+        !activeCss.includes('display: contents !important') && !activeCss.includes('display:contents!important'),
+        `${relCss}: must not contain noscript display:contents!important override`
+      );
+      assert.ok(
+        !activeCss.includes('#primary-navigation.main-nav'),
+        `${relCss}: must not contain noscript #primary-navigation.main-nav rule`
+      );
+    }
+
+    const heroCss = fs.readFileSync(path.join(ROOT, 'src', 'hero', 'hero-slider.css'), 'utf8');
+    assert.match(
+      heroCss,
+      /\[data-hl-hero-toggle\]\s+svg,\s*\[data-hl-hero-toggle\]\s+svg\s+\*\s*\{\s*pointer-events:\s*none;\s*\}/,
+      'Hero Phase 12J.2-R2 SVG pointer-events rule must remain intact'
+    );
   });
 
   console.log(`\nALL ${passed} MOBILE DRAWER TESTS PASSED`);

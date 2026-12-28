@@ -4,12 +4,11 @@ import { createRoot } from 'react-dom/client';
 import { companyProfile } from './src/config/company';
 import { initContactForm } from './src/utils/contactForm';
 import { initAnalytics, trackEvent } from './src/utils/analytics';
-import './src/hero/hero-slider.css';
 import { initHeroSlider } from './src/hero/hero-slider';
-import './src/navigation/navigation.css';
-import './src/navigation/mobile-drawer.css';
 import { initDesktopNavigation } from './src/navigation/navigation-controller';
 import { initMobileDrawer } from './src/navigation/mobile-drawer';
+import { initLanguageSwitcher } from './src/navigation/language-switcher';
+import { resolveLanguageSwitchHref } from './src/navigation/navigation-links';
 
 const FloatingContact = lazy(() => import('./components/FloatingContact'));
 const FAQSection = lazy(() => import('./src/components/FAQSection'));
@@ -136,115 +135,20 @@ function initReactComponents() {
 
 type SupportedLang = 'vi' | 'en';
 
-const SHARED_PUBLIC_ANCHORS = new Set<string>([
-  'hero',
-  'about',
-  'services',
-  'service-epc',
-  'service-instrumentation',
-  'smart-dashboard',
-  'why-us',
-  'projects',
-  'react-projects-root',
-  'react-faq-root',
-  'process',
-  'cta',
-  'technical',
-  'technical-plc',
-  'technical-electrical',
-  'profile',
-  'contact',
-]);
-
-// Language-specific public anchors and cross-language fallbacks
-const LANGUAGE_SPECIFIC_ANCHORS: Record<SupportedLang, Readonly<Record<string, string>>> = {
-  vi: {},
-  en: {},
-};
-
-function getSafeLanguageBasePath(targetLang: SupportedLang): string {
-  const rawBase = (import.meta.env.BASE_URL || '/').trim();
-  const normalizedBase = rawBase.startsWith('/') ? rawBase : `/${rawBase}`;
-  const basePrefix = normalizedBase.endsWith('/') ? normalizedBase : `${normalizedBase}/`;
-  return `${basePrefix}${targetLang}/`;
-}
-
-function normalizeQueryString(rawSearch: string): string {
-  if (!rawSearch || rawSearch === '?') return '';
-  return rawSearch.startsWith('?') ? rawSearch : `?${rawSearch}`;
-}
-
-function resolveLanguageAnchor(rawHash: string, targetLang: SupportedLang): string {
-  if (!rawHash || rawHash === '#') return '';
-  const id = rawHash.startsWith('#') ? rawHash.slice(1) : rawHash;
-  if (!id || id.includes('#')) return '';
-
-  if (SHARED_PUBLIC_ANCHORS.has(id)) {
-    return `#${id}`;
-  }
-
-  const mapping = LANGUAGE_SPECIFIC_ANCHORS[targetLang];
-  if (!Object.hasOwn(mapping, id)) {
-    return '';
-  }
-
-  const mapped = mapping[id];
-  return typeof mapped === 'string' && mapped ? `#${mapped}` : '';
-}
-
 export function buildLanguageSwitchHref(
   _basePath: string,
   targetLang: SupportedLang,
   search: string,
   hash: string
 ): string {
-  const safePath = getSafeLanguageBasePath(targetLang);
-  const query = normalizeQueryString(search);
-  const resolvedHash = resolveLanguageAnchor(hash, targetLang);
-  return `${safePath}${query}${resolvedHash}`;
-}
-
-let languageSwitcherInitialized = false;
-
-function initLanguageSwitcher() {
-  if (languageSwitcherInitialized) return;
-
-  const viEl = document.getElementById('lang-vi');
-  const enEl = document.getElementById('lang-en');
-  const viLink = viEl instanceof HTMLAnchorElement ? viEl : null;
-  const enLink = enEl instanceof HTMLAnchorElement ? enEl : null;
-
-  if (!viLink && !enLink) return;
-
-  languageSwitcherInitialized = true;
-
-  const viBasePath = viLink ? getSafeLanguageBasePath('vi') : null;
-  const enBasePath = enLink ? getSafeLanguageBasePath('en') : null;
-
-  const syncLanguageLinks = () => {
-    const currentSearch = window.location.search;
-    const currentHash = window.location.hash;
-
-    if (viLink && viBasePath) {
-      const nextViHref = buildLanguageSwitchHref(viBasePath, 'vi', currentSearch, currentHash);
-      if (viLink.getAttribute('href') !== nextViHref) {
-        viLink.setAttribute('href', nextViHref);
-      }
-    }
-
-    if (enLink && enBasePath) {
-      const nextEnHref = buildLanguageSwitchHref(enBasePath, 'en', currentSearch, currentHash);
-      if (enLink.getAttribute('href') !== nextEnHref) {
-        enLink.setAttribute('href', nextEnHref);
-      }
-    }
-  };
-
-  syncLanguageLinks();
-
-  window.addEventListener('hashchange', syncLanguageLinks);
-  window.addEventListener('popstate', syncLanguageLinks);
-  window.addEventListener('pageshow', syncLanguageLinks);
+  const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
+  return resolveLanguageSwitchHref({
+    targetLang,
+    pathname,
+    search,
+    hash,
+    baseUrl: import.meta.env.BASE_URL || '/',
+  });
 }
 
 function normalizeSearchText(raw: string): string {
@@ -405,12 +309,16 @@ function initTechnicalArticleSearch() {
 function initializeAll() {
   initAnalytics();
   initConsentBanner();
+  const languageSwitcher = initLanguageSwitcher({
+    baseUrl: import.meta.env.BASE_URL || '/',
+    allowProjectRoutes: false,
+  });
   initMobileDrawer(document.querySelector<HTMLButtonElement>('.mobile-menu-toggle'), {
     baseUrl: import.meta.env.BASE_URL || '/',
     lang: getLang(),
+    onAnchorNavigate: () => languageSwitcher?.sync(),
   });
   initDesktopNavigation();
-  initLanguageSwitcher();
   initHeroSlider();
   initContactForm(getLang());
   initCompanyProfileLinks();

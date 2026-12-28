@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Check, Copy, Download, Printer, RotateCcw } from 'lucide-react';
-import { CalculatorType, trackEvent } from '../utils/analytics';
+import { CalculatorType, normalizeServiceCategory, trackEvent } from '../utils/analytics';
 import {
   CALCULATOR_SPECS,
   CalcValidationResult,
@@ -603,6 +603,7 @@ export interface CalculatorsProps {
   initialTool?: CalculatorSlug;
   isDedicatedToolPage?: boolean;
   renderPageChrome?: boolean;
+  onActiveToolChange?: (slug: CalculatorSlug) => void;
 }
 
 const INPUT_CLASS =
@@ -1526,9 +1527,10 @@ export default function Calculators({
   initialTool = 'voltage-drop',
   isDedicatedToolPage = false,
   renderPageChrome = true,
+  onActiveToolChange,
 }: CalculatorsProps) {
   const resolveInitialSlug = (): CalculatorSlug => {
-    if (typeof window !== 'undefined') {
+    if (!isDedicatedToolPage && typeof window !== 'undefined') {
       const qTool = new URLSearchParams(window.location.search).get('tool');
       if (qTool && CALCULATOR_SPECS.some((s) => s.slug === qTool)) {
         return qTool as CalculatorSlug;
@@ -1577,6 +1579,16 @@ export default function Calculators({
       return;
     }
     setActiveSlug(slug);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.set('tool', slug);
+      const next = `${url.pathname}${url.search}${url.hash}`;
+      const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      if (next !== current) {
+        window.history.replaceState(null, '', next);
+      }
+    }
+    onActiveToolChange?.(slug);
   };
 
   const handleCopyResult = async () => {
@@ -1858,7 +1870,7 @@ export default function Calculators({
                     {serviceInfo && (
                       <a
                         href={serviceInfo.href}
-                        className="px-3.5 py-2.5 min-h-[42px] inline-flex items-center justify-center text-xs font-semibold text-[#124E40] bg-[#F5F8F7] hover:bg-[#E8F5F0] border border-[#CBD8D2] rounded transition-colors whitespace-nowrap shrink-0"
+                        className="px-3.5 py-2.5 min-h-[42px] inline-flex items-center justify-center text-xs font-semibold text-[#124E40] bg-[#F5F8F7] hover:bg-[#E8F5F0] border border-[#CBD8D2] rounded transition-colors max-w-full whitespace-normal text-center"
                       >
                         {serviceInfo.label} &rarr;
                       </a>
@@ -1868,7 +1880,7 @@ export default function Calculators({
                       onClick={() =>
                         trackEvent('service_interest', {
                           page_language: lang,
-                          service_category: spec.serviceCategory,
+                          service_category: normalizeServiceCategory(serviceSlug),
                         })
                       }
                       className="px-4 py-2.5 min-h-[42px] inline-flex items-center justify-center text-xs font-semibold text-white bg-[#124E40] hover:bg-[#196654] rounded transition-colors whitespace-nowrap shrink-0"

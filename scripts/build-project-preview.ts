@@ -50,18 +50,29 @@ function emitPreviewSvgAssets(): void {
 
 function writePreviewEntry(): string {
   const entryPath = path.join(PREVIEW_SRC_DIR, 'preview-entry.ts');
-  const cssServices = path.join(ROOT, 'src/services.css').replace(/\\/g, '/');
-  const cssProjects = path.join(ROOT, 'src/project-pages.css').replace(/\\/g, '/');
+  const siteHeaderController = path
+    .join(ROOT, 'src/navigation/site-header-controller.ts')
+    .replace(/\\/g, '/');
   const hubInteractions = path
     .join(ROOT, 'src/projects/project-hub-interactions.ts')
     .replace(/\\/g, '/');
 
   // Dedicated preview entry: ZERO analytics, consent banner, or floating contact imports.
-  const entrySource = `import '${cssServices}';
-import '${cssProjects}';
+  const entrySource = `import { initSiteHeader } from '${siteHeaderController}';
 import { initProjectHubInteractions } from '${hubInteractions}';
 
+function getLang(): 'vi' | 'en' {
+  if (window.location.pathname.startsWith('/en')) return 'en';
+  return 'vi';
+}
+
 function bootPreview(): void {
+  const lang = getLang();
+  initSiteHeader({
+    lang,
+    baseUrl: '/',
+    allowProjectRoutes: true,
+  });
   initProjectHubInteractions(document);
 }
 

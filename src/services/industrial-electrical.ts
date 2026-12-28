@@ -9,27 +9,28 @@ export const INDUSTRIAL_ELECTRICAL_SERVICE: ServicePageData = {
     en: 'Industrial Electrical Engineering',
   },
   summary: {
-    vi: 'Thiết kế phân phối hạ thế, MDB/DB/MCC, tủ điện, nhánh cấp động cơ, bảng tải, SLD và Cable Schedule.',
-    en: 'LV distribution, MDB/DB/MCC, electrical panel engineering, motor feeders, SLDs and cable schedules.',
+    vi: 'Lập hồ sơ kỹ thuật điện công nghiệp, thiết kế tủ MCC và tủ điều khiển, danh mục phụ tải, Cable Schedule và rà soát giao diện Điện – Điều khiển.',
+    en: 'Industrial electrical engineering documentation, MCC and control panel design, load lists, cable schedules and electrical-to-control interface reviews.',
   },
   rfqOptionValue: 'Industrial Electrical Engineering',
   relatedServiceSlugs: [
+    'instrumentation-control',
     'industrial-automation',
     'engineering-outsourcing',
     'commissioning-troubleshooting',
   ],
   seo: {
     title: {
-      vi: 'Kỹ thuật điện công nghiệp và hệ thống phân phối điện | HAILAM E&C',
-      en: 'Industrial Electrical Engineering & Power Distribution | HAILAM E&C',
+      vi: 'Kỹ thuật điện công nghiệp & thiết kế tủ MCC | Hải Lam E&C',
+      en: 'Industrial Electrical & MCC Engineering | Hải Lam E&C',
     },
     description: {
-      vi: 'Dịch vụ kỹ thuật điện công nghiệp: đánh giá phụ tải, phân phối hạ thế, tủ MDB/DB/MCC, nhánh động cơ, VFD, hồ sơ cáp, tiếp địa và báo cáo tính toán điện.',
-      en: 'Industrial electrical engineering: load assessment, LV power distribution, MDB/DB/MCC panels, motor feeders, VFD applications, cable schedules, earthing support and calculation reports.',
+      vi: 'Hỗ trợ lập hồ sơ điện công nghiệp, thiết kế tủ MCC, danh mục phụ tải, Cable Schedule và rà soát giao diện điều khiển giữa MCC với PLC/SCADA.',
+      en: 'Industrial electrical engineering support for MCC design, load lists, cable schedules and MCC-to-PLC interface reviews.',
     },
     serviceType: {
-      vi: 'Kỹ thuật điện công nghiệp và hệ thống phân phối điện',
-      en: 'Industrial Electrical Engineering and Power Distribution',
+      vi: 'Kỹ thuật điện công nghiệp, thiết kế tủ MCC và rà soát giao diện điều khiển',
+      en: 'Industrial Electrical Engineering, MCC Design and Control Interface Review',
     },
   },
   breadcrumbLabel: {
@@ -38,110 +39,305 @@ export const INDUSTRIAL_ELECTRICAL_SERVICE: ServicePageData = {
   },
   hero: {
     eyebrow: {
-      vi: 'KỸ THUẬT ĐIỆN CÔNG NGHIỆP',
-      en: 'INDUSTRIAL ELECTRICAL ENGINEERING',
+      vi: 'ĐIỆN CÔNG NGHIỆP · MCC · ĐIỀU KHIỂN',
+      en: 'INDUSTRIAL ELECTRICAL · MCC · CONTROL INTERFACES',
     },
     h1: {
-      vi: 'Kỹ thuật điện công nghiệp và hệ thống phân phối điện',
-      en: 'Industrial Electrical Engineering & Power Distribution',
+      vi: 'Kỹ thuật điện công nghiệp và hệ thống điều khiển',
+      en: 'Industrial Electrical & Control Engineering',
     },
     description: {
-      vi: 'Lập hồ sơ thiết kế điện hạ thế, sơ đồ đơn tuyến (SLD), tủ phân phối MDB/DB/MCC, nhánh cấp động cơ, hệ thống cáp và tài liệu tính toán phục vụ báo giá, thi công và nghiệm thu.',
-      en: 'Structured LV power distribution engineering, single line diagrams, MDB/DB/MCC panel packages, motor feeders, cable engineering and calculation documentation supporting quotation and installation.',
+      vi: 'Hải Lam E&C hỗ trợ lập hồ sơ kỹ thuật điện công nghiệp, thiết kế tủ MCC và tủ điều khiển, xây dựng danh mục phụ tải, hồ sơ cáp và rà soát giao diện tín hiệu giữa hệ thống điện với PLC/SCADA.',
+      en: 'Hải Lam E&C provides electrical engineering support for industrial projects, including MCC and control panel design, electrical load lists, cable schedules and interface reviews between electrical equipment and PLC/SCADA systems.',
     },
-    primaryCta: { vi: 'Yêu cầu báo giá điện', en: 'Request an Electrical Quote' },
-    secondaryCta: { vi: 'Xem hồ sơ bàn giao', en: 'Explore Deliverables' },
+    primaryCta: {
+      vi: 'Yêu cầu báo giá điện',
+      en: 'Request a Quote',
+    },
+    secondaryCta: {
+      vi: 'Xem hồ sơ bàn giao',
+      en: 'View Deliverables',
+    },
     diagramCaption: {
-      vi: 'Sơ đồ đơn tuyến nhánh cấp động cơ M-101 minh họa — không bao gồm cỡ cáp hoặc dòng cắt CB cuối cùng.',
-      en: 'Illustrative single line diagram for M-101 motor feeder — final cable sizes and protection ratings are not assumed.',
+      vi: 'Sơ đồ đơn tuyến nhánh cấp động cơ M-101 minh họa — chưa bao gồm tiết diện cáp hoặc dòng cắt thiết bị bảo vệ cuối cùng.',
+      en: 'Illustrative single line diagram for motor feeder M-101 — final cable sizes and protection ratings are not assumed.',
     },
     audienceNote: {
-      vi: 'Hỗ trợ nhà máy công nghiệp, đơn vị sản xuất tủ điện, nhà thầu EPC và nhóm dự án cần bộ hồ sơ điện đầy đủ, minh bạch.',
-      en: 'Supporting industrial facilities, panel builders, EPC contractors and project teams requiring structured electrical engineering packages.',
+      vi: 'Dành cho chủ đầu tư, nhà thầu EPC, đơn vị tích hợp hệ thống và xưởng tủ điện cần bổ sung nguồn lực thiết kế hoặc rà soát hồ sơ kỹ thuật.',
+      en: 'For plant owners, EPC contractors, system integrators and panel builders requiring additional engineering capacity or technical document reviews.',
     },
   },
   capabilities: {
-    heading: { vi: 'Năng lực kỹ thuật điện công nghiệp', en: 'Electrical Engineering Capabilities' },
+    heading: {
+      vi: 'Phạm vi 5 gói công việc kỹ thuật điện công nghiệp',
+      en: 'Five Industrial Electrical Work Packages',
+    },
     intro: {
-      vi: 'Triển khai từ đánh giá phụ tải, phân phối hạ thế, thiết kế tủ bảng đến hồ sơ tuyến cáp và hỗ trợ nghiệm thu.',
-      en: 'Spanning load assessment, LV distribution, panel documentation, cable engineering and testing support.',
+      vi: 'Năm gói công việc thương mại chính (IE-01 đến IE-05) kèm ba thẻ tham chiếu về cơ sở thiết kế, ranh giới gia công và quản lý phiên bản hồ sơ.',
+      en: 'Five core commercial work packages (IE-01 through IE-05) complemented by three reference notes covering design inputs, fabrication boundaries and revision control.',
     },
     items: [
       {
-        number: '01',
-        title: { vi: 'Đánh giá phụ tải điện', en: 'Load Assessment' },
+        number: 'IE-01',
+        title: {
+          vi: 'Hồ sơ thiết kế kỹ thuật điện',
+          en: 'Electrical Engineering Documentation',
+        },
         items: {
-          vi: ['Tổng hợp Electrical Load List theo khu vực/dây chuyền', 'Phân loại phụ tải thường xuyên, gián đoạn và dự phòng', 'Hỗ trợ xác định hệ số đồng thời & dự phòng công suất', 'Cơ sở dữ liệu đầu vào cho tủ MDB/MCC'],
-          en: ['Electrical Load List compilation by plant area', 'Continuous, intermittent and standby load classification', 'Diversity and spare-capacity input tracking', 'Structured basis for MDB/MCC scoping'],
+          vi: [
+            'Rà soát cơ sở thiết kế điện (Electrical design basis review)',
+            'Lập Single Line Diagram, bảng phân bổ tủ (panel schedules) và danh mục thiết bị điện',
+            'Soạn thảo đặc tính kỹ thuật (technical specifications) theo phạm vi dự án',
+            'Phối hợp đồng bộ hồ sơ kỹ thuật điện với bộ môn I&C và tự động hóa',
+          ],
+          en: [
+            'Electrical design basis review based on available project requirements',
+            'Single Line Diagrams, distribution panel schedules and equipment schedules',
+            'Technical specifications prepared for agreed electrical scopes',
+            'Engineering document coordination across electrical, I&C and automation teams',
+          ],
         },
       },
       {
-        number: '02',
-        title: { vi: 'Phân phối điện hạ thế (LV)', en: 'LV Power Distribution' },
+        number: 'IE-02',
+        title: {
+          vi: 'Danh mục và phân tích phụ tải điện',
+          en: 'Electrical Load List',
+        },
         items: {
-          vi: ['Phát triển sơ đồ đơn tuyến (Single Line Diagram)', 'Phân nhánh nguồn từ tủ chính đến tủ phụ và tải động lực', 'Bố trí đo đếm điện năng và cảnh báo trạng thái', 'Phối hợp giao diện với máy biến áp/máy phát dự phòng'],
-          en: ['Single Line Diagram (SLD) preparation', 'Power distribution architecture from main switchboards to sub-panels', 'Power metering and breaker status provisions', 'Interface notes for transformers and standby generators'],
+          vi: [
+            'Xây dựng Electrical Load List kèm công suất định mức động cơ và thiết bị',
+            'Phân loại phụ tải làm việc và dự phòng (operating and standby loads)',
+            'Ghi nhận điện áp nguồn, số pha và nhóm phân loại phụ tải',
+            'Tổng hợp phụ tải sơ bộ; không tự giả định hệ số nhu cầu hay đồng thời khi chưa xác nhận cơ sở thiết kế',
+          ],
+          en: [
+            'Electrical Load List covering motor and equipment ratings',
+            'Operating and standby load classification with duty basis',
+            'Supply voltage, phase and load group tracking per board',
+            'Preliminary load summary; demand and diversity factors are never assumed without a confirmed design basis',
+          ],
         },
       },
       {
-        number: '03',
-        title: { vi: 'Kỹ thuật tủ MDB, DB & MCC', en: 'MDB, DB & MCC Engineering' },
+        number: 'IE-03',
+        title: {
+          vi: 'Thiết kế kỹ thuật tủ MCC và tủ điều khiển',
+          en: 'MCC & Control Panel Engineering',
+        },
         items: {
-          vi: ['Lập Panel Schedule và bố trí thiết bị mặt tủ (GA)', 'Xác định sơ đồ nguyên lý điều khiển & mạch động lực', 'Lập Bill of Materials (BOM) phục vụ bóc tách vật tư', 'Hồ sơ giao tiếp tín hiệu với PLC/SCADA'],
-          en: ['Panel Schedules and General Arrangement (GA) layouts', 'Power and control schematic documentation', 'Bill of Materials (BOM) compilation for procurement', 'Hardwired/comm interface mapping to PLC/SCADA'],
+          vi: [
+            'Lập hồ sơ tủ MCC, lộ cấp động cơ, giao diện VFD và sơ đồ mạch điều khiển',
+            'Triển khai bố trí mặt tủ (GA), sơ đồ đấu nối và Bill of Materials (BOM)',
+            'Xác định yêu cầu giao diện tín hiệu giữa tủ điện và hệ PLC/SCADA',
+            'Tách bạch hồ sơ thiết kế với cung cấp thiết bị, gia công tủ, lắp đặt và chạy thử — xác nhận riêng từng phần',
+          ],
+          en: [
+            'MCC documentation, motor feeder and VFD interfaces, and control circuit diagrams',
+            'Panel General Arrangement (GA), wiring/termination diagrams and Bill of Materials',
+            'Defined PLC interface requirements for starters, drives and metering',
+            'Clear split between engineering documentation, equipment supply, panel fabrication, installation and testing',
+          ],
         },
       },
       {
-        number: '04',
-        title: { vi: 'Nhánh cấp động cơ & VFD', en: 'Motor Feeders & VFD Applications' },
+        number: 'IE-04',
+        title: {
+          vi: 'Hồ sơ cáp điện và cáp điều khiển',
+          en: 'Cable Schedule',
+        },
         items: {
-          vi: ['Phân loại phương thức khởi động (DOL, Star-Delta, Soft Starter, VFD)', 'Chuẩn bị Motor List và thông số vận hành cơ bản', 'Tích hợp lệnh điều khiển tại chỗ/từ xa (Local/Remote)', 'Ghi chú tản nhiệt và không gian lắp đặt VFD trong tủ'],
-          en: ['Starting method documentation (DOL, Star-Delta, Soft Starter, VFD)', 'Motor List compilation with operating parameters', 'Local/Remote control circuit integration notes', 'VFD enclosure ventilation and layout considerations'],
+          vi: [
+            'Lập danh mục cáp động lực (power) và cáp điều khiển (control cable schedule)',
+            'Gắn mã định danh cáp, tham chiếu điểm đầu/cuối (From/To) và thông tin tuyến đi',
+            'Liên kết tham chiếu đấu nối đầu cuối (termination references) với sơ đồ tủ',
+            'Đánh giá sụt áp sơ bộ; không tự chốt tiết diện cáp cuối cùng khi thiếu thông số thiết kế',
+          ],
+          en: [
+            'Power cable schedule and control cable schedule compilation',
+            'Unique cable identification, From/To references and routing details',
+            'Termination references linked to panel schematics and schedules',
+            'Preliminary voltage-drop assessment; final cable cross-sections are not assumed without required inputs',
+          ],
         },
       },
       {
-        number: '05',
-        title: { vi: 'Kỹ thuật cáp động lực & điều khiển', en: 'Cable Engineering' },
+        number: 'IE-05',
+        title: {
+          vi: 'Rà soát giao diện Điện – Điều khiển',
+          en: 'Electrical–Control Interface Review',
+        },
         items: {
-          vi: ['Lập Cable Schedule với mã cáp và điểm đầu–cuối rõ ràng', 'Xây dựng Cable Routing Layout theo máng cáp/ống luồn', 'Hỗ trợ kiểm tra sụt áp sơ bộ theo thông số đầu vào', 'Tách biệt hợp lý giữa tuyến cáp động lực và tín hiệu'],
-          en: ['Cable Schedules with unique tags, origin and destination', 'Cable Routing Layouts along trays, ladders and conduits', 'Preliminary voltage drop checks based on project inputs', 'Practical separation of power and signal cable routes'],
+          vi: [
+            'Đối chiếu giao diện MCC–PLC: Run/Trip, Start/Stop, Local/Remote, Ready/Available và VFD',
+            'Rà soát cả giao diện đấu dây cứng (hardwired), truyền thông và hồ sơ liên động điện',
+            'Đối chiếu I/O List và lập danh mục sai khác kỹ thuật cần các bên xác nhận',
+            'Làm rõ trách nhiệm giữa Electrical, I&C, Automation, Panel Builder và Vendor; không mặc định mọi động cơ có cùng tín hiệu hay xác nhận an toàn chức năng',
+          ],
+          en: [
+            'MCC-to-PLC checks: Run/Trip, Start/Stop, Local/Remote, Ready/Available and VFD signals',
+            'Hardwired and communication interfaces, electrical interlock docs and I/O List reconciliation',
+            'Engineering discrepancy register assigning clarification items clearly',
+            'Defines coordination across Electrical, I&C, Automation, Panel Builder and Vendor without assuming identical motor signals or safety certification',
+          ],
         },
       },
       {
-        number: '06',
-        title: { vi: 'Tiếp địa, đẳng thế & lắp đặt', en: 'Earthing, Bonding & Installation' },
+        number: 'REF-1',
+        title: {
+          vi: 'Dữ liệu đầu vào và cơ sở thiết kế',
+          en: 'Electrical Design Inputs & Assumptions',
+        },
         items: {
-          vi: ['Hỗ trợ bản vẽ bố trí thanh tiếp địa, dây đẳng thế vỏ tủ', 'Bản vẽ mặt bằng lắp đặt thiết bị điện (Electrical Layout)', 'Sơ đồ đấu nối liên kết giữa các tủ (Interconnection Diagram)', 'Danh mục lưu ý lắp đặt và kiểm soát tuyến cáp'],
-          en: ['Earthing and protective bonding design support', 'Electrical equipment location layouts', 'Inter-panel Interconnection Diagrams', 'Installation notes and routing coordination'],
+          vi: [
+            'Mọi thông số chưa được xác nhận được đánh dấu rõ để khách hàng phản hồi trước khi chốt hồ sơ',
+            'Không tự giả định dòng ngắn mạch, hệ số đồng thời hay điều kiện lắp đặt ngoài dữ liệu cung cấp',
+            'Hồ sơ kỹ thuật tập trung vào hệ thống phân phối điện hạ thế, tủ MCC và tủ điều khiển theo phạm vi và yêu cầu thiết kế của từng dự án.',
+            'Bảo đảm mỗi bảng tính và sơ đồ đều truy xuất ngược được về nguồn dữ liệu đầu vào',
+          ],
+          en: [
+            'Unconfirmed parameters are explicitly flagged for client confirmation before design freeze',
+            'Fault levels, diversity factors and site conditions are never invented beyond supplied data',
+            'Engineering documentation focuses on low-voltage power distribution, motor control centers and control panels within the agreed project scope.',
+            'Every schedule and schematic remains traceable back to its documented input basis',
+          ],
         },
       },
       {
-        number: '07',
-        title: { vi: 'Tính toán kỹ thuật điện', en: 'Electrical Calculation Support' },
+        number: 'REF-2',
+        title: {
+          vi: 'Phạm vi cung cấp thiết bị và gia công tủ',
+          en: 'Equipment Supply & Panel Fabrication Boundaries',
+        },
         items: {
-          vi: ['Lập báo cáo tính toán dòng điện định mức và sụt áp sơ bộ', 'Ghi rõ toàn bộ giả thiết đầu vào cần kỹ sư chủ trì xác nhận', 'Phục vụ rà soát phương án trước khi chốt thiết kế thi công', 'Chưa giả định cỡ cáp/CB cuối cùng khi thiếu dữ liệu hiện trường'],
-          en: ['Preliminary rated-current and voltage-drop reports', 'Explicit documentation of all engineering assumptions', 'Concept verification ahead of detailed design freeze', 'No assumed final cable sizes or breaker ratings without full inputs'],
+          vi: [
+            'Hải Lam E&C tập trung lập hồ sơ thiết kế, bảng phụ tải, cáp và rà soát giao diện điều khiển',
+            'Không mặc định bao gồm cung cấp khí cụ, gia công lắp ráp tủ điện hay thi công hiện trường',
+            'Hạng mục cung ứng, sản xuất, lắp đặt và thử nghiệm được thống nhất riêng theo từng dự án',
+            'Phối hợp kỹ thuật rõ ràng với xưởng tủ điện, nhà thầu E&I và nhà cung cấp thiết bị',
+          ],
+          en: [
+            'Core focus is electrical documentation, load/cable schedules and control interface reviews',
+            'Equipment supply, panel fabrication and site installation are not included by default',
+            'Additional supply, build, installation and testing scopes are defined separately per project',
+            'Clear technical coordination with panel builders, E&I contractors and equipment vendors',
+          ],
         },
       },
       {
-        number: '08',
-        title: { vi: 'Hỗ trợ kiểm tra & nghiệm thu điện', en: 'Testing & Commissioning Support' },
+        number: 'REF-3',
+        title: {
+          vi: 'Phối hợp hồ sơ và quản lý phiên bản',
+          en: 'Document Coordination & Revision Control',
+        },
         items: {
-          vi: ['Biên soạn biểu mẫu kiểm tra thông mạch và cách điện', 'Danh mục kiểm tra trước khi đóng điện (Pre-commissioning)', 'Ghi nhận chiều quay động cơ và tín hiệu bảo vệ', 'Tổng hợp hồ sơ hoàn công (As-built) sau kiểm tra'],
-          en: ['Continuity and insulation-resistance record templates', 'Pre-energization inspection checklists', 'Motor rotation and protection-trip test logs', 'As-built documentation updates post-testing'],
+          vi: [
+            'Kiểm soát mã hiệu bản vẽ, phiên bản (revision) và danh mục thay đổi qua các vòng review',
+            'Phối hợp liên bộ môn lấy Instrumentation & Control làm trục liên kết dữ liệu tín hiệu',
+            'Theo dõi các điểm cần làm rõ (TQ) và sai khác trước khi phát hành hồ sơ thỏa thuận',
+            'Định dạng trao đổi và phần mềm sử dụng được xác nhận theo năng lực thực tế của dự án',
+          ],
+          en: [
+            'Revision numbering, change logs and review-comment tracking across issue cycles',
+            'Cross-discipline alignment anchored by Instrumentation & Control as the core specialty',
+            'Structured Technical Query and discrepancy tracking prior to agreed document issue',
+            'Exchange formats and tools confirmed strictly against actual project requirements and capability',
+          ],
         },
       },
     ],
   },
-  deliverables: {
-    heading: { vi: 'Danh mục hồ sơ bàn giao điện công nghiệp', en: 'Electrical Engineering Deliverables' },
+  technicalScope: {
+    heading: {
+      vi: 'Phạm vi kỹ thuật điện & giao diện điều khiển',
+      en: 'Electrical Engineering & Interface Scope',
+    },
     intro: {
-      vi: 'Bộ 12 tài liệu điện cốt lõi giúp kết nối mượt mà từ giai đoạn lập dự toán, mua sắm tủ bảng đến thi công.',
-      en: 'Twelve structured electrical documents bridging estimation, panel procurement, installation and testing.',
+      vi: 'Tổ chức thành ba nhóm kỹ thuật mạch lạc giúp chủ đầu tư, nhà thầu EPC và xưởng tủ điện dễ đặt phạm vi công việc và kiểm soát bàn giao.',
+      en: 'Organized into three clear technical groups so plant owners, EPC teams and panel builders can scope work packages and manage handovers reliably.',
+    },
+    groups: [
+      {
+        title: {
+          vi: 'Phân phối điện & hồ sơ phụ tải',
+          en: 'Power Distribution & Load Documentation',
+        },
+        subtitle: { vi: 'Nhóm A · IE-01, IE-02', en: 'Group A · IE-01, IE-02' },
+        items: {
+          vi: [
+            'Rà soát cơ sở thiết kế điện (Electrical design basis review)',
+            'Single Line Diagram (SLD) và bảng phân phối tủ (Panel Schedules)',
+            'Electrical Load List phân loại phụ tải làm việc, dự phòng và cấp điện áp',
+            'Danh mục thiết bị điện và đặc tính kỹ thuật theo phạm vi thỏa thuận',
+          ],
+          en: [
+            'Electrical design basis review and input gap identification',
+            'Single Line Diagrams (SLD) and distribution panel schedules',
+            'Electrical Load List separating operating and standby loads',
+            'Electrical equipment schedules and scope-specific technical specs',
+          ],
+        },
+      },
+      {
+        title: {
+          vi: 'Kỹ thuật tủ MCC, tủ điều khiển & cáp',
+          en: 'MCC, Control Panel & Cable Engineering',
+        },
+        subtitle: { vi: 'Nhóm B · IE-03, IE-04', en: 'Group B · IE-03, IE-04' },
+        items: {
+          vi: [
+            'Hồ sơ tủ MCC, lộ cấp động cơ và giao diện biến tần (VFD)',
+            'Bố trí mặt tủ (GA), sơ đồ mạch lực/điều khiển, đấu nối và BOM',
+            'Power & Control Cable Schedule kèm mã cáp, From/To và tuyến đi',
+            'Kiểm tra sụt áp sơ bộ khi có đủ dữ liệu tuyến cáp và thông số tải',
+          ],
+          en: [
+            'MCC documentation, motor feeder arrangements and VFD interfaces',
+            'Panel GA layouts, power/control schematics, wiring diagrams and BOM',
+            'Power and control cable schedules with tags, From/To and routing refs',
+            'Preliminary voltage-drop checks once route and load inputs are supplied',
+          ],
+        },
+      },
+      {
+        title: {
+          vi: 'Rà soát giao diện Điện – Điều khiển',
+          en: 'Electrical–Control Interface Review',
+        },
+        subtitle: { vi: 'Nhóm C · IE-05', en: 'Group C · IE-05' },
+        items: {
+          vi: [
+            'Đối chiếu tín hiệu MCC–PLC: Run, Trip, Start, Stop, Local/Remote, Ready/Available',
+            'Rà soát giao diện VFD, đấu dây cứng, truyền thông và liên động điện',
+            'Cân đối I/O List và lập danh mục sai khác kỹ thuật liên bộ môn',
+            'Phân định trách nhiệm Electrical, I&C, Automation, Panel Builder và Vendor',
+          ],
+          en: [
+            'MCC-to-PLC checks: Run, Trip, Start, Stop, Local/Remote, Ready/Available',
+            'VFD commands/feedback, hardwired vs comms interfaces and interlock docs',
+            'I/O List reconciliation and engineering discrepancy identification',
+            'Clear coordination split across Electrical, I&C, Automation, Panel Builder and Vendor',
+          ],
+        },
+      },
+    ],
+    note: {
+      vi: 'Instrumentation & Control tiếp tục là chuyên môn cốt lõi của Hải Lam E&C. Các hạng mục cung cấp thiết bị, gia công tủ điện, lắp đặt và kiểm tra nghiệm thu hiện trường được xác định riêng theo từng hợp đồng.',
+      en: 'Instrumentation & Control remains the core discipline of Hải Lam E&C. Equipment supply, panel fabrication, site installation and field testing are scoped separately per project.',
+    },
+  },
+  deliverables: {
+    heading: {
+      vi: 'Danh mục hồ sơ bàn giao kỹ thuật điện',
+      en: 'Electrical Engineering Deliverables',
+    },
+    intro: {
+      vi: 'Mười hai hồ sơ tiêu chuẩn có thể lựa chọn và kết hợp theo phạm vi công việc đã thống nhất. Không mặc định mọi hợp đồng đều bao gồm đầy đủ toàn bộ 12 hồ sơ.',
+      en: 'Twelve structured deliverables available for selection under the agreed work package scope. Not every contract includes all twelve documents by default.',
     },
     formatNote: {
-      vi: 'Định dạng trao đổi (XLSX, PDF, DWG) được xác nhận theo yêu cầu dự án. Các thông số tính toán cuối cùng phụ thuộc đầy đủ dữ liệu hiện trường.',
-      en: 'Exchange formats (XLSX, PDF, DWG) are confirmed per project. Final ratings depend on complete site and system inputs.',
+      vi: 'Hồ sơ có thể được bàn giao dưới định dạng PDF, XLSX, DWG hoặc định dạng kỹ thuật khác theo yêu cầu dự án và phạm vi đã thống nhất. Danh mục hồ sơ và yêu cầu đối với tệp gốc được xác nhận trước khi triển khai.',
+      en: 'Deliverables may be provided in PDF, XLSX, DWG or other agreed engineering formats. The document list and native file requirements are confirmed before work begins.',
     },
     columns: {
       deliverable: { vi: 'Hồ sơ bàn giao', en: 'Deliverable' },
@@ -150,190 +346,574 @@ export const INDUSTRIAL_ELECTRICAL_SERVICE: ServicePageData = {
       format: { vi: 'Định dạng', en: 'Format' },
     },
     rows: [
-      { deliverable: { vi: 'Electrical Load List', en: 'Electrical Load List' }, input: { vi: 'Danh sách máy móc, công suất định mức', en: 'Equipment list, rated powers' }, output: { vi: 'Bảng tổng hợp phụ tải theo tủ và chế độ vận hành', en: 'Load summary grouped by board and operating duty' }, format: 'XLSX / PDF' },
-      { deliverable: { vi: 'Single Line Diagram (SLD)', en: 'Single Line Diagram (SLD)' }, input: { vi: 'Load List, cấu trúc nguồn điện', en: 'Load List, supply topology' }, output: { vi: 'Sơ đồ đơn tuyến phân phối từ nguồn đến phụ tải', en: 'Power distribution schematic from supply to loads' }, format: 'DWG / PDF' },
-      { deliverable: { vi: 'Panel Schedule', en: 'Panel Schedule' }, input: { vi: 'SLD, Load List', en: 'SLD, Load List' }, output: { vi: 'Bảng phân bổ nhánh cấp cho từng tủ MDB/DB/MCC', en: 'Circuit schedule for each MDB, DB and MCC board' }, format: 'XLSX / PDF' },
-      { deliverable: { vi: 'Motor List', en: 'Motor List' }, input: { vi: 'Dữ liệu cơ khí/công nghệ', en: 'Process/mechanical equipment data' }, output: { vi: 'Danh mục động cơ kèm công suất, điện áp, kiểu khởi động', en: 'Motor register with kW, voltage and starter type' }, format: 'XLSX / PDF' },
-      { deliverable: { vi: 'Cable Schedule', en: 'Cable Schedule' }, input: { vi: 'Motor List, Panel Schedule, mặt bằng', en: 'Motor list, panel schedules, layout' }, output: { vi: 'Bảng danh mục tuyến cáp động lực và điều khiển', en: 'Power and control cable schedule with origin/dest.' }, format: 'XLSX / PDF' },
-      { deliverable: { vi: 'Cable Routing Layout', en: 'Cable Routing Layout' }, input: { vi: 'Mặt bằng nhà xưởng, kết cấu chính', en: 'Plant layout and structural plans' }, output: { vi: 'Bản vẽ tuyến thang/máng cáp và ống luồn chính', en: 'Main tray, ladder and conduit routing drawings' }, format: 'DWG / PDF' },
-      { deliverable: { vi: 'Electrical Layout', en: 'Electrical Layout' }, input: { vi: 'Mặt bằng bố trí thiết bị', en: 'Equipment arrangement plan' }, output: { vi: 'Vị trí lắp đặt tủ điện, công tắc tại chỗ và phụ tải', en: 'Panel, local isolator and electrical equipment layout' }, format: 'DWG / PDF' },
-      { deliverable: { vi: 'Interconnection Diagram', en: 'Interconnection Diagram' }, input: { vi: 'Sơ đồ tủ, Cable Schedule', en: 'Panel schematics, cable schedule' }, output: { vi: 'Sơ đồ liên kết đầu dây giữa các tủ và thiết bị', en: 'Inter-panel terminal-to-terminal wiring reference' }, format: 'DWG / PDF' },
-      { deliverable: { vi: 'Panel General Arrangement (GA)', en: 'Panel General Arrangement (GA)' }, input: { vi: 'Danh sách thiết bị, kích thước tủ', en: 'Component list, enclosure constraints' }, output: { vi: 'Bản vẽ bố trí tổng thể mặt ngoài và bên trong tủ', en: 'Front-view and internal panel layout drawings' }, format: 'DWG / PDF' },
-      { deliverable: { vi: 'Bill of Materials (BOM)', en: 'Bill of Materials (BOM)' }, input: { vi: 'SLD, Panel GA, Cable Schedule', en: 'SLD, Panel GA, cable schedule' }, output: { vi: 'Bảng thống kê vật tư phục vụ bóc tách và báo giá', en: 'Material quantity list supporting quotation/ordering' }, format: 'XLSX / PDF' },
-      { deliverable: { vi: 'Electrical Calculation Report', en: 'Electrical Calculation Report' }, input: { vi: 'Thông số động cơ, chiều dài cáp, nhiệt độ', en: 'Motor data, route lengths, conditions' }, output: { vi: 'Báo cáo tính toán sơ bộ kèm toàn bộ giả thiết đầu vào', en: 'Preliminary calculation report with explicit assumptions' }, format: 'PDF / XLSX' },
-      { deliverable: { vi: 'Testing Documentation', en: 'Testing Documentation' }, input: { vi: 'SLD, Interconnection, Motor List', en: 'SLD, interconnection, motor list' }, output: { vi: 'Biểu mẫu kiểm tra cách điện, thông mạch và thử động cơ', en: 'Inspection, IR/continuity and motor test record sheets' }, format: 'XLSX / PDF' },
+      { deliverable: { vi: 'Electrical Load List', en: 'Electrical Load List' }, input: { vi: 'Danh mục thiết bị, công suất, chế độ vận hành', en: 'Equipment list, ratings and operating duty' }, output: { vi: 'Bảng tổng hợp phụ tải phân loại làm việc/dự phòng và cấp nguồn', en: 'Load summary grouped by board, duty and supply voltage' }, format: 'XLSX / PDF' },
+      { deliverable: { vi: 'Single Line Diagram', en: 'Single Line Diagram' }, input: { vi: 'Electrical Load List, cấu trúc nguồn cấp', en: 'Electrical Load List, supply topology' }, output: { vi: 'Sơ đồ đơn tuyến phân phối điện từ nguồn đến các tủ và phụ tải', en: 'Power distribution schematic from supply to boards and loads' }, format: 'DWG / PDF' },
+      { deliverable: { vi: 'Electrical Equipment Schedule', en: 'Electrical Equipment Schedule' }, input: { vi: 'SLD, Load List, dữ liệu thiết bị dự án', en: 'SLD, Load List and project equipment data' }, output: { vi: 'Danh mục thiết bị điện kèm mã tag, thông số chính và tham chiếu', en: 'Structured equipment register with tags, ratings and references' }, format: 'XLSX / PDF' },
+      { deliverable: { vi: 'Panel Schedule', en: 'Panel Schedule' }, input: { vi: 'SLD, Load List và phân nhóm lộ tải', en: 'SLD, Load List and feeder grouping' }, output: { vi: 'Bảng phân bổ lộ ra và phụ tải cho từng tủ phân phối/MCC', en: 'Circuit and feeder schedule for each distribution or MCC board' }, format: 'XLSX / PDF' },
+      { deliverable: { vi: 'Panel General Arrangement', en: 'Panel General Arrangement' }, input: { vi: 'Danh sách thiết bị, kích thước và điều kiện lắp đặt', en: 'Component list, enclosure size and mounting rules' }, output: { vi: 'Bản vẽ bố trí tổng thể mặt ngoài và thiết bị bên trong tủ', en: 'Front-view and internal panel layout drawings' }, format: 'DWG / PDF' },
+      { deliverable: { vi: 'Power & Control Schematic', en: 'Power & Control Schematic' }, input: { vi: 'Panel Schedule, phương thức khởi động, yêu cầu điều khiển', en: 'Panel schedules, starting methods and control philosophy' }, output: { vi: 'Sơ đồ nguyên lý mạch động lực và mạch điều khiển tủ MCC/điều khiển', en: 'Power and control circuit schematics for MCC and control panels' }, format: 'DWG / PDF' },
+      { deliverable: { vi: 'Electrical Bill of Materials', en: 'Electrical Bill of Materials' }, input: { vi: 'SLD, Panel GA và sơ đồ nguyên lý', en: 'SLD, Panel GA and schematics' }, output: { vi: 'Bảng thống kê vật tư phục vụ bóc tách và lập báo giá', en: 'Material quantity schedule supporting estimation and quotation' }, format: 'XLSX / PDF' },
+      { deliverable: { vi: 'Cable Schedule', en: 'Cable Schedule' }, input: { vi: 'SLD, Equipment Schedule, mặt bằng và tuyến cáp', en: 'SLD, Equipment Schedule, layouts and route lengths' }, output: { vi: 'Bảng cáp động lực và điều khiển kèm mã cáp, From/To và tuyến đi', en: 'Power and control cable schedule with tags, From/To and routing' }, format: 'XLSX / PDF' },
+      { deliverable: { vi: 'Wiring & Termination Diagram', en: 'Wiring & Termination Diagram' }, input: { vi: 'Power & Control Schematic, Cable Schedule', en: 'Schematics and Cable Schedule' }, output: { vi: 'Sơ đồ đấu nối đầu dây và cầu đấu giữa các tủ và thiết bị', en: 'Terminal-to-terminal wiring documentation across panels and field' }, format: 'DWG / PDF' },
+      { deliverable: { vi: 'MCC–PLC Interface List', en: 'MCC–PLC Interface List' }, input: { vi: 'Mạch điều khiển MCC, PLC I/O List, Control Narrative', en: 'MCC schematics, PLC I/O List and Control Narrative' }, output: { vi: 'Bảng đối chiếu tín hiệu Run/Trip/Start/Stop/Local-Remote/VFD', en: 'Reconciled Run/Trip/Start/Stop/Local-Remote/VFD signal matrix' }, format: 'XLSX / PDF' },
+      { deliverable: { vi: 'Engineering Discrepancy Register', en: 'Engineering Discrepancy Register' }, input: { vi: 'Bộ hồ sơ Điện và Điều khiển hiện hữu cần rà soát', en: 'Supplied electrical and control review documents' }, output: { vi: 'Danh mục sai khác, thông tin còn thiếu và kiến nghị xác nhận', en: 'Log of cross-document mismatches, missing inputs and clarifications' }, format: 'XLSX / PDF' },
+      { deliverable: { vi: 'Inspection & Testing Documentation', en: 'Inspection & Testing Documentation' }, input: { vi: 'SLD, Wiring Diagram, MCC–PLC Interface List', en: 'SLD, wiring diagrams and interface list' }, output: { vi: 'Biểu mẫu kiểm tra trước đóng điện, thông mạch, cách điện và tín hiệu', en: 'Checklists and record templates for pre-energization and signal checks' }, format: 'XLSX / PDF' },
     ],
   },
   sample: {
-    heading: { vi: 'Ví dụ minh họa dữ liệu đầu vào động cơ M-101', en: 'Illustrative Example: Motor M-101 Engineering Inputs' },
+    heading: {
+      vi: 'Ví dụ minh họa: Động cơ M-101 & rà soát giao diện MCC–PLC',
+      en: 'Illustrative Example: Motor M-101 & MCC–PLC Interface Review',
+    },
     intro: {
-      vi: 'Một động cơ 15 kW / 400 V 3 pha chưa đủ cơ sở để chốt ngay cỡ cáp hay thiết bị đóng cắt cuối cùng. Dưới đây là các dữ liệu kỹ thuật cần xác nhận trước khi tính toán chính thức.',
-      en: 'Knowing only 15 kW mechanical output at 400 V three-phase is insufficient to finalize cable size or protection ratings. These inputs must be confirmed before final sizing.',
+      vi: 'Biết động cơ M-101 là 15 kW / 400 V 3 pha chưa đủ dữ liệu để chốt tiết diện cáp hay thiết bị bảo vệ cuối cùng. Ví dụ dưới đây kết hợp yêu cầu đầu vào động cơ với tình huống rà soát giao diện MCC–PLC thường gặp.',
+      en: 'Knowing only 15 kW at 400 V three-phase for Motor M-101 is insufficient to finalize cable size or protection ratings. This example pairs those baseline inputs with a practical MCC-to-PLC interface review finding.',
     },
-    docTitle: { vi: 'MOTOR DATA REVIEW · M-101 (MINH HỌA — CHƯA CHỐT CỠ CÁP / CB)', en: 'MOTOR DATA REVIEW · M-101 (ILLUSTRATIVE — SIZING TBD)' },
+    docTitle: {
+      vi: 'M-101 (15 kW / 400 V 3Ø) · KIỂM TRA ĐẦU VÀO & GIAO DIỆN MCC–PLC',
+      en: 'M-101 (15 kW / 400 V 3Ø) · INPUT & MCC–PLC INTERFACE REVIEW',
+    },
     disclaimer: {
-      vi: 'Ví dụ minh họa đầu vào kỹ thuật — không ấn định cỡ cáp hay dòng định mức thiết bị bảo vệ cuối cùng.',
-      en: 'Illustrative input checklist — does not prescribe final cable sizes or protection ratings.',
+      vi: 'Ví dụ minh họa kỹ thuật, không đại diện cho hồ sơ dự án thực tế và không được sử dụng để lựa chọn thiết bị cuối cùng.',
+      en: 'Illustrative engineering example. It does not represent actual project documentation and must not be used for final equipment selection.',
     },
-    ctaLabel: { vi: 'Yêu cầu hồ sơ mẫu điện', en: 'Request Sample Electrical Docs' },
-    columns: ['Parameter', 'Item / Basis', 'Status', 'Required Clarification', 'Output Impact'],
+    ctaLabel: {
+      vi: 'Yêu cầu hồ sơ mẫu',
+      en: 'Request Sample Documents',
+    },
+    columns: ['Ref / Signal', 'Source Document', 'Item / Description', 'Review Status', 'Action / Basis'],
     rows: [
-      { tagNo: 'M-101', instrumentType: 'Rated Power / Supply', service: '15 kW · 400 V 3Ø', signal: 'Known baseline', system: 'Motor List' },
-      { tagNo: 'η & cos φ', instrumentType: 'Efficiency & PF', service: 'Nameplate / Vendor', signal: 'Required input', system: 'Full-load current' },
-      { tagNo: 'START', instrumentType: 'Starting Method', service: 'DOL / SD / SS / VFD', signal: 'Required input', system: 'Inrush & starter' },
-      { tagNo: 'ROUTE', instrumentType: 'Cable Route & Duty', service: 'Length, ambient, tray', signal: 'Required input', system: 'Derating & V-drop' },
+      { tagNo: 'M-101', instrumentType: 'Motor Baseline', service: '15 kW · 400 V 3Ø', signal: 'Inputs pending', system: 'Sizing TBD' },
+      { tagNo: 'RUN_FB', instrumentType: 'MCC Schematic', service: 'Motor Run feedback', signal: 'In PLC I/O List', system: 'Aligned' },
+      { tagNo: 'TRIP_FB', instrumentType: 'MCC Schematic', service: 'Motor Trip feedback', signal: 'In PLC I/O List', system: 'Aligned' },
+      { tagNo: 'LOC_REM', instrumentType: 'MCC Schematic', service: 'Local/Remote status', signal: 'Missing in I/O List', system: 'Confirm scope' },
     ],
+    metrics: [
+      { label: { vi: 'Động cơ (Minh họa)', en: 'Sample Motor' }, value: 'M-101' },
+      { label: { vi: 'Công suất / Nguồn', en: 'Rating / Supply' }, value: '15 kW · 400 V' },
+      { label: { vi: 'MCC Run Feedback', en: 'MCC Run Feedback' }, value: 'Listed' },
+      { label: { vi: 'MCC Trip Feedback', en: 'MCC Trip Feedback' }, value: 'Listed' },
+      { label: { vi: 'Local/Remote (PLC)', en: 'Local/Remote (PLC)' }, value: 'To confirm' },
+      { label: { vi: 'Cỡ cáp / CB cuối', en: 'Cable / CB Final' }, value: 'Pending inputs' },
+    ],
+    relationChain: ['MCC Schematic', 'Interface List', 'PLC I/O List', 'Wiring Diagram', 'Review Register'],
+    relationNote: {
+      vi: 'Phát hiện minh họa: Trạng thái Local/Remote có trên sơ đồ MCC nhưng chưa có trong PLC I/O List được cung cấp. Đây chưa phải kết luận lỗi thiết kế khi chưa xác nhận yêu cầu giao diện. Hành động khuyến nghị: xác nhận yêu cầu giao diện đã thống nhất và đồng bộ lại các tài liệu liên quan sau khi dự án phê duyệt.',
+      en: 'Illustrative finding: Local/Remote status is shown on the MCC schematic but is not listed in the supplied PLC I/O List. This is not concluded as a design defect prior to confirming interface requirements. Recommended action: confirm the agreed interface requirements and reconcile the affected engineering documents following project approval.',
+    },
     explanationHeading: {
-      vi: 'Sáu thông số đầu vào bắt buộc trước khi tính toán chính thức',
-      en: 'Six Required Inputs Prior to Final Engineering Calculations',
+      vi: 'Thông số đầu vào cần xác nhận trước khi tính toán & chốt giao diện',
+      en: 'Inputs to Confirm Prior to Final Sizing & Interface Alignment',
     },
     explanationItems: {
       vi: [
-        'Hiệu suất động cơ (Efficiency η) theo catalogue hoặc nhãn máy thực tế.',
-        'Hệ số công suất (Power Factor cos φ) tại tải định mức.',
-        'Phương thức khởi động (DOL, Star-Delta, Soft Starter hoặc VFD).',
-        'Tuyến cáp thực tế: chiều dài, phương thức đi cáp và số mạch đi chung.',
-        'Chế độ vận hành (Operating Duty: liên tục S1, gián đoạn, khởi động thường xuyên).',
-        'Điều kiện lắp đặt: nhiệt độ môi trường, độ ẩm, bụi và cấp bảo vệ vỏ tủ yêu cầu.',
+        'Hiệu suất động cơ (η) và hệ số công suất (cos φ) theo nhãn máy hoặc catalogue.',
+        'Phương thức khởi động (DOL, Star-Delta, Soft Starter hoặc VFD) và chế độ vận hành (duty).',
+        'Chiều dài tuyến cáp, cách đi cáp, số mạch đi chung và điều kiện môi trường lắp đặt.',
+        'Mức ngắn mạch dự kiến tại điểm đấu nối và yêu cầu phối hợp bảo vệ của dự án.',
+        'Danh sách tín hiệu MCC–PLC thực tế (Run, Trip, Local/Remote, Ready, Start/Stop, VFD) theo yêu cầu công nghệ.',
+        'Không mặc định mọi động cơ trong nhà máy đều dùng chung một cấu hình hoặc danh sách tín hiệu.',
       ],
       en: [
-        'Motor efficiency (η) from manufacturer datasheet or nameplate.',
-        'Power factor (cos φ) at rated operating load.',
-        'Starting method (DOL, Star-Delta, Soft Starter or VFD).',
-        'Cable route details: length, tray/conduit method and grouping.',
-        'Operating duty (continuous S1, intermittent, frequent starts).',
-        'Installation conditions: ambient temperature, environment and IP rating.',
+        'Motor efficiency (η) and power factor (cos φ) from vendor datasheet or nameplate.',
+        'Starting method (DOL, Star-Delta, Soft Starter or VFD) and operating duty cycle.',
+        'Actual cable route length, installation method, grouping and ambient conditions.',
+        'Expected fault level at supply point and applicable protection coordination criteria.',
+        'Project-specific MCC-to-PLC signals (Run, Trip, Local/Remote, Ready, Start/Stop, VFD).',
+        'Do not assume every motor shares the same control configuration or signal list.',
       ],
     },
   },
-  insight: {
-    eyebrow: { vi: 'CHUẨN BỊ BÁO GIÁ TỦ ĐIỆN', en: 'PANEL QUOTATION PREPARATION' },
-    heading: { vi: 'Hướng dẫn chuẩn bị thông tin để nhận báo giá tủ điện chính xác', en: 'How to Prepare Information for an Electrical Panel Quotation' },
-    intro: {
-      vi: 'Cung cấp rõ yêu cầu đầu vào giúp đơn vị thiết kế và lắp ráp tủ bảng đưa ra giải pháp kỹ thuật sát thực tế, tránh phát sinh khi sản xuất.',
-      en: 'Complete upfront specifications help panel engineers size enclosures, busbars and auxiliaries accurately without costly late revisions.',
+  customerInputs: {
+    heading: {
+      vi: 'Thông tin đầu vào khách hàng nên chuẩn bị',
+      en: 'Recommended Customer Inputs',
     },
-    points: {
-      vi: [
-        'Sơ đồ đơn tuyến (SLD) hoặc danh sách tải kèm công suất, điện áp và kiểu khởi động.',
-        'Yêu cầu thiết bị đóng cắt / hãng sản xuất ưu tiên (nếu có trong hồ sơ dự án).',
-        'Kích thước tủ giới hạn, hướng đi cáp vào/ra (Top/Bottom entry) và cấp bảo vệ IP.',
-        'Số lượng tín hiệu điều khiển/cảnh báo cần đưa về PLC, BMS hoặc SCADA.',
-        'Điều kiện lắp đặt (trong nhà / ngoài trời / môi trường ăn mòn) và yêu cầu thử nghiệm.',
-      ],
-      en: [
-        'Single Line Diagram (SLD) or load schedule with kW, voltage and starting method.',
-        'Preferred switchgear brands or approved vendor list (if required).',
-        'Space constraints, top/bottom cable entry direction and required IP rating.',
-        'Control, status and metering signals required for PLC, BMS or SCADA.',
-        'Installation environment (indoor/outdoor/corrosive) and witness testing requirements.',
-      ],
+    intro: {
+      vi: 'Để nhận báo giá sơ bộ, bạn có thể gửi mô tả phạm vi và thông tin chính hiện có. Các dữ liệu chi tiết còn lại có thể hoàn thiện trước khi bắt đầu thiết kế chi tiết — không bắt buộc phải có đủ hồ sơ mới được liên hệ.',
+      en: 'Preliminary quotations can start with a short scope summary and whatever drawings are available today. Detailed technical inputs can be finalized ahead of detailed engineering—complete packages are not required to reach out.',
     },
     note: {
-      vi: 'Nếu bạn chỉ cần hỗ trợ thiết kế/gia công tủ bảng chuyên biệt, tùy chọn "Electrical Panel Design" hiện có vẫn được giữ nguyên trên biểu mẫu liên hệ.',
-      en: 'For panel-specific enquiries, the existing "Electrical Panel Design" option remains available in the contact form.',
+      vi: 'Không cần gửi tài liệu mật qua biểu mẫu liên hệ công khai. Kênh trao đổi tệp an toàn và yêu cầu bảo mật (nếu có) sẽ được thống nhất trực tiếp sau khi tiếp nhận yêu cầu.',
+      en: 'Do not submit confidential documents through the public contact form. Secure file-sharing channels and confidentiality requirements are arranged directly after initial contact.',
     },
-    ctaLabel: { vi: 'Gửi yêu cầu báo giá tủ điện', en: 'Request Panel Quote' },
-    ctaIntent: 'quote',
+    items: {
+      vi: [
+        'Phạm vi công việc và giai đoạn hiện tại của dự án',
+        'Sơ đồ đơn tuyến (SLD) và các bản vẽ điện hiện hữu (nếu có)',
+        'Danh mục phụ tải, công suất và chế độ vận hành dự kiến',
+        'Điện áp, số pha và tần số nguồn cấp',
+        'Thông tin nguồn cấp và dòng ngắn mạch dự kiến tại điểm đấu nối (nếu có)',
+        'Mặt bằng bố trí thiết bị và chiều dài tuyến cáp ước tính',
+        'Phương pháp khởi động động cơ và yêu cầu biến tần (VFD)',
+        'Yêu cầu tích hợp PLC/SCADA và I/O List hiện có',
+        'Điều kiện môi trường, vị trí lắp đặt và yêu cầu tủ điện',
+        'Định dạng hồ sơ mong muốn, tiến độ và số vòng review',
+      ],
+      en: [
+        'Project scope and current design or execution stage',
+        'Single Line Diagram (SLD) and existing electrical drawings (if available)',
+        'Load list, rated powers and expected operating duties',
+        'Supply voltage, phase count and frequency',
+        'Incomer source data and estimated fault level at connection point (if available)',
+        'Equipment layout and estimated cable route lengths',
+        'Motor starting methods and VFD requirements',
+        'PLC/SCADA integration scope and available I/O List',
+        'Environmental conditions, installation location and enclosure specs',
+        'Preferred deliverable formats, schedule and expected review rounds',
+      ],
+    },
   },
   review: {
-    eyebrow: { vi: 'KIỂM SOÁT HỒ SƠ ĐIỆN', en: 'ELECTRICAL DESIGN CONSISTENCY' },
-    heading: { vi: 'Rà soát tính nhất quán giữa SLD, Panel Schedule và Cable Schedule', en: 'Cross-Checking SLDs, Panel Schedules and Cable Schedules' },
+    eyebrow: {
+      vi: 'ĐIỂM KHÁC BIỆT · GIAO DIỆN ĐIỆN – ĐIỀU KHIỂN',
+      en: 'KEY DIFFERENTIATOR · ELECTRICAL–CONTROL INTERFACE',
+    },
+    heading: {
+      vi: 'Rà soát tính nhất quán giữa hồ sơ điện và hệ PLC/SCADA',
+      en: 'Aligning Electrical Documentation With PLC/SCADA Interfaces',
+    },
     description: {
-      vi: 'Bảo đảm số lượng lộ ra, thông số tải, điểm đấu nối và giao diện điều khiển không bị xung đột giữa bản vẽ điện và tự động hóa.',
-      en: 'Ensuring feeders, load ratings, terminal links and control interfaces stay aligned between electrical and automation packages.',
+      vi: 'Giúp chủ đầu tư, EPC và xưởng tủ phát hiện sớm sự thiếu đồng nhất giữa SLD, Load List, Panel Schedule, Cable Schedule và danh sách tín hiệu I/O trước khi gia công hoặc đấu nối.',
+      en: 'Helping plant owners, EPC teams and panel builders catch mismatches across SLDs, load lists, panel schedules, cable schedules and PLC I/O lists prior to fabrication or wiring.',
     },
-    checksHeading: { vi: 'Hạng mục kiểm tra chính', en: 'Core Checks' },
+    checksHeading: {
+      vi: 'Hạng mục rà soát trọng tâm',
+      en: 'Core Verification Checks',
+    },
     checks: {
-      vi: ['Đối chiếu số lộ tải trên SLD và Panel Schedule', 'Kiểm tra thống nhất công suất và điện áp trong Motor List', 'Xác nhận tín hiệu Run/Trip/Fault giữa tủ MCC và PLC I/O List', 'Kiểm tra sự trùng khớp mã cáp trên sơ đồ và bảng thống kê'],
-      en: ['Feeder count alignment between SLD and Panel Schedules', 'Motor kW and voltage consistency across registers', 'Run/Trip/Fault interface match between MCC and PLC I/O List', 'Cable tag consistency across layouts and schedules'],
+      vi: [
+        'Đối chiếu số lộ tải và thông số định mức giữa SLD, Load List và Panel Schedule',
+        'Kiểm tra sự trùng khớp mã cáp, điểm From/To giữa Cable Schedule và sơ đồ đấu nối',
+        'Rà soát tín hiệu MCC–PLC (Run, Trip, Start/Stop, Local/Remote, Ready, VFD)',
+        'Ghi nhận sai khác và phân định trách nhiệm giữa Electrical, I&C, Automation, Panel Builder và Vendor',
+      ],
+      en: [
+        'Feeder count and rating alignment across SLD, Load List and Panel Schedules',
+        'Cable tag and From/To consistency across schedules and wiring diagrams',
+        'MCC-to-PLC signal review (Run, Trip, Start/Stop, Local/Remote, Ready, VFD)',
+        'Discrepancy logging with clear Electrical, I&C, Automation, Panel Builder and Vendor actions',
+      ],
     },
-    outputsHeading: { vi: 'Hồ sơ rà soát dự kiến', en: 'Review Outputs' },
+    outputsHeading: {
+      vi: 'Kết quả bàn giao rà soát',
+      en: 'Review Outputs',
+    },
     outputs: {
-      vi: ['Bảng sai khác kỹ thuật và câu hỏi làm rõ', 'Danh mục thông số đầu vào còn thiếu', 'Phiên bản BOM và SLD đã cập nhật đồng bộ', 'Lưu ý phối hợp trước khi gia công tủ'],
-      en: ['Discrepancy log and clarification notes', 'Missing engineering input tracker', 'Updated synchronized SLD and BOM baseline', 'Pre-fabrication coordination checklist'],
+      vi: [
+        'MCC–PLC Interface List đã đối chiếu theo yêu cầu dự án',
+        'Engineering Discrepancy Register ghi rõ điểm cần làm rõ',
+        'Danh mục thông tin đầu vào còn thiếu trước thiết kế chi tiết',
+        'Ghi chú phối hợp cập nhật hồ sơ sau khi các bên phê duyệt',
+      ],
+      en: [
+        'Reconciled MCC–PLC Interface List aligned with agreed project criteria',
+        'Engineering Discrepancy Register detailing open clarification items',
+        'Missing input tracker ahead of detailed engineering freeze',
+        'Document update coordination notes following client approval',
+      ],
     },
     scopeNote: {
-      vi: 'Các tính toán điện chi tiết cuối cùng cần được kỹ sư điện có thẩm quyền phê duyệt theo tiêu chuẩn và quy định áp dụng tại địa điểm dự án.',
-      en: 'Final detailed electrical sizing and protection coordination must be approved by a qualified engineer under applicable site codes.',
+      vi: 'Rà soát giao diện dựa trên hồ sơ được cung cấp theo phạm vi thống nhất. Kết quả rà soát không thay thế phê duyệt kỹ sư điện có thẩm quyền, chứng nhận an toàn chức năng hay kiểm định pháp lý.',
+      en: 'Interface reviews cover supplied project documentation under an agreed scope. They do not replace licensed engineering sign-off, functional safety certification or statutory approvals.',
     },
   },
   workflow: {
-    heading: { vi: 'Quy trình triển khai thiết kế điện', en: 'Electrical Engineering Workflow' },
-    intro: { vi: 'Sáu bước rõ ràng giúp kiểm soát dữ liệu phụ tải, bản vẽ tủ và tuyến cáp trước thi công.', en: 'Six structured steps controlling load data, panel drawings and cable documentation prior to construction.' },
+    heading: {
+      vi: 'Quy trình triển khai 6 bước',
+      en: 'Six-Step Engineering Workflow',
+    },
+    intro: {
+      vi: 'Từ tiếp nhận thông tin ban đầu đến phát hành bộ hồ sơ đã phối hợp và quản lý phiên bản rõ ràng.',
+      en: 'From initial intake through interface coordination and controlled issue of agreed documentation.',
+    },
     steps: [
-      { number: '01', title: { vi: 'Thu thập danh sách tải', en: 'Collect Load Data' }, description: { vi: 'Ghi nhận công suất, điện áp, chế độ và yêu cầu nguồn.', en: 'Capture ratings, duty cycles and supply conditions.' } },
-      { number: '02', title: { vi: 'Lập SLD & Load List', en: 'SLD & Load List' }, description: { vi: 'Xây dựng sơ đồ phân phối chính và nhánh phụ.', en: 'Develop distribution architecture and load schedules.' } },
-      { number: '03', title: { vi: 'Tính toán sơ bộ & giả thiết', en: 'Preliminary Checks' }, description: { vi: 'Xác định dòng tải, sụt áp sơ bộ và điểm cần làm rõ.', en: 'Perform preliminary checks and flag missing inputs.' } },
-      { number: '04', title: { vi: 'Thiết kế tủ MDB/MCC & cáp', en: 'Panels & Cable Docs' }, description: { vi: 'Lập Panel GA, BOM, Cable Schedule và mặt bằng.', en: 'Prepare GA drawings, BOM, cable schedules and layouts.' } },
-      { number: '05', title: { vi: 'Đối chiếu QA/QC nội bộ', en: 'QA/QC Review' }, description: { vi: 'Kiểm tra chéo mã mạch, mã cáp và giao diện PLC.', en: 'Cross-check circuit tags, cables and PLC interfaces.' } },
-      { number: '06', title: { vi: 'Bàn giao & hồ sơ kiểm tra', en: 'Handover & Test Docs' }, description: { vi: 'Phát hành hồ sơ kèm biểu mẫu kiểm tra đóng điện.', en: 'Issue package with pre-energization test templates.' } },
+      { number: '01', title: { vi: 'Tiếp nhận thông tin dự án', en: 'Receive project information' }, description: { vi: 'Ghi nhận phạm vi, giai đoạn dự án, danh sách tải và yêu cầu bàn giao.', en: 'Capture project scope, stage, available load data and target deliverables.' } },
+      { number: '02', title: { vi: 'Rà soát hồ sơ điện hiện có', en: 'Review electrical documentation' }, description: { vi: 'Kiểm tra SLD, bản vẽ cũ, I/O List và xác định dữ liệu đầu vào còn thiếu.', en: 'Inspect SLDs, legacy drawings, I/O lists and identify missing design inputs.' } },
+      { number: '03', title: { vi: 'Xác nhận phạm vi & giả thiết', en: 'Confirm scope and assumptions' }, description: { vi: 'Thống nhất cơ sở thiết kế, giả thiết tính toán sơ bộ và ranh giới trách nhiệm.', en: 'Align design basis, preliminary assumptions and discipline boundaries.' } },
+      { number: '04', title: { vi: 'Lập hồ sơ kỹ thuật bàn giao', en: 'Prepare engineering deliverables' }, description: { vi: 'Triển khai Load List, SLD, hồ sơ tủ MCC, Cable Schedule và sơ đồ đấu nối.', en: 'Develop load lists, SLDs, MCC panel docs, cable schedules and wiring sheets.' } },
+      { number: '05', title: { vi: 'Phối hợp giao diện & góp ý', en: 'Coordinate interfaces & comments' }, description: { vi: 'Đối chiếu giao diện Điện – Điều khiển, giải quyết góp ý và đồng bộ sai khác.', en: 'Reconcile electrical-control interfaces, review comments and discrepancies.' } },
+      { number: '06', title: { vi: 'Phát hành hồ sơ đã thống nhất', en: 'Issue agreed documentation' }, description: { vi: 'Cập nhật phiên bản, kiểm tra lần cuối và bàn giao theo định dạng thỏa thuận.', en: 'Finalize revisions and issue deliverables in the agreed project formats.' } },
     ],
   },
+  challenges: {
+    heading: {
+      vi: 'Sáu vấn đề thường gặp trong dự án điện công nghiệp',
+      en: 'Six Common Industrial Electrical Challenges',
+    },
+    intro: {
+      vi: 'Những khoảng trống hồ sơ và giao diện khiến việc báo giá tủ điện, đấu nối và tích hợp PLC/SCADA dễ bị chậm trễ hoặc phải chỉnh sửa lại.',
+      en: 'Documentation and interface gaps that commonly slow panel quotations, field wiring and PLC/SCADA integration when left unresolved.',
+    },
+    items: [
+      {
+        title: { vi: 'Electrical Load List không đồng nhất với SLD', en: 'Load List & SLD Mismatches' },
+        description: {
+          vi: 'Số lượng lộ tải, công suất hoặc cấp điện áp giữa bảng phụ tải và sơ đồ đơn tuyến không khớp nhau khi phát hành hồ sơ.',
+          en: 'Feeder counts, motor ratings or supply voltages drift between the Electrical Load List and the Single Line Diagram.',
+        },
+      },
+      {
+        title: { vi: 'Thiếu dữ liệu đầu vào để báo giá tủ điện', en: 'Incomplete Panel Quotation Inputs' },
+        description: {
+          vi: 'Thiếu thông tin phụ tải, phương thức khởi động, cấp bảo vệ và điều kiện lắp đặt khiến các xưởng tủ khó chào giá tương đồng.',
+          en: 'Missing load duties, starting methods, IP ratings and installation details prevent panel builders from issuing comparable bids.',
+        },
+      },
+      {
+        title: { vi: 'Giao diện tín hiệu MCC và PLC không khớp', en: 'MCC-to-PLC Interface Gaps' },
+        description: {
+          vi: 'Sơ đồ mạch điều khiển tủ MCC và PLC I/O List thiếu đồng bộ về điện áp tiếp điểm, nguồn điều khiển hoặc chế độ nhận lệnh.',
+          en: 'MCC control schematics and PLC I/O lists disagree on contact wiring, control voltages, command modes or communication points.',
+        },
+      },
+      {
+        title: { vi: 'Thiếu thông tin Run, Trip, Ready hoặc Local/Remote', en: 'Unclear Motor Status Requirements' },
+        description: {
+          vi: 'Chưa xác nhận rõ các tín hiệu trạng thái cần thiết theo yêu cầu vận hành của dự án trước khi bố trí cầu đấu và chọn module I/O.',
+          en: 'Project requirements for Run, Trip, Ready or Local/Remote signals remain unconfirmed before terminal and I/O allocation.',
+        },
+      },
+      {
+        title: { vi: 'Cable Schedule lệch bản vẽ đấu nối & thiết bị', en: 'Cable Schedule Discrepancies' },
+        description: {
+          vi: 'Mã cáp, điểm From/To hoặc số lõi cáp trong bảng thống kê không trùng khớp với sơ đồ đấu nối và danh mục thiết bị.',
+          en: 'Cable tags, From/To endpoints or core assignments fail to match wiring diagrams and the electrical equipment schedule.',
+        },
+      },
+      {
+        title: { vi: 'Thiếu hồ sơ khi nâng cấp, thay động cơ hoặc tích hợp VFD', en: 'Missing Upgrade & Retrofit Records' },
+        description: {
+          vi: 'Nhà máy vận hành muốn thay động cơ hoặc bổ sung biến tần nhưng không còn sơ đồ điện, bảng tải và tài liệu đấu nối cập nhật.',
+          en: 'Operating plants replacing motors or adding VFDs often lack updated schematics, load lists and termination records.',
+        },
+      },
+    ],
+  },
+  insight: {
+    eyebrow: {
+      vi: 'HƯỚNG DẪN KỸ THUẬT TRƯỚC BÁO GIÁ',
+      en: 'PRE-QUOTE TECHNICAL GUIDANCE',
+    },
+    heading: {
+      vi: 'Cần chuẩn bị gì để yêu cầu báo giá tủ điện và hồ sơ kỹ thuật điện?',
+      en: 'What Information Is Needed for an Electrical Panel or Engineering Quotation?',
+    },
+    intro: {
+      vi: 'Tóm tắt nhanh các thông tin sẵn có dưới đây giúp Hải Lam E&C đánh giá đúng phạm vi công việc và đề xuất danh mục hồ sơ phù hợp. Bạn có thể gửi mô tả sơ bộ qua biểu mẫu — các tệp bản vẽ sẽ được trao đổi trực tiếp sau bước liên hệ.',
+      en: 'Sharing a brief summary of the items below helps Hải Lam E&C scope your engineering or panel documentation request accurately. Send key details as text through the contact form; drawings are shared separately after initial contact.',
+    },
+    points: {
+      vi: [
+        'Loại tủ điện dự kiến (MDB, DB, MCC, tủ biến tần hoặc tủ điều khiển)',
+        'Số lượng tủ cần lập hồ sơ hoặc rà soát',
+        'Danh sách tải sơ bộ (công suất, chế độ làm việc/dự phòng)',
+        'Điện áp, số pha và tần số nguồn cấp',
+        'Số lượng động cơ dự kiến kết nối',
+        'Phương án khởi động động cơ (DOL, Star-Delta, Soft Starter hoặc VFD)',
+        'Yêu cầu tích hợp tín hiệu với PLC/SCADA (nếu có)',
+        'Điều kiện lắp đặt (trong nhà, ngoài trời, môi trường bụi/ẩm, cấp IP)',
+        'Phạm vi hồ sơ bàn giao mong muốn (SLD, Load List, GA, BOM, Cable Schedule...)',
+      ],
+      en: [
+        'Intended panel type (MDB, DB, MCC, VFD or control panel)',
+        'Estimated quantity of panels requiring documentation or review',
+        'Preliminary load list with ratings and operating/standby duty',
+        'Supply voltage, phase count and frequency',
+        'Approximate number of motor feeders',
+        'Motor starting methods (DOL, Star-Delta, Soft Starter or VFD)',
+        'PLC/SCADA integration and I/O interface requirements (if applicable)',
+        'Installation environment (indoor, outdoor, ambient, dust/IP rating)',
+        'Expected deliverable scope (SLD, Load List, GA, BOM, Cable Schedule...)',
+      ],
+    },
+    note: {
+      vi: 'Lưu ý: Biểu mẫu liên hệ hiện tại chỉ tiếp nhận thông tin dạng văn bản, chưa hỗ trợ tải tệp đính kèm. Vui lòng không dán thông tin mật vào biểu mẫu công khai.',
+      en: 'Note: The current contact form accepts text details only and does not support file uploads. Please avoid placing confidential data in the public form.',
+    },
+    ctaLabel: {
+      vi: 'Gửi thông số phụ tải',
+      en: 'Submit Load Details',
+    },
+    ctaIntent: 'quote',
+  },
   industries: {
-    heading: { vi: 'Ứng dụng trong nhà máy công nghiệp', en: 'Application Industries' },
-    intro: { vi: 'Phục vụ các hệ thống phân phối điện hạ thế và tủ điều khiển động lực trong nhiều lĩnh vực.', en: 'Supporting LV distribution and motor control systems across industrial sectors.' },
+    heading: {
+      vi: 'Đối tượng khách hàng & lĩnh vực ứng dụng',
+      en: 'Target Customers & Industrial Applications',
+    },
+    intro: {
+      vi: 'Hải Lam E&C phối hợp kỹ thuật điện, đo lường & điều khiển (I&C) và tự động hóa cho nhiều nhóm khách hàng công nghiệp.',
+      en: 'Coordinating industrial electrical, core I&C and automation engineering across key industrial project stakeholders.',
+    },
     items: {
-      vi: ['Nhà máy sản xuất & khu công nghiệp', 'Trạm bơm nước sạch & xử lý nước thải', 'Hệ thống HVAC & phòng máy kỹ thuật', 'Nhà máy chế biến thực phẩm & đồ uống', 'Hệ thống băng tải & đóng gói', 'Kho lạnh & hạ tầng phụ trợ công nghiệp', 'Nhà máy vật liệu & khoáng sản', 'Trạm thiết bị phụ trợ lò hơi / năng lượng'],
-      en: ['Manufacturing plants & industrial estates', 'Water & wastewater pumping stations', 'Industrial HVAC & plant utility rooms', 'Food & beverage processing facilities', 'Conveyor & packaging lines', 'Cold storage & industrial utilities', 'Materials & mineral processing', 'Auxiliary boiler & energy systems'],
+      vi: [
+        'Chủ đầu tư và nhà máy công nghiệp',
+        'Nhà thầu EPC và nhà thầu cơ điện E&I',
+        'Đơn vị tư vấn kỹ thuật công nghiệp',
+        'Đơn vị tích hợp hệ thống (System Integrators)',
+        'Xưởng thiết kế và lắp ráp tủ điện (Panel Builders)',
+        'Đội bảo trì và cải tạo nhà máy hiện hữu',
+        'Trạm bơm, xử lý nước sạch và nước thải',
+        'Hệ thống HVAC, băng tải, đóng gói và tiện ích phụ trợ',
+      ],
+      en: [
+        'Industrial plant owners and operators',
+        'EPC contractors and E&I contractors',
+        'Industrial engineering consultancies',
+        'System integrators and OEM teams',
+        'Electrical panel builders',
+        'Factory maintenance and brownfield upgrade teams',
+        'Water and wastewater pumping and treatment facilities',
+        'HVAC, conveyor, packaging and utility plant systems',
+      ],
     },
   },
   engagement: {
-    heading: { vi: 'Hình thức hợp tác', en: 'Engagement Options' },
-    intro: { vi: 'Phù hợp cho giai đoạn lập hồ sơ đấu thầu, thiết kế kỹ thuật hoặc phối hợp gia công tủ bảng.', en: 'Flexible support for tender packages, detailed drafting or panel documentation coordination.' },
-    disclaimer: { vi: 'Phạm vi công việc và điều khoản thương mại được xác nhận riêng theo từng báo giá.', en: 'Scope and commercial terms are confirmed individually per quotation.' },
+    heading: {
+      vi: 'Ba phương án hợp tác thương mại',
+      en: 'Three Commercial Engagement Options',
+    },
+    intro: {
+      vi: 'Lựa chọn đúng gói hồ sơ kỹ thuật theo nhu cầu dự án — rõ đối tượng phù hợp, phạm vi, hồ sơ dự kiến và đầu vào cần thiết.',
+      en: 'Choose the engineering package that fits your project stage, with clear scope, expected deliverables and required inputs.',
+    },
+    disclaimer: {
+      vi: 'Chi phí và tiến độ thực hiện được xác định dựa trên khối lượng hồ sơ, mức độ phức tạp, dữ liệu đầu vào và yêu cầu bàn giao của từng dự án. Phạm vi cung cấp vật tư và thi công lắp đặt được xác định riêng trong báo giá.',
+      en: 'Fees and delivery schedules are based on document volume, engineering complexity, available inputs and project requirements. Material supply and installation are scoped and quoted separately.',
+    },
     options: [
-      { code: 'A', title: { vi: 'Gói hồ sơ điện trọn bộ', en: 'Fixed-Scope Electrical Package' }, description: { vi: 'Triển khai Load List, SLD, Panel Schedule, Cable Schedule và BOM theo phạm vi đã chốt.', en: 'Load List, SLD, Panel Schedules, Cable Schedules and BOM for defined scope.' }, fit: { vi: 'Phù hợp cho dự án có danh sách tải rõ ràng.', en: 'Best when equipment lists are established.' } },
-      { code: 'B', title: { vi: 'Hồ sơ tủ điện & đấu nối', en: 'Panel Documentation Support' }, description: { vi: 'Lập bản vẽ GA, sơ đồ nguyên lý, BOM và bảng đấu nối cho các tủ MDB/DB/MCC.', en: 'GA layouts, schematics, BOMs and terminal schedules for MDB/DB/MCC panels.' }, fit: { vi: 'Phù hợp cho đơn vị tủ bảng và nhà thầu M&E.', en: 'Ideal for panel builders and M&E contractors.' } },
-      { code: 'C', title: { vi: 'Rà soát hồ sơ & hỗ trợ tính toán sơ bộ', en: 'Review & Preliminary Study' }, description: { vi: 'Đối chiếu nhất quán SLD/Cable/BOM và ghi nhận các thông số cần bổ sung trước thi công.', en: 'Audit consistency across existing drawings and identify missing design inputs.' }, fit: { vi: 'Phù hợp trước giai đoạn đặt hàng hoặc lắp đặt.', en: 'Ideal ahead of procurement or installation.' } },
+      {
+        code: 'A',
+        title: {
+          vi: 'Gói hồ sơ kỹ thuật điện công nghiệp',
+          en: 'Electrical Engineering Documentation Package',
+        },
+        description: {
+          vi: 'Phạm vi: IE-01, IE-02, IE-04. Xây dựng hoặc chuẩn hóa hồ sơ phân phối điện, danh mục phụ tải và hồ sơ cáp. Hồ sơ dự kiến: Electrical Load List, SLD, Equipment/Panel Schedule, Cable Schedule và ghi chú cơ sở thiết kế.',
+          en: 'Scope: IE-01, IE-02, IE-04. Develop or standardize power distribution, load list and cable documentation. Expected deliverables: Load List, SLD, Equipment/Panel Schedules, Cable Schedule and design basis notes.',
+        },
+        fit: {
+          vi: 'Phù hợp: Chủ đầu tư, EPC, tư vấn thiết kế. Đầu vào cần thiết: phạm vi dự án, danh sách phụ tải sơ bộ, điện áp nguồn và mặt bằng/tuyến cáp nếu có.',
+          en: 'Fit: Plant owners, EPCs, consultants. Inputs: project scope, preliminary load list, supply voltage and layout/route data where available.',
+        },
+      },
+      {
+        code: 'B',
+        title: {
+          vi: 'Gói thiết kế hồ sơ tủ MCC và tủ điều khiển',
+          en: 'MCC & Control Panel Engineering Package',
+        },
+        description: {
+          vi: 'Phạm vi: IE-03. Lập bộ hồ sơ kỹ thuật cho tủ MCC và tủ điều khiển động cơ/VFD phục vụ báo giá và phối hợp gia công. Hồ sơ dự kiến: Panel GA, Power & Control Schematic, Wiring/Termination Diagram và Electrical BOM.',
+          en: 'Scope: IE-03. Engineering documentation for MCC and motor/VFD control panels supporting quotation and fabrication coordination. Expected deliverables: Panel GA, Power & Control Schematics, Wiring/Termination Diagrams and BOM.',
+        },
+        fit: {
+          vi: 'Phù hợp: Xưởng tủ điện, nhà thầu E&I, đơn vị tích hợp. Đầu vào cần thiết: Panel/Load List, phương thức khởi động, yêu cầu PLC interface và điều kiện lắp đặt tủ.',
+          en: 'Fit: Panel builders, E&I contractors, integrators. Inputs: load/panel list, starting methods, PLC interface needs and installation constraints.',
+        },
+      },
+      {
+        code: 'C',
+        title: {
+          vi: 'Gói rà soát giao diện Điện – Điều khiển',
+          en: 'Electrical–Control Interface Review Package',
+        },
+        description: {
+          vi: 'Phạm vi: IE-05. Đối chiếu giao diện tín hiệu, liên động điện và I/O List giữa tủ MCC/VFD với hệ PLC/SCADA. Hồ sơ dự kiến: MCC–PLC Interface List, Engineering Discrepancy Register và ghi chú phối hợp chỉnh sửa.',
+          en: 'Scope: IE-05. Cross-check signal interfaces, electrical interlocks and I/O lists between MCC/VFD panels and PLC/SCADA. Expected deliverables: MCC–PLC Interface List, Discrepancy Register and coordination notes.',
+        },
+        fit: {
+          vi: 'Phù hợp: Chủ đầu tư, SI, EPC, đội bảo trì. Đầu vào cần thiết: sơ đồ điều khiển MCC, PLC I/O List, Control Narrative hoặc danh sách thay đổi cần rà soát.',
+          en: 'Fit: Plant owners, SIs, EPCs, maintenance teams. Inputs: MCC schematics, PLC I/O List, Control Narrative or target retrofit scope.',
+        },
+      },
     ],
   },
   whyHailam: {
-    heading: { vi: 'Nguyên tắc thiết kế của HAILAM E&C', en: 'Design Principles' },
-    intro: { vi: 'Minh bạch về giả thiết, nhất quán trong mã mạch và gắn kết chặt với hệ điều khiển.', en: 'Transparent assumptions, consistent tagging and tight alignment with control systems.' },
+    heading: {
+      vi: 'Cách tiếp cận phối hợp của Hải Lam E&C',
+      en: 'Coordinated Engineering Approach',
+    },
+    intro: {
+      vi: 'Lấy Instrumentation & Control làm chuyên môn cốt lõi, chúng tôi liên kết mạch lạc phần Điện công nghiệp, Tự động hóa và hỗ trợ kỹ thuật thuê ngoài.',
+      en: 'With Instrumentation & Control as our core discipline, we align industrial electrical packages tightly with automation and remote engineering support.',
+    },
     items: [
-      { title: { vi: 'Không suy diễn thông số an toàn', en: 'No Assumed Safety Ratings' }, description: { vi: 'Mọi cỡ cáp và thiết bị bảo vệ đều chờ đủ dữ liệu đầu vào trước khi chốt chính thức.', en: 'Cable sizes and breaker ratings are never guessed without complete input data.' } },
-      { title: { vi: 'Đồng bộ giữa điện động lực & I&C', en: 'Power-to-Control Alignment' }, description: { vi: 'Liên kết rõ tín hiệu điều khiển, trạng thái và bảo vệ giữa tủ MCC với PLC.', en: 'Clear interface tracking connecting MCC feeders directly to PLC I/O lists.' } },
-      { title: { vi: 'Tài liệu rõ ràng phục vụ thi công', en: 'Construction-Ready Clarity' }, description: { vi: 'Đánh mã mạch, mã cáp và bảng đấu nối nhất quán để dễ kiểm tra hiện trường.', en: 'Structured tags, cable schedules and terminal sheets simplify site checks.' } },
+      {
+        title: {
+          vi: 'Liên kết Điện – I&C – Tự động hóa',
+          en: 'Electrical, I&C & Automation Alignment',
+        },
+        description: {
+          vi: 'Hồ sơ tủ MCC và tuyến cáp được rà soát song song với I/O List và tín hiệu điều khiển PLC/SCADA để giảm sai lệch khi ghép nối.',
+          en: 'MCC drawings and cable schedules are reviewed alongside PLC/SCADA I/O lists to catch interface gaps ahead of wiring.',
+        },
+      },
+      {
+        title: {
+          vi: 'Minh bạch giả thiết & phạm vi',
+          en: 'Transparent Assumptions & Boundaries',
+        },
+        description: {
+          vi: 'Không suy diễn thông số an toàn hay tự chốt tiết diện cáp khi thiếu đầu vào; tách rõ thiết kế hồ sơ với cung ứng, gia công và thi công.',
+          en: 'No guessed safety ratings or unconfirmed cable sizes; engineering documentation stays clearly separated from supply, build and site work.',
+        },
+      },
+      {
+        title: {
+          vi: 'Hồ sơ có cấu trúc & dễ kiểm soát phiên bản',
+          en: 'Structured & Traceable Deliverables',
+        },
+        description: {
+          vi: 'Đánh mã mạch, mã cáp, tham chiếu From/To và nhật ký sai khác nhất quán phục vụ rà soát liên bộ môn và bàn giao dự án.',
+          en: 'Consistent circuit tags, cable IDs, From/To references and discrepancy logs simplify cross-team reviews and project handover.',
+        },
+      },
     ],
   },
   relatedKnowledge: {
-    heading: { vi: 'Kiến thức điện công nghiệp liên quan', en: 'Related Electrical Knowledge' },
-    intro: { vi: 'Tham khảo các chủ đề kỹ thuật về tủ điện điều khiển, cáp điện và tính toán phụ tải.', en: 'Explore technical topics covering electrical panels, cable schedules and load sizing.' },
+    heading: {
+      vi: 'Kiến thức điện công nghiệp liên quan',
+      en: 'Related Electrical Knowledge',
+    },
+    intro: {
+      vi: 'Tham khảo các chủ đề kỹ thuật đã xuất bản về tủ điện điều khiển, Cable Schedule, dòng định mức động cơ và sụt áp tuyến cáp.',
+      en: 'Explore published technical resources covering electrical panels, cable schedules, motor rated current and voltage drop.',
+    },
     topics: {
       vi: ['Tủ điện điều khiển', 'Cable Schedule', 'Sụt áp tuyến cáp', 'Dòng định mức động cơ', 'Single Line Diagram'],
       en: ['Electrical Panels', 'Cable Schedule', 'Voltage Drop', 'Motor Rated Current', 'Single Line Diagram'],
     },
     matchSlugs: ['tu-dien', 'cable-schedule', 'dong-co', 'sut-ap', 'motor'],
     fallbackLabel: {
-      vi: 'Các bài viết chi tiết về kỹ thuật điện công nghiệp đang được rà soát trước khi xuất bản. Bạn có thể xem nội dung hiện hành tại Thư viện kiến thức.',
-      en: 'Detailed electrical engineering articles are under editorial review. Visit the Knowledge Hub for published resources.',
+      vi: 'Các bài viết chi tiết về kỹ thuật điện công nghiệp đang được biên tập trước khi xuất bản. Bạn có thể xem nội dung hiện hành tại Thư viện kiến thức.',
+      en: 'Detailed electrical engineering articles are undergoing editorial review. Visit the Knowledge Hub for published resources.',
     },
-    hubLinkLabel: { vi: 'Mở thư viện kiến thức kỹ thuật', en: 'Browse Technical Knowledge Hub' },
+    hubLinkLabel: {
+      vi: 'Mở thư viện kiến thức kỹ thuật',
+      en: 'Browse Technical Knowledge Hub',
+    },
   },
   relatedTools: {
-    heading: { vi: 'Công cụ tính toán điện liên quan', en: 'Related Electrical Calculators' },
-    intro: { vi: 'Sử dụng nhanh công cụ ước tính dòng định mức động cơ và kiểm tra sụt áp sơ bộ.', en: 'Use free calculators for preliminary motor rated current and voltage drop estimation.' },
+    heading: {
+      vi: 'Công cụ tính toán điện liên quan',
+      en: 'Related Electrical Calculators',
+    },
+    intro: {
+      vi: 'Ước tính nhanh dòng điện định mức động cơ và sụt áp tuyến cáp sơ bộ trước khi lập bảng phụ tải chi tiết.',
+      en: 'Quickly estimate motor rated current and preliminary cable voltage drop ahead of detailed load list verification.',
+    },
     toolSlugs: ['motor-rated-current', 'voltage-drop'],
   },
   faq: {
-    heading: { vi: 'Câu hỏi thường gặp về kỹ thuật điện', en: 'Industrial Electrical FAQs' },
-    intro: { vi: 'Các vấn đề thường gặp khi chuẩn bị hồ sơ điện hạ thế và báo giá tủ bảng.', en: 'Common questions on LV electrical documentation and panel quotation preparation.' },
+    heading: {
+      vi: 'Câu hỏi thường gặp về kỹ thuật điện công nghiệp',
+      en: 'Industrial Electrical Engineering FAQs',
+    },
+    intro: {
+      vi: 'Giải đáp thực tế về phạm vi hồ sơ, thiết kế tủ MCC, rà soát giao diện Điện – Điều khiển và phương thức hợp tác.',
+      en: 'Practical answers covering engineering deliverables, MCC panel scoping, MCC-to-PLC interface reviews and engagement terms.',
+    },
     items: [
-      { question: { vi: 'Chỉ biết động cơ 15 kW, 400 V 3 pha có chốt được cỡ cáp và CB ngay không?', en: 'Can final cable size and breaker rating be finalized from 15 kW / 400 V alone?' }, answer: { vi: 'Chưa đủ. Cần bổ sung hiệu suất (η), hệ số công suất (cos φ), phương thức khởi động, chiều dài/tuyến cáp, chế độ vận hành và điều kiện lắp đặt để tính toán chính xác theo tiêu chuẩn áp dụng.', en: 'No. Efficiency (η), power factor (cos φ), starting method, cable length/route, operating duty and installation conditions are required before finalizing sizing under applicable standards.' } },
-      { question: { vi: 'Sự khác nhau giữa tủ MDB, DB và MCC là gì?', en: 'How do MDB, DB and MCC panels differ?' }, answer: { vi: 'MDB là tủ phân phối tổng nhận nguồn chính; DB là tủ phân phối nhánh cho chiếu sáng/ổ cắm/tải nhỏ; MCC là tủ trung tâm điều khiển động cơ tích hợp khởi động từ, bảo vệ hoặc VFD cho các tải động lực.', en: 'MDB is the main distribution board; DB distributes power to smaller branch loads; MCC centralizes motor starters, protection devices and VFDs for industrial motor feeders.' } },
-      { question: { vi: 'Cần cung cấp gì để bắt đầu lập Single Line Diagram (SLD)?', en: 'What inputs are needed to draft a Single Line Diagram?' }, answer: { vi: 'Cần danh sách phụ tải (công suất, điện áp, số pha), nguồn cấp hiện có, phân nhóm tủ chính/tủ phụ và yêu cầu dự phòng công suất hoặc đo đếm điện năng.', en: 'Supply rating, equipment load list (kW, voltage, phase), grouping into main/sub-panels and any metering or spare-capacity requirements.' } },
-      { question: { vi: 'Cable Schedule mang lại lợi ích gì cho công trường?', en: 'How does a Cable Schedule support site execution?' }, answer: { vi: 'Nó thống nhất mã cáp, tuyến đi, điểm đầu–cuối và loại cáp, giúp đội thi công kéo cáp, bấm đầu cốt và nghiệm thu thông mạch không bị nhầm lẫn.', en: 'It provides a single reference for cable tags, routes, origins, destinations and cable types, minimizing pulling and termination errors.' } },
-      { question: { vi: 'Hồ sơ tủ điện có thể dùng để gửi báo giá nhiều nhà cung cấp không?', en: 'Can the panel documentation support multi-vendor bidding?' }, answer: { vi: 'Có. SLD, Panel Schedule, GA và BOM được lập rõ ràng giúp việc so sánh báo giá giữa các xưởng tủ công bằng và minh bạch.', en: 'Yes. Standardized SLDs, schedules, GA layouts and BOMs allow fair, apples-to-apples comparisons across panel builders.' } },
-      { question: { vi: 'Có thể phân biệt giữa dịch vụ điện công nghiệp tổng thể và thiết kế tủ điện không?', en: 'How do Industrial Electrical Engineering and Panel Design enquiries differ?' }, answer: { vi: 'Yêu cầu "Industrial Electrical Engineering" phù hợp cho cả hệ thống phân phối, tải, tuyến cáp và tính toán; tùy chọn "Electrical Panel Design" tập trung riêng vào hồ sơ tủ bảng.', en: 'Use "Industrial Electrical Engineering" for system-wide distribution, load, cable and calculation scopes, or "Electrical Panel Design" for panel-focused enquiries.' } },
-      { question: { vi: 'HAILAM có cung cấp biểu mẫu kiểm tra trước khi đóng điện không?', en: 'Do you provide pre-energization testing templates?' }, answer: { vi: 'Có. Hồ sơ bàn giao có thể đính kèm checklist kiểm tra cách điện, thông mạch, xiết lực thanh cái, nhãn mạch và kiểm tra tín hiệu điều khiển.', en: 'Yes. Packages can include structured sheets for insulation resistance, continuity, labeling, torque checks and control-circuit verification.' } },
-      { question: { vi: 'Hồ sơ điện có thể xuất theo định dạng CAD và Excel song ngữ không?', en: 'Can electrical packages be delivered in bilingual CAD and Excel?' }, answer: { vi: 'Có. Các bản vẽ DWG/PDF và bảng tính XLSX có thể trình bày bằng tiếng Việt, tiếng Anh hoặc song ngữ theo yêu cầu dự án.', en: 'Yes. DWG/PDF drawings and XLSX registers can be issued in Vietnamese, English or bilingual formats.' } },
+      {
+        question: {
+          vi: 'Hải Lam E&C cung cấp những hồ sơ kỹ thuật điện nào?',
+          en: 'What electrical engineering deliverables does Hải Lam E&C provide?',
+        },
+        answer: {
+          vi: 'Danh mục có thể bao gồm Electrical Load List, Single Line Diagram, Electrical Equipment Schedule, Panel Schedule, Panel GA, Power & Control Schematic, BOM, Cable Schedule, Wiring & Termination Diagram, MCC–PLC Interface List, Discrepancy Register và biểu mẫu Inspection & Testing tùy theo phạm vi hợp đồng.',
+          en: 'Available deliverables include Electrical Load Lists, SLDs, Equipment Schedules, Panel Schedules, Panel GAs, Power & Control Schematics, BOMs, Cable Schedules, Wiring & Termination Diagrams, MCC–PLC Interface Lists, Discrepancy Registers and Inspection & Testing templates per agreed scope.',
+        },
+      },
+      {
+        question: {
+          vi: 'Có thể yêu cầu riêng Electrical Load List hoặc Single Line Diagram không?',
+          en: 'Can I request only an Electrical Load List or Single Line Diagram?',
+        },
+        answer: {
+          vi: 'Có. Bạn có thể đặt riêng từng hạng mục hoặc gói nhỏ như Electrical Load List (IE-02), SLD (IE-01) hay Cable Schedule (IE-04) mà không bắt buộc đặt trọn bộ 12 hồ sơ bàn giao.',
+          en: 'Yes. Individual items or focused scopes such as an Electrical Load List (IE-02), SLD (IE-01) or Cable Schedule (IE-04) can be commissioned separately without ordering all twelve deliverables.',
+        },
+      },
+      {
+        question: {
+          vi: 'Cần thông tin gì để báo giá thiết kế tủ MCC?',
+          en: 'What information is needed for an MCC panel design quotation?',
+        },
+        answer: {
+          vi: 'Thông tin hữu ích gồm số lượng tủ, danh sách tải và động cơ (công suất, điện áp, số pha), phương thức khởi động (DOL, Star-Delta, Soft Starter, VFD), yêu cầu tín hiệu giao tiếp PLC/SCADA, điều kiện lắp đặt và phạm vi hồ sơ cần nhận. Nếu chưa đủ toàn bộ, bạn vẫn có thể gửi mô tả sơ bộ để trao đổi trước.',
+          en: 'Helpful details include panel count, load/motor list (rating, voltage, phase), starting methods (DOL, Star-Delta, Soft Starter, VFD), PLC/SCADA signal requirements, installation conditions and expected deliverables. Partial information is fine to start an initial discussion.',
+        },
+      },
+      {
+        question: {
+          vi: 'Có thể rà soát giao diện giữa MCC và PLC không?',
+          en: 'Can Hải Lam E&C review the interface between MCC panels and PLC systems?',
+        },
+        answer: {
+          vi: 'Có. Gói IE-05 chuyên đối chiếu sơ đồ điều khiển MCC với PLC I/O List về các tín hiệu Run/Trip, Start/Stop, Local/Remote, Ready/Available, điều khiển VFD, giao diện đấu dây cứng/truyền thông và liên động điện, sau đó lập danh mục sai khác để các bên thống nhất xử lý.',
+          en: 'Yes. Work package IE-05 cross-checks MCC schematics against PLC I/O lists across Run/Trip, Start/Stop, Local/Remote, Ready/Available, VFD signals, hardwired/comms links and electrical interlocks, issuing a discrepancy register for team reconciliation.',
+        },
+      },
+      {
+        question: {
+          vi: 'Có hỗ trợ cập nhật bản vẽ điện và Cable Schedule hiện hữu không?',
+          en: 'Do you support updating existing electrical drawings and Cable Schedules?',
+        },
+        answer: {
+          vi: 'Có. Khi bạn nâng cấp hệ thống điện, thay thế động cơ hoặc tích hợp thêm VFD, chúng tôi có thể hỗ trợ rà soát và cập nhật SLD, Panel Schedule, Cable Schedule và sơ đồ đấu nối dựa trên hồ sơ hiện có cùng thông tin đánh dấu (redline) bạn cung cấp.',
+          en: 'Yes. For electrical upgrades, motor replacements or VFD additions, we can review and update SLDs, panel schedules, cable schedules and wiring diagrams based on existing files and client-supplied redlines.',
+        },
+      },
+      {
+        question: {
+          vi: 'Hải Lam E&C có trực tiếp gia công và lắp ráp tủ điện không?',
+          en: 'Does Hải Lam E&C directly fabricate and assemble electrical panels?',
+        },
+        answer: {
+          vi: 'Hải Lam E&C tập trung vào thiết kế kỹ thuật, lập hồ sơ tủ điện và phối hợp giao diện điều khiển. Đối với yêu cầu cung cấp thiết bị, gia công, lắp ráp và thử nghiệm, phương án thực hiện và trách nhiệm của các bên sẽ được xác định cụ thể trong báo giá từng dự án.',
+          en: 'Hải Lam E&C focuses on electrical engineering, panel documentation and control interface coordination. Where equipment supply, panel fabrication, assembly or testing is required, the delivery arrangement and responsibilities of each party are defined in the project quotation.',
+        },
+      },
+      {
+        question: {
+          vi: 'Có thể xem hồ sơ mẫu trước khi hợp tác không?',
+          en: 'Can I review sample deliverables before starting a project?',
+        },
+        answer: {
+          vi: 'Có. Bạn có thể gửi yêu cầu qua nút "Yêu cầu hồ sơ mẫu" để trao đổi về định dạng minh họa phù hợp (như cấu trúc Load List, SLD, Panel Schedule hoặc MCC–PLC Interface List). Tài liệu mẫu không chứa dữ liệu bảo mật của dự án khách hàng khác.',
+          en: 'Yes. Use the "Request Sample Documents" button to request illustrative format previews (such as Load List, SLD, Panel Schedule or MCC–PLC Interface List structures). Sample previews exclude confidential client project data.',
+        },
+      },
+      {
+        question: {
+          vi: 'Chi phí và thời gian thực hiện được xác định thế nào?',
+          en: 'How are quotation cost and project schedule determined?',
+        },
+        answer: {
+          vi: 'Chi phí và tiến độ được xác định riêng cho từng báo giá dựa trên phạm vi gói công việc (IE-01 đến IE-05), số lượng tủ và lộ tải, mức độ đầy đủ của dữ liệu đầu vào, định dạng bàn giao và số vòng review thống nhất. Chúng tôi không áp dụng bảng giá cố định hay cam kết thời gian chung trước khi xem xét đầu vào thực tế.',
+          en: 'Cost and schedule are confirmed individually per quotation based on selected work packages (IE-01 through IE-05), panel and feeder counts, input completeness, required formats and agreed review cycles. No generic flat rates or unconfirmed turnaround times are published.',
+        },
+      },
     ],
   },
   finalCta: {
-    heading: { vi: 'Cần hỗ trợ hồ sơ điện công nghiệp?', en: 'Need Industrial Electrical Engineering Support?' },
-    description: { vi: 'Gửi danh sách tải, SLD sơ bộ hoặc yêu cầu tủ điện để HAILAM E&C tư vấn phạm vi phù hợp.', en: 'Share your load list, preliminary SLD or panel scope to discuss a suitable engineering proposal.' },
-    primaryCta: { vi: 'Yêu cầu báo giá điện', en: 'Request an Electrical Quote' },
-    secondaryCta: { vi: 'Trao đổi kỹ thuật', en: 'Request Consultation' },
+    heading: {
+      vi: 'Cần lập hồ sơ điện hoặc rà soát giao diện MCC–PLC?',
+      en: 'Need Electrical Engineering or MCC–PLC Interface Support?',
+    },
+    description: {
+      vi: 'Chia sẻ danh sách phụ tải, số lượng tủ hoặc nhu cầu rà soát giao diện để Hải Lam E&C đề xuất gói công việc và danh mục bàn giao phù hợp.',
+      en: 'Share your preliminary load scope, panel count or interface review needs so Hải Lam E&C can propose an appropriate work package and deliverable list.',
+    },
+    primaryCta: {
+      vi: 'Yêu cầu báo giá điện',
+      en: 'Request a Quote',
+    },
+    secondaryCta: {
+      vi: 'Trao đổi kỹ thuật',
+      en: 'Request Consultation',
+    },
   },
 };

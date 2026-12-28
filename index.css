@@ -444,11 +444,6 @@ section[id],
     min-height: 44px;
   }
 
-  .about-feature-img {
-    height: 280px !important;
-    box-shadow: 8px 8px 0 var(--primary) !important;
-  }
-
   .footer-grid {
     gap: 32px;
     margin-bottom: 32px;
@@ -1683,47 +1678,6 @@ header.site-header {
   margin-bottom: var(--hl-space-4);
 }
 
-#about .about-cta-box {
-  background-color: var(--hl-background);
-  padding: var(--hl-space-6);
-  border: 1px solid var(--hl-border);
-  border-left: 4px solid var(--hl-forest);
-  border-radius: var(--hl-radius-md);
-  margin-top: var(--hl-space-4);
-}
-
-#about .about-cta-title {
-  margin-bottom: var(--hl-space-3);
-  font-weight: var(--hl-weight-bold);
-  color: var(--hl-graphite);
-}
-
-#about .about-cta-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-#about .about-cta-list li {
-  margin-bottom: var(--hl-space-2);
-}
-
-#about .about-cta-list li:last-child {
-  margin-bottom: 0;
-}
-
-#about .about-cta-list a {
-  color: var(--hl-forest);
-  text-decoration: underline;
-  text-decoration-color: var(--hl-green);
-  text-underline-offset: 3px;
-  font-weight: var(--hl-weight-semibold);
-}
-
-#about .about-cta-list a:hover {
-  color: var(--hl-green);
-}
-
 #about .about-media-col {
   display: flex;
   align-items: center;
@@ -2523,5 +2477,323 @@ header.site-header img.site-logo {
 @media (prefers-reduced-motion: reduce) {
   .top-bar a[href^="tel:"] {
     transition: none;
+  }
+}
+
+/* =========================================
+   PHASE 12J.2 — PREMIUM CORPORATE ABOUT SECTION
+   Two Strategic Business Pillars (Scoped to #about.hl-about)
+   ========================================= */
+
+#about.hl-about {
+  background-color: #FFFFFF;
+  color: #202B29;
+  padding: 44px 0;
+}
+
+#about.hl-about .hl-about-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+#about.hl-about .hl-about-content {
+  min-width: 0;
+}
+
+#about.hl-about .section-title {
+  margin-bottom: 18px;
+  font-size: clamp(1.625rem, 1.35rem + 1.15vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #0F2420;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+
+#about.hl-about .section-title::after {
+  width: 56px;
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: #2F7D62;
+}
+
+#about.hl-about .about-copy {
+  margin-bottom: 0;
+  color: #202B29;
+}
+
+#about.hl-about .about-copy > p.hl-about-intro,
+#about.hl-about .hl-about-intro {
+  margin: 0;
+  max-width: 58ch;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  line-height: 1.72;
+  color: #202B29;
+  overflow-wrap: break-word;
+}
+
+#about.hl-about .hl-about-intro strong {
+  color: #2F7D62;
+  font-weight: 700;
+}
+
+#about.hl-about .about-media-col.hl-about-media {
+  min-width: 0;
+  width: 100%;
+  display: block;
+}
+
+#about.hl-about .about-feature-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #DCE6E2;
+  box-shadow: none;
+}
+
+#about.hl-about .hl-about-pillars {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+  align-items: stretch;
+}
+
+#about.hl-about .hl-about-pillar {
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #F1F6F4;
+  border: 1px solid #DCE6E2;
+  border-top: 3px solid #2F7D62;
+  border-radius: 8px;
+  padding: 22px 20px;
+  box-shadow: none;
+}
+
+#about.hl-about .hl-about-pillar-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+#about.hl-about .hl-about-pillar-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+}
+
+#about.hl-about .hl-about-pillar-index {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: #2F7D62;
+  padding-top: 2px;
+}
+
+#about.hl-about .hl-about-pillar-title {
+  margin: 0 0 12px;
+  font-size: clamp(1.125rem, 1rem + 0.45vw, 1.4375rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #0F2420;
+  overflow-wrap: break-word;
+}
+
+#about.hl-about .hl-about-pillar-description {
+  margin: 0 0 24px;
+  font-size: clamp(0.9375rem, 0.91rem + 0.14vw, 1.03125rem);
+  line-height: 1.65;
+  color: #202B29;
+  overflow-wrap: break-word;
+}
+
+#about.hl-about .hl-about-pillar-cta {
+  box-sizing: border-box;
+  margin-top: auto;
+  width: 100%;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.005em;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: break-word;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+#about.hl-about .hl-about-pillar-cta--project {
+  background-color: #0F2420;
+  border-color: #0F2420;
+  color: #FFFFFF;
+}
+
+#about.hl-about .hl-about-pillar-cta--project:hover {
+  background-color: #16483B;
+  border-color: #16483B;
+  color: #FFFFFF;
+}
+
+#about.hl-about .hl-about-pillar-cta--project:active {
+  background-color: #0A1A17;
+  border-color: #0A1A17;
+  color: #FFFFFF;
+}
+
+#about.hl-about .hl-about-pillar-cta--project:focus-visible {
+  outline: 2px solid #2F7D62;
+  outline-offset: 3px;
+}
+
+#about.hl-about .hl-about-pillar-cta--outsourcing {
+  background-color: #C81010;
+  border-color: #C81010;
+  color: #FFFFFF;
+}
+
+#about.hl-about .hl-about-pillar-cta--outsourcing:hover {
+  background-color: #A90D0D;
+  border-color: #A90D0D;
+  color: #FFFFFF;
+}
+
+#about.hl-about .hl-about-pillar-cta--outsourcing:active {
+  background-color: #8E0B0B;
+  border-color: #8E0B0B;
+  color: #FFFFFF;
+}
+
+#about.hl-about .hl-about-pillar-cta--outsourcing:focus-visible {
+  outline: 2px solid #C81010;
+  outline-offset: 3px;
+}
+
+#about.hl-about .hl-about-pillar-cta-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  transition: transform 180ms ease;
+}
+
+#about.hl-about .hl-about-pillar-cta-icon * {
+  pointer-events: none;
+}
+
+#about.hl-about .hl-about-pillar-cta:hover .hl-about-pillar-cta-icon {
+  transform: translateX(3px);
+}
+
+#about.hl-about .stats-grid {
+  margin-top: 32px;
+}
+
+@media (max-width: 480px) {
+  #about.hl-about {
+    padding: 36px 0;
+  }
+
+  #about.hl-about .hl-about-pillars {
+    margin-top: 24px;
+  }
+
+  #about.hl-about .hl-about-pillar {
+    padding: 20px;
+  }
+}
+
+@media (min-width: 768px) {
+  #about.hl-about {
+    padding: 56px 0;
+  }
+
+  #about.hl-about .hl-about-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 36px;
+  }
+
+  #about.hl-about .hl-about-pillar {
+    padding: 26px 24px;
+  }
+
+  #about.hl-about .hl-about-pillar-cta {
+    width: auto;
+    align-self: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 12px 20px;
+    font-size: 0.96875rem;
+  }
+
+  #about.hl-about .stats-grid {
+    margin-top: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  #about.hl-about {
+    padding: 80px 0;
+  }
+
+  #about.hl-about .hl-about-overview {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  #about.hl-about .hl-about-pillars {
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  #about.hl-about .hl-about-pillar {
+    padding: 32px;
+  }
+}
+
+@media (min-width: 1200px) {
+  #about.hl-about .hl-about-overview {
+    gap: 56px;
+  }
+
+  #about.hl-about .hl-about-pillars {
+    gap: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #about.hl-about .hl-about-pillar-cta,
+  #about.hl-about .hl-about-pillar-cta-icon {
+    transition: none;
+  }
+
+  #about.hl-about .hl-about-pillar-cta:hover .hl-about-pillar-cta-icon {
+    transform: none;
   }
 }

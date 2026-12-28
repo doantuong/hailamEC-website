@@ -96,18 +96,6 @@ function getHeroLang(root: HTMLElement): HeroLang {
   return document.documentElement.lang.toLowerCase().startsWith('en') ? 'en' : 'vi';
 }
 
-function isReducedMotionPreferred(): boolean {
-  try {
-    return (
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    );
-  } catch {
-    return false;
-  }
-}
-
 function padTwo(num: number): string {
   return String(num).padStart(2, '0');
 }
@@ -146,9 +134,14 @@ function loadSlideImage(slideEl: HTMLElement): Promise<void> {
 
   return new Promise<void>((resolve) => {
     let settled = false;
+    let fallbackTimerId: number | null = null;
     const finish = () => {
       if (settled) return;
       settled = true;
+      if (fallbackTimerId !== null && typeof window !== 'undefined') {
+        window.clearTimeout(fallbackTimerId);
+        fallbackTimerId = null;
+      }
       resolve();
     };
 
@@ -177,7 +170,7 @@ function loadSlideImage(slideEl: HTMLElement): Promise<void> {
     );
 
     if (typeof window !== 'undefined') {
-      window.setTimeout(finish, 3000);
+      fallbackTimerId = window.setTimeout(finish, 3000);
     }
   });
 }
@@ -217,8 +210,6 @@ export function initHeroSlider(
   const total = slides.length;
   const lang = getHeroLang(root);
   const intervalMs = options.intervalMs ?? HERO_AUTOPLAY_INTERVAL_MS;
-  const respectReducedMotion = options.respectReducedMotion !== false;
-  const reducedMotion = respectReducedMotion && isReducedMotionPreferred();
   const storage = safeGetStorage(options.storage);
 
   const counterCurrent = root.querySelector<HTMLElement>('[data-hl-hero-current]');
@@ -229,7 +220,8 @@ export function initHeroSlider(
 
   const initialRestored = consumeLanguageSwitchSlideIndex(total, storage);
   let currentIndex = initialRestored ?? 0;
-  let manuallyPaused = reducedMotion;
+  // Autoplay is enabled by default on fresh visits; motion effects are controlled independently via CSS.
+  let manuallyPaused = false;
   const hoveredControls = new Set<EventTarget>();
   let focusInside = false;
   let tabHidden = typeof document !== 'undefined' && document.hidden;
@@ -251,6 +243,74 @@ export function initHeroSlider(
   ) => {
     target.addEventListener(type, handler, opts);
     listeners.push(() => target.removeEventListener(type, handler, opts));
+  };
+
+  const isHeroActuallyInViewport = (): boolean | null => {
+    if (typeof window === 'undefined' || typeof root.getBoundingClientRect !== 'function') {
+      return null;
+    }
+    const rect = root.getBoundingClientRect();
+    const viewportHeight =
+      window.innerHeight ||
+      (typeof document !== 'undefined' ? document.documentElement?.clientHeight : 0) ||
+      0;
+    if (rect.height <= 0 || viewportHeight <= 0) return null;
+    return rect.bottom > 0 && rect.top < viewportHeight;
+  };
+
+  const pruneStaleInteractionState = () => {
+    for (const target of Array.from(hoveredControls)) {
+      const el = target as HTMLElement | null;
+      if (!el) {
+        hoveredControls.delete(target);
+        continue;
+      }
+      if ('isConnected' in el && el.isConnected === false) {
+        hoveredControls.delete(target);
+        continue;
+      }
+      if (typeof root.contains === 'function' && !root.contains(el)) {
+        hoveredControls.delete(target);
+        continue;
+      }
+      if (typeof el.closest === 'function') {
+        const slide = el.closest('.hl-hero-slide');
+        if (slide && (slide.getAttribute('aria-hidden') === 'true' || slide.hasAttribute('inert'))) {
+          hoveredControls.delete(target);
+          continue;
+        }
+      }
+      if (typeof el.matches === 'function') {
+        try {
+          if (!el.matches(':hover')) {
+            hoveredControls.delete(target);
+          }
+        } catch {
+          // Ignore unsupported selector errors in minimal DOM environments.
+        }
+      }
+    }
+
+    if (focusInside && typeof document !== 'undefined') {
+      const active = document.activeElement as HTMLElement | null;
+      if (active) {
+        if (typeof root.contains === 'function' && !root.contains(active)) {
+          focusInside = false;
+        } else if (typeof active.matches === 'function') {
+          try {
+            if (!active.matches(':focus-visible')) {
+              focusInside = false;
+            }
+          } catch {
+            // Preserve focus pause if :focus-visible is unavailable.
+          }
+        }
+      }
+    }
+
+    if (typeof document !== 'undefined') {
+      tabHidden = Boolean(document.hidden);
+    }
   };
 
   const isEffectivelyPaused = () =>
@@ -288,6 +348,7 @@ export function initHeroSlider(
 
   const scheduleAutoplay = () => {
     clearTimers();
+    pruneStaleInteractionState();
     updateNavUi();
     if (destroyed || isEffectivelyPaused() || total <= 1) {
       return;
@@ -297,8 +358,11 @@ export function initHeroSlider(
     autoplayTimer = window.setTimeout(() => {
       autoplayTimer = null;
       elapsedMs = 0;
+      pruneStaleInteractionState();
       if (!destroyed && !isEffectivelyPaused()) {
         goTo(currentIndex + 1, { userInitiated: false });
+      } else {
+        updateNavUi();
       }
     }, remaining);
   };
@@ -317,6 +381,17 @@ export function initHeroSlider(
   const playInternal = (manual = false) => {
     if (manual) {
       manuallyPaused = false;
+      // Explicit Play overrides lingering hover/focus state on Hero controls
+      // and starts a clean full interval so the slide advances deterministically.
+      hoveredControls.clear();
+      focusInside = false;
+      elapsedMs = 0;
+      if (typeof document !== 'undefined') {
+        tabHidden = Boolean(document.hidden);
+      }
+      if (!inViewport && isHeroActuallyInViewport() === true) {
+        inViewport = true;
+      }
     }
     scheduleAutoplay();
   };
@@ -434,15 +509,15 @@ export function initHeroSlider(
     bind(ctrl, 'pointerleave', (evt) => {
       const e = evt as PointerEvent;
       if (e.pointerType === 'mouse') {
-        hoveredControls.delete(ctrl);
-        if (hoveredControls.size === 0) {
+        const removed = hoveredControls.delete(ctrl);
+        if (removed && hoveredControls.size === 0) {
           scheduleAutoplay();
         }
       }
     });
     bind(ctrl, 'pointercancel', () => {
-      hoveredControls.delete(ctrl);
-      if (hoveredControls.size === 0) {
+      const removed = hoveredControls.delete(ctrl);
+      if (removed && hoveredControls.size === 0) {
         scheduleAutoplay();
       }
     });
@@ -472,6 +547,11 @@ export function initHeroSlider(
       if (!active || !root.contains(active)) {
         focusInside = false;
         scheduleAutoplay();
+      } else if (focusInside) {
+        pruneStaleInteractionState();
+        if (!focusInside) {
+          scheduleAutoplay();
+        }
       }
     }, 0);
   });
@@ -567,25 +647,8 @@ export function initHeroSlider(
     observer.observe(root);
   }
 
-  // Respect live changes to prefers-reduced-motion
-  let motionMql: MediaQueryList | null = null;
-  if (
-    respectReducedMotion &&
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function'
-  ) {
-    motionMql = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onMotionChange = (e: MediaQueryListEvent) => {
-      if (e.matches) {
-        manuallyPaused = true;
-        pauseInternal(true);
-      }
-    };
-    if (typeof motionMql.addEventListener === 'function') {
-      motionMql.addEventListener('change', onMotionChange);
-      listeners.push(() => motionMql?.removeEventListener('change', onMotionChange));
-    }
-  }
+  // Note: prefers-reduced-motion disables animations/transitions in hero-slider.css only;
+  // it must NOT set manuallyPaused = true or stop the owner-approved 3000ms autoplay.
 
   // Progressively preload Slide 02 after idle (never eagerly downloads all 12 images)
   if (total > 1) {

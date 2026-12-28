@@ -25,6 +25,10 @@ body {
 @media print {
   .print\:hidden,
   .calc-screen-only,
+  .hl-topbar,
+  .hl-site-header,
+  #hl-mobile-drawer,
+  #hl-mobile-drawer::backdrop,
   #hailamec-floating-contact-root,
   #hailam-consent-root,
   body > div > header,

@@ -19,6 +19,12 @@ export function ServiceFAQ({
   relatedServices = [],
 }: ServiceFAQProps) {
   const { relatedKnowledge, faq, finalCta } = service;
+  const relatedGridClass =
+    relatedServices.length === 1
+      ? 'grid-cols-1'
+      : relatedServices.length === 2 || relatedServices.length === 4
+        ? 'grid-cols-1 md:grid-cols-2'
+        : 'grid-cols-1 md:grid-cols-3';
 
   return (
     <>
@@ -134,11 +140,11 @@ export function ServiceFAQ({
               </h2>
               <p className="mt-2.5 text-[15px] leading-relaxed text-slate-600">
                 {lang === 'vi'
-                  ? 'Khám phá thêm các gói kỹ thuật bổ trợ trong hệ sinh thái dịch vụ công nghiệp của HAILAM E&C.'
-                  : 'Explore complementary engineering service packages across HAILAM E&C capabilities.'}
+                  ? 'Khám phá các dịch vụ kỹ thuật có thể kết hợp với phạm vi công việc của dự án.'
+                  : 'Explore complementary engineering services for your project requirements.'}
               </p>
             </div>
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            <div className={`mt-8 grid ${relatedGridClass} gap-4 sm:gap-5`}>
               {relatedServices.map((rel) => (
                 <a
                   key={rel.slug}

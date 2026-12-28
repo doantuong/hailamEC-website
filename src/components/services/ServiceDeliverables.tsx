@@ -107,6 +107,30 @@ export function ServiceDeliverables({ service, lang }: ServiceDeliverablesProps)
               </p>
             </div>
 
+            <p className="md:hidden print:hidden px-4 py-2 bg-[#F9FBFA] border-b border-slate-200 text-xs font-medium text-[#2F7D62] flex items-center gap-1.5">
+              <svg
+                viewBox="0 0 16 16"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="shrink-0"
+              >
+                <path d="M5 4L2 8l3 4" />
+                <path d="M11 4l3 4-3 4" />
+                <line x1="2.5" y1="8" x2="13.5" y2="8" />
+              </svg>
+              <span>
+                {lang === 'vi'
+                  ? 'Vuốt ngang để xem đầy đủ bảng dữ liệu'
+                  : 'Swipe horizontally to view the full table'}
+              </span>
+            </p>
+
             <div className="overflow-x-auto">
               <table className="w-full min-w-[620px] border-collapse text-left text-[13.5px]">
                 <thead>

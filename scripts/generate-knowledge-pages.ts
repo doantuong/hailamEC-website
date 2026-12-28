@@ -32,6 +32,7 @@ import type {
   KnowledgeArticle,
   Lang,
 } from '../src/knowledge/types';
+import { renderSiteHeader, renderSiteHeaderNoJsStyle } from './lib/render-site-header';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -59,39 +60,14 @@ function escapeHtml(raw: string): string {
     .replace(/"/g, '&quot;');
 }
 
-function buildHeader(lang: Lang, peerHref: string): string {
-  const homeHref = `/${lang}/`;
-  const toolsHref = `/${lang}/tools/`;
-  const knowledgeHref = `/${lang}/knowledge/`;
-  return `<header class="bg-[#101B1A] text-[#F5F8F7] border-b border-[#55E6C1]/20 print:hidden">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
-        <a href="${homeHref}" class="inline-flex items-center gap-2.5 text-base sm:text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 hover:text-[#55E6C1] transition-colors">
-          <img src="/hailam-ec-logo.png" alt="HAILAM E&amp;C Logo" width="40" height="26" class="h-6 w-auto object-contain" />
-          <span>HAILAM E&amp;C</span>
-        </a>
-        <nav class="hidden lg:flex items-center lg:gap-6 text-sm font-medium text-slate-300" aria-label="${lang === 'vi' ? 'Điều hướng chính' : 'Primary navigation'}">
-          <a href="${homeHref}" class="hover:text-white transition-colors whitespace-nowrap shrink-0">${lang === 'vi' ? 'Trang chủ' : 'Home'}</a>
-          <a href="${knowledgeHref}" class="text-[#55E6C1] whitespace-nowrap shrink-0">${lang === 'vi' ? 'Kiến thức kỹ thuật' : 'Technical Knowledge'}</a>
-          <a href="${toolsHref}" class="hover:text-white transition-colors whitespace-nowrap shrink-0">${lang === 'vi' ? 'Công cụ kỹ thuật' : 'Calculators &amp; Tools'}</a>
-          <a href="/${lang}/#services" class="hover:text-white transition-colors whitespace-nowrap shrink-0">${lang === 'vi' ? 'Dịch vụ' : 'Services'}</a>
-          <a href="${peerHref}" hreflang="${lang === 'vi' ? 'en' : 'vi'}" class="hover:text-white transition-colors whitespace-nowrap shrink-0">${lang === 'vi' ? 'English' : 'Tiếng Việt'}</a>
-        </nav>
-        <div class="flex items-center gap-3 shrink-0">
-          <a href="${peerHref}" hreflang="${lang === 'vi' ? 'en' : 'vi'}" class="lg:hidden text-xs font-semibold text-[#55E6C1] whitespace-nowrap shrink-0">${lang === 'vi' ? 'EN' : 'VI'}</a>
-          <a href="/${lang}/#contact" class="px-3.5 py-2 min-h-[38px] inline-flex items-center text-xs font-semibold text-white bg-[#C81010] hover:bg-[#A30E0E] rounded transition-colors whitespace-nowrap shrink-0">${lang === 'vi' ? 'Yêu cầu báo giá' : 'Request Quote'}</a>
-        </div>
-      </div>
-    </header>`;
-}
-
 function buildFooter(lang: Lang): string {
   const homeHref = `/${lang}/`;
   const knowledgeHref = `/${lang}/knowledge/`;
   const toolsHref = `/${lang}/tools/`;
   const tagline =
     lang === 'vi'
-      ? 'Design &amp; Build – Turnkey Engineering Solutions. Đồng hành cùng sự phát triển bền vững của nền công nghiệp Việt Nam.'
-      : "Design &amp; Build – Turnkey Engineering Solutions. Accompanying the sustainable development of Vietnam's industry.";
+      ? 'Đo lường &amp; Điều khiển · Tự động hóa · Điện công nghiệp<br />Giải pháp kỹ thuật dự án và dịch vụ kỹ thuật thuê ngoài.'
+      : 'Instrumentation &amp; Control · Automation · Industrial Electrical<br />Industrial Engineering &amp; Remote Engineering Services.';
   const hqAddress =
     lang === 'vi'
       ? 'The Verosa Park, TP. Hồ Chí Minh, Việt Nam.'
@@ -101,15 +77,13 @@ function buildFooter(lang: Lang): string {
       ? 'TM1-14 Chế Lan Viên, KĐT Đông Bắc K1, Phường Đông Hải, Khánh Hòa, Việt Nam.'
       : 'TM1-14, Che Lan Vien Street, Dong Bac K1 Urban Area, Dong Hai Ward, Khanh Hoa, Vietnam.';
   const copyright =
-    lang === 'vi'
-      ? '&copy; 2023 Hải Lam Engineering &amp; Construction. All Rights Reserved.'
-      : '&copy; 2023 Hai Lam Engineering &amp; Construction. All Rights Reserved.';
+    '&copy; 2023 Hải Lam Engineering &amp; Construction. All Rights Reserved.';
 
   return `<footer class="mt-12 border-t border-[#55E6C1]/20 bg-[#101B1A] text-slate-300">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
           <div>
-            <p class="text-base font-bold text-white">HAILAM E&amp;C</p>
+            <p class="text-base font-bold text-white">Hải Lam E&amp;C</p>
             <p class="mt-2 text-xs leading-relaxed text-slate-300">${tagline}</p>
             <p class="mt-3 text-xs text-slate-400">
               ${lang === 'vi' ? 'Mã số thuế' : 'Tax Code'}: 0319184714
@@ -215,7 +189,7 @@ function buildHubStaticFallback(
           <nav aria-label="Breadcrumb" class="mb-3 text-xs text-slate-600">
             <a href="/${lang}/">${lang === 'vi' ? 'Trang chủ' : 'Home'}</a> / <span>${lang === 'vi' ? 'Kiến thức kỹ thuật' : 'Technical Knowledge'}</span>
           </nav>
-          <p class="text-[11px] font-semibold uppercase tracking-widest text-[#087F65]">HAILAM E&amp;C | ENGINEERING KNOWLEDGE</p>
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-[#087F65]">Hải Lam E&amp;C | ENGINEERING KNOWLEDGE</p>
           <h1 class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#101B1A]">${fallbackH1}</h1>
           <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">${fallbackDesc}</p>
           <p class="mt-3 text-xs text-slate-500">${activeCatText}</p>
@@ -241,7 +215,7 @@ ${toolLinks}
           <p class="mt-1.5 text-sm text-slate-300">${
             lang === 'vi'
               ? 'Trao đổi với kỹ sư Hải Lam E&amp;C về yêu cầu thiết kế, tích hợp hệ thống và giải pháp kỹ thuật phù hợp.'
-              : 'Discuss your design, system integration and engineering requirements with HAILAM E&amp;C.'
+              : 'Discuss your design, system integration and engineering requirements with Hải Lam E&amp;C.'
           }</p>
           <a href="/${lang}/?service=instrumentation-control&amp;intent=consultation#contact" class="mt-4 inline-flex items-center rounded bg-[#C81010] px-5 py-2.5 text-sm font-semibold text-white">${lang === 'vi' ? 'Trao đổi với kỹ sư' : 'Discuss Your Project'}</a>
         </section>
@@ -474,8 +448,8 @@ export function buildArticleDetailHtml(
 
   const contextualHeadings: Record<string, { vi: string; en: string }> = {
     'engineering-outsourcing': {
-      vi: 'Cần hỗ trợ lập hồ sơ E&I / I&C hoặc CAD/BIM?',
-      en: 'Need E&I / I&C Documentation or CAD/BIM Support?',
+      vi: 'Bạn cần hỗ trợ lập hoặc rà soát hồ sơ E&I và I&C?',
+      en: 'Need Support Preparing or Reviewing E&I and I&C Documents?',
     },
     'instrumentation-control': {
       vi: 'Đang lựa chọn hoặc thiết kế thiết bị đo lường I&C?',
@@ -535,14 +509,19 @@ export function buildArticleDetailHtml(
   const ctaHref = buildRfqHref(lang, serviceMapping.primaryService, serviceMapping.rfqIntent);
   const ctaButtonLabel = getRfqIntentCtaLabel(serviceMapping.rfqIntent, lang);
 
+  const contextualDescription =
+    serviceMapping.primaryService === 'engineering-outsourcing'
+      ? lang === 'vi'
+        ? 'Hỗ trợ Instrument Index, Instrument Datasheet, I/O List, Loop Diagram, Cable Schedule, Wiring Diagram, rà soát hồ sơ kỹ thuật, cập nhật Redline và As-built theo phạm vi dự án.'
+        : 'Support for Instrument Index, Instrument Datasheet, I/O List, Loop Diagram, Cable Schedule, Wiring Diagram, Engineering Document Review, Redline and As-built Support.'
+      : lang === 'vi'
+      ? 'Gửi thông tin sơ bộ về phạm vi dự án, thiết bị hoặc hồ sơ cần phối hợp để trao đổi trực tiếp cùng đội ngũ kỹ sư.'
+      : 'Share your project scope, instrumentation requirements, or deliverable package to discuss directly with our engineers.';
+
   const contextualEnquiryCardHtml = `<aside class="rounded-md border border-[#1E3F38] bg-[#0F2420] p-5 text-[#F5F8F7]">
-          <p class="knowledge-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#55E6C1]">HAILAM E&amp;C</p>
+          <p class="knowledge-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#55E6C1]">Hải Lam E&amp;C</p>
           <h2 class="mt-1.5 text-base font-bold leading-snug text-white">${escapeHtml(contextualHeading)}</h2>
-          <p class="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-[#CFE0DC]">${
-            lang === 'vi'
-              ? 'Gửi thông tin sơ bộ về phạm vi dự án, thiết bị hoặc hồ sơ cần phối hợp để trao đổi trực tiếp cùng đội ngũ kỹ sư.'
-              : 'Share your project scope, instrumentation requirements, or deliverable package to discuss directly with our engineers.'
-          }</p>
+          <p class="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-[#CFE0DC]">${escapeHtml(contextualDescription)}</p>
           <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2.5">
             <a href="${escapeHtml(ctaHref)}" class="inline-flex min-h-[40px] items-center rounded bg-[#C81010] hover:bg-[#A30E0E] transition-colors px-4 py-2 text-xs sm:text-sm font-semibold text-white">${escapeHtml(contextualButtonLabel)} &rarr;</a>
             ${
@@ -640,7 +619,7 @@ ${ownershipMarker}<html lang="${lang}">
   <link rel="alternate" hreflang="en" href="${enUrl}" />
   <link rel="alternate" hreflang="x-default" href="${viUrl}" />
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="HAILAM E&amp;C" />
+  <meta property="og:site_name" content="Hải Lam E&amp;C" />
   <meta property="og:locale" content="${ogLocale}" />
   <meta property="og:url" content="${canonicalUrl}" />
   <meta property="og:title" content="${escapeHtml(article.seoTitle[lang])}" />
@@ -657,11 +636,26 @@ ${JSON.stringify(jsonLd, null, 2)}
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+  <link rel="stylesheet" href="/src/knowledge.css">
+  <link rel="stylesheet" href="/src/navigation/site-header-base.css">
+  <link rel="stylesheet" href="/src/navigation/navigation.css">
+  <link rel="stylesheet" href="/src/navigation/mobile-drawer.css">
 </head>
 <body class="bg-[#F5F8F7] text-[#172322]">
   <div class="min-h-screen flex flex-col">
     ${previewBannerHtml}
-    ${buildHeader(lang, peerHref)}
+    ${renderSiteHeader({
+      lang,
+      pageKind: 'knowledge-detail',
+      pathname: `/${lang}/knowledge/${article.slug}/`,
+      baseUrl: '/',
+      alternateHref: peerHref,
+      showPortfolioLink: false,
+      includeTopBar: true,
+      includeLegacyFallbackNav: true,
+      includeMobileDrawerDialog: true,
+    })}
+    ${renderSiteHeaderNoJsStyle()}
     <main class="flex-1 w-full px-4 sm:px-6 py-6 sm:py-8">
       <article class="knowledge-article-shell mx-auto rounded-md border border-slate-200 bg-white px-5 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-9">
         <div class="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5 text-xs text-slate-600">
@@ -690,7 +684,7 @@ ${JSON.stringify(jsonLd, null, 2)}
               <p class="mt-1.5 text-sm leading-relaxed text-slate-300">${
                 lang === 'vi'
                   ? 'Trao đổi với kỹ sư Hải Lam E&amp;C về yêu cầu thiết kế, tích hợp hệ thống và giải pháp kỹ thuật phù hợp.'
-                  : 'Discuss your design, system integration and engineering requirements with HAILAM E&amp;C.'
+                  : 'Discuss your design, system integration and engineering requirements with Hải Lam E&amp;C.'
               }</p>
               <a href="${escapeHtml(ctaHref)}" class="mt-4 inline-flex items-center rounded bg-[#C81010] hover:bg-[#A30E0E] transition-colors px-5 py-2.5 text-sm font-semibold text-white">${escapeHtml(ctaButtonLabel)} &rarr;</a>
             </section>
@@ -717,12 +711,12 @@ export function buildHubPageHtml(lang: Lang, opts: PageRenderOptions = {}): stri
   const peerHref = lang === 'vi' ? '/en/knowledge/' : '/vi/knowledge/';
   const title =
     lang === 'vi'
-      ? 'Kiến thức kỹ thuật điện, I&C và tự động hóa | HAILAM E&C'
-      : 'Engineering Knowledge Hub | HAILAM E&C';
+      ? 'Kiến thức kỹ thuật điện, I&C và tự động hóa | Hải Lam E&C'
+      : 'Engineering Knowledge Hub | Hải Lam E&C';
   const description =
     lang === 'vi'
-      ? 'Thư viện kiến thức kỹ thuật của HAILAM E&C về điện công nghiệp, đo lường công nghiệp, PLC/SCADA, tự động hóa và quan trắc môi trường.'
-      : 'HAILAM E&C Technical Knowledge Hub with practical engineering guides on industrial electrical systems, instrumentation, PLC/SCADA, automation and environmental monitoring.';
+      ? 'Thư viện kiến thức kỹ thuật của Hải Lam E&C về điện công nghiệp, đo lường công nghiệp, PLC/SCADA, tự động hóa và quan trắc môi trường.'
+      : 'Hải Lam E&C Technical Knowledge Hub with practical engineering guides on industrial electrical systems, instrumentation, PLC/SCADA, automation and environmental monitoring.';
   const ogImage =
     lang === 'en'
       ? 'https://hailamec.com/og-image-en.jpg'
@@ -801,7 +795,7 @@ export function buildHubPageHtml(lang: Lang, opts: PageRenderOptions = {}): stri
 
   <!-- Open Graph / Social Media -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="HAILAM E&amp;C" />
+  <meta property="og:site_name" content="Hải Lam E&amp;C" />
   <meta property="og:locale" content="${ogLocale}" />
   <meta property="og:url" content="${canonicalUrl}" />
   <meta property="og:title" content="${escapeHtml(title)}" />
@@ -831,11 +825,26 @@ ${JSON.stringify(jsonLd, null, 2)}
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
   </noscript>
+  <link rel="stylesheet" href="/src/knowledge.css">
+  <link rel="stylesheet" href="/src/navigation/site-header-base.css">
+  <link rel="stylesheet" href="/src/navigation/navigation.css">
+  <link rel="stylesheet" href="/src/navigation/mobile-drawer.css">
 </head>
 <body class="bg-[#F5F8F7] text-[#172322]">
   <div class="min-h-screen flex flex-col">
     ${previewBannerHtml}
-    ${buildHeader(lang, peerHref)}
+    ${renderSiteHeader({
+      lang,
+      pageKind: 'knowledge-hub',
+      pathname: `/${lang}/knowledge/`,
+      baseUrl: '/',
+      alternateHref: peerHref,
+      showPortfolioLink: false,
+      includeTopBar: true,
+      includeLegacyFallbackNav: true,
+      includeMobileDrawerDialog: true,
+    })}
+    ${renderSiteHeaderNoJsStyle()}
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
       <div id="react-knowledge-root">
         ${buildHubStaticFallback(lang, opts.allArticles)}

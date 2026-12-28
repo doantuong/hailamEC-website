@@ -9,8 +9,8 @@ export const INDUSTRIAL_AUTOMATION_SERVICE: ServicePageData = {
     en: 'Industrial Automation (PLC, HMI & SCADA)',
   },
   summary: {
-    vi: 'Lập trình PLC/HMI, thiết kế SCADA, truyền thông công nghiệp, thu thập dữ liệu Historian và nâng cấp hệ thống.',
-    en: 'PLC/HMI programming, SCADA engineering, industrial networking, Historian integration and modernization.',
+    vi: 'Lập trình và nâng cấp PLC/HMI/SCADA, đánh giá hệ hiện hữu, tích hợp và thay thế thiết bị, truyền thông công nghiệp và hỗ trợ FAT/SAT.',
+    en: 'PLC/HMI/SCADA engineering and upgrades, existing system assessment, device integration and replacement, industrial comms and FAT/SAT support.',
   },
   rfqOptionValue: 'PLC / SCADA Programming',
   relatedServiceSlugs: [
@@ -20,16 +20,16 @@ export const INDUSTRIAL_AUTOMATION_SERVICE: ServicePageData = {
   ],
   seo: {
     title: {
-      vi: 'Tự động hóa công nghiệp PLC, HMI và SCADA | HAILAM E&C',
-      en: 'Industrial Automation, PLC, HMI & SCADA Engineering | HAILAM E&C',
+      vi: 'Tự động hóa công nghiệp, nâng cấp PLC, HMI & SCADA | Hải Lam E&C',
+      en: 'Industrial Automation & PLC, HMI, SCADA Upgrades | Hải Lam E&C',
     },
     description: {
-      vi: 'Dịch vụ tự động hóa công nghiệp: lập trình PLC, phát triển HMI/SCADA, giao tiếp DCS, liên động, cảnh báo, truyền thông Modbus/PROFINET/OPC UA, Historian và nâng cấp hệ thống.',
-      en: 'Industrial automation engineering: PLC programming, HMI/SCADA development, DCS interfacing, interlocks, alarms, industrial protocols, Historian integration and modernization.',
+      vi: 'Dịch vụ tự động hóa công nghiệp: lập trình và nâng cấp PLC/HMI/SCADA, đánh giá hệ thống hiện hữu, tích hợp và thay thế thiết bị, truyền thông Modbus/PROFINET/EtherNet/IP/OPC UA và hỗ trợ FAT/SAT.',
+      en: 'Industrial automation engineering: PLC/HMI/SCADA programming and upgrades, existing system assessments, device integration and replacement, Modbus/PROFINET/EtherNet/IP/OPC UA networking and FAT/SAT support.',
     },
     serviceType: {
-      vi: 'Tự động hóa công nghiệp PLC, HMI và SCADA',
-      en: 'Industrial Automation, PLC, HMI and SCADA Engineering',
+      vi: 'Tự động hóa công nghiệp, lập trình và nâng cấp PLC, HMI và SCADA',
+      en: 'Industrial Automation, PLC, HMI and SCADA Engineering and Upgrades',
     },
   },
   breadcrumbLabel: {
@@ -38,132 +38,212 @@ export const INDUSTRIAL_AUTOMATION_SERVICE: ServicePageData = {
   },
   hero: {
     eyebrow: {
-      vi: 'TỰ ĐỘNG HÓA CÔNG NGHIỆP',
-      en: 'INDUSTRIAL AUTOMATION ENGINEERING',
+      vi: 'TỰ ĐỘNG HÓA CÔNG NGHIỆP · PLC / HMI / SCADA',
+      en: 'INDUSTRIAL AUTOMATION · PLC / HMI / SCADA',
     },
     h1: {
-      vi: 'Tự động hóa công nghiệp PLC, HMI và SCADA',
-      en: 'Industrial Automation, PLC, HMI & SCADA Engineering',
+      vi: 'Tự động hóa công nghiệp, tích hợp & nâng cấp PLC, HMI, SCADA',
+      en: 'Industrial Automation, Device Integration & PLC, HMI, SCADA Upgrades',
     },
     description: {
-      vi: 'Phát triển logic điều khiển, giao diện vận hành HMI/SCADA, tích hợp mạng truyền thông công nghiệp, thu thập dữ liệu và tài liệu kỹ thuật phục vụ nghiệm thu FAT/SAT.',
-      en: 'Structured PLC logic, HMI/SCADA visualization, industrial network integration, data acquisition and FAT/SAT documentation for reliable plant operations.',
+      vi: 'Hải Lam E&C hỗ trợ lập trình và nâng cấp PLC/HMI/SCADA, đánh giá hệ điều khiển hiện hữu, tích hợp và thay thế thiết bị qua giao thức công nghiệp mở, cùng hồ sơ kiểm thử FAT/SAT rõ ràng để giảm rủi ro dừng máy.',
+      en: 'Hải Lam E&C delivers PLC/HMI/SCADA engineering and upgrades, existing control system assessments, multi-vendor device integration and replacement over open industrial protocols, and structured FAT/SAT verification to manage downtime risk.',
     },
     primaryCta: {
-      vi: 'Yêu cầu báo giá tự động hóa',
-      en: 'Request an Automation Quote',
+      vi: 'Yêu cầu báo giá Automation',
+      en: 'Request Automation Quote',
     },
     secondaryCta: {
       vi: 'Xem hồ sơ bàn giao',
-      en: 'Explore Deliverables',
+      en: 'View Deliverables',
     },
     diagramCaption: {
-      vi: 'Sơ đồ kiến trúc tự động hóa minh họa từ thiết bị trường đến SCADA/Historian.',
-      en: 'Illustrative automation architecture from field instruments to SCADA and Historian.',
+      vi: 'Sơ đồ kiến trúc tự động hóa minh họa từ thiết bị trường đến PLC, HMI, SCADA và Historian.',
+      en: 'Illustrative automation architecture from field instruments through PLC, HMI, SCADA and Historian.',
     },
     audienceNote: {
-      vi: 'Hỗ trợ nhà máy sản xuất, OEM, đơn vị tích hợp hệ thống và dự án nâng cấp dây chuyền điều khiển.',
-      en: 'Supporting industrial plants, OEMs, system integrators and control modernization projects.',
+      vi: 'Hỗ trợ nhà máy sản xuất, OEM, đơn vị tích hợp hệ thống và dự án nâng cấp dây chuyền điều khiển trên nhiều nền tảng PLC/SCADA thông dụng theo chuẩn giao tiếp mở.',
+      en: 'Supporting industrial plants, OEMs, system integrators and control modernization projects across common PLC/SCADA platforms using open communication standards.',
     },
   },
   capabilities: {
     heading: {
-      vi: 'Năng lực tự động hóa công nghiệp',
-      en: 'Automation Engineering Capabilities',
+      vi: 'Phạm vi 5 gói công việc Tự động hóa công nghiệp',
+      en: 'Five Industrial Automation Work Packages',
     },
     intro: {
-      vi: 'Tổ chức kiến trúc điều khiển rõ ràng, dễ bảo trì và có đầy đủ tài liệu chức năng đi kèm.',
-      en: 'Maintainable control architectures backed by clear functional documentation and structured tag engineering.',
+      vi: 'Gồm 5 gói công việc thương mại chính (IA-01 đến IA-05) cùng 3 mục tham chiếu kỹ thuật về giao tiếp, dữ liệu và ranh giới triển khai.',
+      en: 'Five core commercial work packages (IA-01 through IA-05) complemented by three supporting reference scopes covering protocols, Historian data and delivery boundaries.',
     },
     items: [
       {
-        number: '01',
-        title: { vi: 'Lập trình PLC & điều khiển trình tự', en: 'PLC & Sequence Control' },
+        number: 'IA-01',
+        title: { vi: 'Lập trình PLC / HMI / SCADA', en: 'PLC / HMI / SCADA Engineering' },
         items: {
-          vi: ['Lập trình logic điều khiển theo mô tả công nghệ', 'Điều khiển trình tự (Sequence) & chế độ Auto/Manual', 'Thiết kế liên động an toàn (Interlocks) & Permissives', 'Xử lý tín hiệu analog, PID và scaling'],
-          en: ['Control logic derived from process narratives', 'Sequence control with Auto/Manual operating modes', 'Process interlocks and permissive logic', 'Analog scaling and closed-loop control support'],
+          vi: [
+            'Soạn thảo Control Narrative, FDS và ma trận Cause & Effect trước khi viết mã',
+            'Lập trình logic điều khiển trình tự, chế độ Auto/Manual, liên động và PID scaling',
+            'Thiết kế màn hình HMI/SCADA, faceplate thiết bị nhất quán và phân cấp cảnh báo',
+            'Phạm vi tách rõ kỹ thuật phần mềm điều khiển và gia công phần cứng tủ điện',
+          ],
+          en: [
+            'Control Narrative, FDS and Cause & Effect Matrix prior to coding',
+            'Structured sequence logic, Auto/Manual modes, interlocks and PID scaling',
+            'Operator-focused HMI/SCADA screens, consistent faceplates and alarm hierarchy',
+            'Clear split between control software engineering and physical panel fabrication',
+          ],
         },
       },
       {
-        number: '02',
-        title: { vi: 'Phát triển HMI vận hành', en: 'HMI Development' },
+        number: 'IA-02',
+        title: { vi: 'Đánh giá hệ thống hiện hữu', en: 'Existing System Assessment' },
         items: {
-          vi: ['Màn hình tổng quan công nghệ và điều khiển thiết bị', 'Hiển thị trạng thái Run/Stop/Trip và phản hồi tốc độ', 'Cửa sổ điều khiển (Faceplate) nhất quán cho bơm/van/quạt', 'Điều hướng trực quan, hạn chế cảnh báo gây nhiễu'],
-          en: ['Process overview and equipment control screens', 'Run/Stop/Trip status and speed feedback displays', 'Consistent faceplates for pumps, valves and fans', 'Clear navigation designed for operator clarity'],
+          vi: [
+            'Rà soát hiện trạng kiến trúc tủ điều khiển, cấu hình I/O và nền tảng PLC/HMI đang chạy',
+            'Đối chiếu sơ đồ đấu dây, Register Map và hồ sơ phần mềm hiện có của nhà máy',
+            'Nhận diện điểm nghẽn, thiết bị lỗi thời và đề xuất lộ trình nâng cấp từng bước',
+            'Không bẻ khóa mật khẩu PLC trái phép; khảo sát theo lịch tiếp cận an toàn',
+          ],
+          en: [
+            'Audit existing cabinet architecture, I/O allocation and legacy PLC/HMI platforms',
+            'Cross-check wiring drawings, register maps and available plant software backups',
+            'Identify obsolescence risks and propose phased upgrade options',
+            'No unauthorized PLC password bypassing; site access follows plant safety rules',
+          ],
         },
       },
       {
-        number: '03',
-        title: { vi: 'Kỹ thuật SCADA & giao diện DCS', en: 'SCADA & DCS Interface Engineering' },
+        number: 'IA-03',
+        title: { vi: 'Tích hợp & thay thế thiết bị', en: 'Device Integration & Replacement' },
         items: {
-          vi: ['Xây dựng cơ sở dữ liệu Tag SCADA đồng bộ với PLC', 'Quản lý danh mục cảnh báo (Alarm Management)', 'Lập bản đồ trao đổi tín hiệu với hệ DCS hiện hữu', 'Phân quyền vận hành theo vai trò người dùng'],
-          en: ['PLC-synchronized SCADA tag database engineering', 'Structured alarm management and prioritization', 'Interface mapping with existing DCS systems', 'Role-based operator access planning'],
+          vi: [
+            'Tích hợp và thay thế biến tần (VFD), Remote I/O, đồng hồ năng lượng và thiết bị đo',
+            'Lập Communication Register Map chi tiết kèm kiểu dữ liệu, hệ số quy đổi và byte-order',
+            'Kiểm tra tương thích tín hiệu 4–20 mA, xung và truyền thông khi thay thiết bị tương đương',
+            'Thêm logic giám sát trạng thái thiết bị, lỗi truyền thông và ghi chú dự phòng module',
+          ],
+          en: [
+            'Integrate and replace VFDs, Remote I/O, power meters and smart field devices',
+            'Documented Communication Register Maps covering data types, scaling and byte order',
+            'Signal compatibility checks (4–20 mA, discrete, comms) for drop-in replacements',
+            'Device health feedback, comms-loss diagnostics and spare-channel planning',
+          ],
         },
       },
       {
-        number: '04',
-        title: { vi: 'Tích hợp Remote I/O & biến tần (VFD)', en: 'Remote I/O & VFD Integration' },
+        number: 'IA-04',
+        title: { vi: 'Nâng cấp hệ thống điều khiển', en: 'Control System Upgrade' },
         items: {
-          vi: ['Cấu hình trạm Remote I/O phân tán theo khu vực', 'Tích hợp lệnh chạy/dừng, đặt tốc độ và đọc lỗi VFD', 'Ánh xạ thanh ghi truyền thông cho đồng hồ đo năng lượng', 'Ghi chú dự phòng module và chẩn đoán mất kết nối'],
-          en: ['Distributed Remote I/O rack configuration', 'VFD start/stop, speed setpoint and fault feedback', 'Register mapping for power meters and smart devices', 'Module spare planning and comms-loss diagnostics'],
+          vi: [
+            'Lập kế hoạch chuyển đổi PLC/HMI/SCADA đời cũ sang nền tảng mới theo yêu cầu dự án',
+            'Ánh xạ quy đổi địa chỉ I/O, Tag Database và cấu trúc logic tương đương',
+            'Xây dựng kịch bản cutover và phương án quay lui nhằm giảm thời gian dừng máy',
+            'Cập nhật đồng bộ bản vẽ mạng, tài liệu vận hành và hồ sơ as-built sau nâng cấp',
+          ],
+          en: [
+            'Structured migration planning for legacy PLC/HMI/SCADA upgrades',
+            'Complete I/O address mapping, tag database conversion and logic equivalence review',
+            'Cutover checklists and rollback steps designed to minimize unplanned downtime',
+            'Updated network drawings, operating notes and as-built functional records',
+          ],
         },
       },
       {
-        number: '05',
-        title: { vi: 'Truyền thông công nghiệp', en: 'Industrial Communication' },
+        number: 'IA-05',
+        title: { vi: 'Hỗ trợ nghiệm thu FAT / SAT', en: 'FAT / SAT Support' },
         items: {
-          vi: ['Thiết kế sơ đồ mạng công nghiệp (Network Architecture)', 'Tích hợp Modbus RTU/TCP, PROFINET, PROFIBUS', 'Tích hợp EtherNet/IP và OPC UA giữa thiết bị & máy chủ', 'Lập bảng ánh xạ thanh ghi (Register Map) đầy đủ'],
-          en: ['Industrial Ethernet network topology design', 'Modbus RTU/TCP, PROFINET and PROFIBUS integration', 'EtherNet/IP and OPC UA data exchange setup', 'Documented communication register maps'],
+          vi: [
+            'Biên soạn kịch bản kiểm thử mô phỏng trước xuất xưởng (FAT) bám sát FDS',
+            'Kiểm chứng liên động an toàn, trình tự vận hành, cảnh báo và lỗi mất kết nối',
+            'Phối hợp chạy thử hiện trường (SAT) đối chiếu tín hiệu thực tế và danh mục punch list',
+            'Thiết bị tải thử và máy móc công nghệ do nhà cung cấp hoặc chủ đầu tư chuẩn bị',
+          ],
+          en: [
+            'FDS-aligned Factory Acceptance Test (FAT) scripts and simulation checklists',
+            'Verification of interlocks, sequences, alarms and comms-fail behavior',
+            'Site Acceptance Test (SAT) coordination with live signals and punch-list tracking',
+            'Test loads and mechanical equipment provided by supplier or site owner',
+          ],
         },
       },
       {
-        number: '06',
-        title: { vi: 'Thu thập dữ liệu, Historian & báo cáo', en: 'Data Acquisition & Historian' },
+        number: 'REF-1',
+        title: { vi: 'Truyền thông công nghiệp mở', en: 'Open Industrial Protocols' },
         items: {
-          vi: ['Cấu hình ghi nhận lịch sử thông số (Trend & Historian)', 'Thiết lập báo cáo ca/ngày/tháng cho vận hành', 'Lưu trữ sự kiện cảnh báo và nhật ký thao tác', 'Chuẩn bị cấu trúc dữ liệu sẵn sàng cho hệ quản trị'],
-          en: ['Process trend and Historian logging setup', 'Shift, daily and monthly operational reports', 'Alarm and operator event history recording', 'Structured data tags for higher-level systems'],
+          vi: [
+            'Hỗ trợ Modbus RTU/TCP, PROFINET, PROFIBUS DP/PA, EtherNet/IP và OPC UA',
+            'Lập sơ đồ kiến trúc mạng (Network Architecture), IP plan và port schedule',
+            'Phối hợp giao diện trao đổi dữ liệu với hệ DCS hoặc PLC hiện hữu khác hãng',
+            'Lựa chọn thiết bị chuyển đổi giao thức (gateway) trung lập hãng theo yêu cầu',
+          ],
+          en: [
+            'Modbus RTU/TCP, PROFINET, PROFIBUS DP/PA, EtherNet/IP and OPC UA support',
+            'Network Architecture diagrams, IP addressing plans and managed switch port schedules',
+            'Data interface mapping with existing DCS or third-party PLC controllers',
+            'Vendor-neutral protocol gateway selection aligned with project requirements',
+          ],
         },
       },
       {
-        number: '07',
-        title: { vi: 'Nâng cấp hệ thống tự động hóa', en: 'Automation Modernization' },
+        number: 'REF-2',
+        title: { vi: 'Historian, Trend & báo cáo', en: 'Historian, Trends & Reporting' },
         items: {
-          vi: ['Đánh giá hiện trạng PLC/HMI cũ cần chuyển đổi', 'Lập bảng quy đổi địa chỉ I/O và logic tương đương', 'Hỗ trợ lập kế hoạch chuyển đổi giảm thời gian dừng máy', 'Cập nhật tài liệu kỹ thuật đồng bộ sau nâng cấp'],
-          en: ['Assessment of legacy PLC/HMI platforms', 'I/O and tag mapping for migration planning', 'Cutover documentation to manage downtime risk', 'Updated as-built functional documentation'],
+          vi: [
+            'Cấu hình ghi nhận xu hướng (Trend) và lịch sử thông số trọng yếu với deadband hợp lý',
+            'Lưu trữ nhật ký cảnh báo và thao tác vận hành để phục vụ truy xuất sự cố',
+            'Thiết lập báo cáo ca/ngày/tháng dạng bảng hoặc CSV cho bộ phận sản xuất',
+            'Chuẩn hóa cấu trúc tag sẵn sàng tích hợp lên hệ quản trị cấp trên khi cần',
+          ],
+          en: [
+            'Process trend and Historian archiving with practical scan rates and deadbands',
+            'Alarm history and operator event logs supporting post-upset review',
+            'Structured shift, daily and monthly tabular or CSV operational reports',
+            'Clean tag naming ready for future upper-level system integration',
+          ],
         },
       },
       {
-        number: '08',
-        title: { vi: 'Triết lý điều khiển & nghiệm thu FAT/SAT', en: 'Control Philosophy & FAT/SAT' },
+        number: 'REF-3',
+        title: { vi: 'Ranh giới nền tảng & phần cứng', en: 'Platform & Hardware Boundaries' },
         items: {
-          vi: ['Soạn thảo Functional Design Specification (FDS)', 'Xây dựng kịch bản kiểm thử mô phỏng trước khi xuất xưởng (FAT)', 'Biên soạn biên bản chạy thử hiện trường (SAT)', 'Xác nhận chéo liên động, cảnh báo và lỗi truyền thông'],
-          en: ['Functional Design Specification (FDS) drafting', 'Factory Acceptance Test (FAT) script preparation', 'Site Acceptance Test (SAT) record templates', 'Interlock, alarm and comms-fail verification'],
+          vi: [
+            'Giữ vị thế trung lập nền tảng — không cam kết đại lý độc quyền cho một hãng cố định',
+            'Tập trung kỹ thuật điều khiển, tích hợp truyền thông, tài liệu và kiểm thử',
+            'Gia công, lắp ráp tủ điện và cung ứng thiết bị phần cứng được báo giá tách bạch nếu có',
+            'Không thay thế đánh giá chứng nhận an toàn chức năng chuyên ngành (SIS/HAZOP)',
+          ],
+          en: [
+            'Platform-agnostic engineering — no exclusive vendor lock-in or unverified partnerships',
+            'Focused on control software, communications integration, docs and verification',
+            'Panel fabrication and hardware supply are quoted separately where applicable',
+            'Does not replace specialized functional-safety certification studies (SIS/HAZOP)',
+          ],
         },
       },
     ],
   },
   technicalScope: {
     heading: {
-      vi: 'Giao thức & công nghệ truyền thông hỗ trợ',
-      en: 'Supported Industrial Protocols & Technologies',
+      vi: 'Giao thức truyền thông & nhóm kỹ thuật hỗ trợ',
+      en: 'Supported Protocols & Automation Scope',
     },
     intro: {
-      vi: 'Tích hợp dữ liệu tin cậy giữa thiết bị đo, biến tần, bộ điều khiển PLC và hệ SCADA/Historian.',
-      en: 'Reliable data exchange across field devices, drives, PLCs and supervisory SCADA/Historian platforms.',
+      vi: 'Triển khai trung lập nền tảng giữa thiết bị trường, bộ điều khiển PLC, biến tần và hệ SCADA/Historian theo chuẩn giao tiếp công nghiệp mở.',
+      en: 'Platform-agnostic data exchange across field devices, PLCs, drives and supervisory SCADA/Historian platforms using open industrial standards.',
     },
     groups: [
       {
         title: { vi: 'Mạng Ethernet công nghiệp', en: 'Industrial Ethernet' },
         items: {
           vi: ['PROFINET', 'EtherNet/IP', 'Modbus TCP', 'Industrial Ethernet (Managed Switch & VLAN)'],
-          en: ['PROFINET', 'EtherNet/IP', 'Modbus TCP', 'Industrial Ethernet (Managed switches)'],
+          en: ['PROFINET', 'EtherNet/IP', 'Modbus TCP', 'Industrial Ethernet (Managed switches & VLAN)'],
         },
       },
       {
         title: { vi: 'Fieldbus nối tiếp & thiết bị trường', en: 'Serial & Fieldbus Protocols' },
         items: {
-          vi: ['Modbus RTU (RS-485)', 'PROFIBUS DP / PA', 'Kết nối Remote I/O và bộ chuyển đổi giao thức'],
-          en: ['Modbus RTU (RS-485)', 'PROFIBUS DP / PA', 'Remote I/O stations and protocol gateways'],
+          vi: ['Modbus RTU (RS-485)', 'PROFIBUS DP / PA', 'Kết nối Remote I/O, VFD và bộ chuyển đổi giao thức'],
+          en: ['Modbus RTU (RS-485)', 'PROFIBUS DP / PA', 'Remote I/O stations, VFDs and protocol gateways'],
         },
       },
       {
@@ -174,6 +254,10 @@ export const INDUSTRIAL_AUTOMATION_SERVICE: ServicePageData = {
         },
       },
     ],
+    note: {
+      vi: 'Hải Lam E&C giữ vị thế trung lập nền tảng: không nêu cam kết đối tác hãng khi chưa xác nhận theo hợp đồng. Phạm vi phần mềm điều khiển được tách bạch với gia công cơ khí – lắp ráp tủ điện.',
+      en: 'Hải Lam E&C remains platform-agnostic with no unverified vendor-partner claims. Control software engineering is separated cleanly from physical panel fabrication scope.',
+    },
   },
   deliverables: {
     heading: {
@@ -181,12 +265,12 @@ export const INDUSTRIAL_AUTOMATION_SERVICE: ServicePageData = {
       en: 'Automation Engineering Deliverables',
     },
     intro: {
-      vi: 'Tài liệu rõ ràng giúp đội ngũ vận hành và bảo trì nắm bắt logic hệ thống ngay cả sau khi bàn giao.',
-      en: 'Clear documentation enabling plant engineers to operate, verify and maintain control software after handover.',
+      vi: 'Bộ 13 hồ sơ từ đánh giá hiện trạng đến FAT/SAT giúp đội ngũ vận hành và bảo trì nắm rõ hệ thống sau bàn giao.',
+      en: 'Thirteen structured deliverables from existing system assessment through FAT/SAT handover so plant teams can operate and maintain software confidently.',
     },
     formatNote: {
-      vi: 'Định dạng tài liệu (XLSX, CSV, PDF, DOCX) và mã nguồn PLC/HMI/SCADA được bàn giao theo thỏa thuận dự án.',
-      en: 'Document formats (XLSX, CSV, PDF, DOCX) and project source files are confirmed in the agreed project scope.',
+      vi: 'Định dạng tài liệu (XLSX, CSV, PDF, DOCX, DWG) và mã nguồn PLC/HMI/SCADA được bàn giao theo thỏa thuận từng dự án.',
+      en: 'Document formats (XLSX, CSV, PDF, DOCX, DWG) and control project source files are confirmed in the agreed project scope.',
     },
     columns: {
       deliverable: { vi: 'Hồ sơ bàn giao', en: 'Deliverable' },
@@ -195,6 +279,7 @@ export const INDUSTRIAL_AUTOMATION_SERVICE: ServicePageData = {
       format: { vi: 'Định dạng', en: 'Format' },
     },
     rows: [
+      { deliverable: { vi: 'Existing System Assessment Report', en: 'Existing System Assessment Report' }, input: { vi: 'Hiện trạng tủ PLC/HMI, bản vẽ cũ, danh sách lỗi', en: 'Legacy panel status, drawings, fault list' }, output: { vi: 'Báo cáo đánh giá hiện trạng, rủi ro lỗi thời và lộ trình nâng cấp', en: 'As-is audit, obsolescence notes and phased upgrade roadmap' }, format: 'PDF / DOCX' },
       { deliverable: { vi: 'PLC I/O List', en: 'PLC I/O List' }, input: { vi: 'P&ID, Instrument Index', en: 'P&IDs, Instrument Index' }, output: { vi: 'Bảng tín hiệu kèm rack/slot/kênh và dự phòng', en: 'Channel mapping by rack, slot and spare capacity' }, format: 'XLSX / CSV' },
       { deliverable: { vi: 'Tag Database', en: 'Tag Database' }, input: { vi: 'PLC I/O List, quy chuẩn đặt tên', en: 'I/O List, naming convention' }, output: { vi: 'Cơ sở dữ liệu tag PLC chuẩn hóa kèm kiểu dữ liệu', en: 'Normalized PLC tag table with data types & units' }, format: 'CSV / XLSX' },
       { deliverable: { vi: 'Control Narrative', en: 'Control Narrative' }, input: { vi: 'Yêu cầu công nghệ, P&ID', en: 'Process requirements, P&ID' }, output: { vi: 'Mô tả nguyên lý vận hành, chế độ và liên động', en: 'Plain-language operating modes and control intent' }, format: 'PDF / DOCX' },
@@ -223,8 +308,8 @@ export const INDUSTRIAL_AUTOMATION_SERVICE: ServicePageData = {
       en: 'ILLUSTRATIVE TAG MAPPING · PUMP P-101',
     },
     disclaimer: {
-      vi: 'Dữ liệu minh họa — chỉ dùng để tham khảo cấu trúc hồ sơ kỹ thuật.',
-      en: 'Illustrative data — for engineering documentation preview only.',
+      vi: 'Dữ liệu minh họa — chỉ dùng để tham khảo cấu trúc hồ sơ kỹ thuật, không phản ánh dự án khách hàng cụ thể.',
+      en: 'Illustrative sample data — for engineering documentation preview only, not an actual client project.',
     },
     ctaLabel: { vi: 'Yêu cầu hồ sơ mẫu tự động hóa', en: 'Request Sample Automation Docs' },
     columns: ['Tag Name', 'Signal Group', 'Description', 'Data Type / Range', 'System'],
@@ -236,27 +321,61 @@ export const INDUSTRIAL_AUTOMATION_SERVICE: ServicePageData = {
       { tagNo: 'P101_MODE', instrumentType: 'Status / Cmd', service: 'Operating Mode', signal: 'INT (0=OFF, 1=MAN, 2=AUTO)', system: 'HMI / SCADA' },
     ],
   },
+  insight: {
+    eyebrow: { vi: 'CHECKLIST TRƯỚC BÁO GIÁ', en: 'PRE-QUOTE CHECKLIST' },
+    heading: {
+      vi: 'Cần chuẩn bị gì để báo giá lập trình & nâng cấp PLC/SCADA?',
+      en: 'Pre-Quote Checklist for PLC, SCADA & Migration Projects',
+    },
+    intro: {
+      vi: 'Xác định rõ hiện trạng hệ thống, số điểm I/O và yêu cầu giao tiếp thiết bị giúp Hải Lam E&C lập phạm vi công việc sát thực tế trước khi nâng cấp hoặc thay thế.',
+      en: 'Clarifying system status, I/O counts and device communication requirements enables Hải Lam E&C to scope upgrade and integration packages accurately.',
+    },
+    points: {
+      vi: [
+        'Phân loại dự án: lập trình mới (IA-01), đánh giá hệ cũ (IA-02), tích hợp/thay thế thiết bị (IA-03) hay nâng cấp chuyển đổi PLC/HMI/SCADA (IA-04).',
+        'Số điểm I/O dự kiến, danh sách thiết bị giao tiếp (VFD, đồng hồ, Remote I/O) kèm tài liệu thanh ghi của nhà sản xuất.',
+        'Hiện trạng mã nguồn/backup chương trình cũ (nếu nâng cấp) và khung thời gian dừng máy dự kiến để lập kế hoạch cutover.',
+        'Yêu cầu tài liệu FDS, Alarm List, Historian và phạm vi nghiệm thu FAT/SAT (IA-05).',
+      ],
+      en: [
+        'Define engagement type: new build (IA-01), legacy assessment (IA-02), device integration/replacement (IA-03) or PLC/HMI/SCADA upgrade (IA-04).',
+        'Estimated I/O count and third-party device list (VFDs, meters, Remote I/O) with OEM register manuals.',
+        'Availability of existing backups/source files (for upgrades) and allowable shutdown window for cutover planning.',
+        'Required FDS, Alarm List, Historian trends and FAT/SAT witness scope (IA-05).',
+      ],
+    },
+    note: {
+      vi: 'Lưu ý: Không gửi tệp mã nguồn chứa mật khẩu hoặc tài liệu mật qua biểu mẫu liên hệ công khai. Mọi đánh giá chương trình cũ được thực hiện hợp pháp trên bản sao lưu do chủ đầu tư cung cấp.',
+      en: 'Note: Do not upload password-protected source files or confidential drawings through the public contact form. Legacy reviews use authorized backups provided by the client.',
+    },
+    ctaLabel: {
+      vi: 'Đánh giá hệ thống hiện hữu',
+      en: 'Assess Existing System',
+    },
+    ctaIntent: 'consultation',
+  },
   customerInputs: {
     heading: { vi: 'Thông tin đầu vào cần chuẩn bị', en: 'Required Customer Inputs' },
     intro: {
-      vi: 'Những dữ liệu nền giúp chúng tôi đánh giá đúng khối lượng lập trình, truyền thông và kiểm thử.',
-      en: 'Key inputs that help define programming, communications and testing scope accurately.',
+      vi: 'Những dữ liệu nền giúp chúng tôi đánh giá đúng khối lượng lập trình, tích hợp thiết bị, nâng cấp và kiểm thử.',
+      en: 'Key inputs that help define programming, device integration, upgrade and testing scope accurately.',
     },
     items: {
       vi: [
         'Bản vẽ P&ID và mô tả nguyên lý vận hành (Control Philosophy)',
-        'Danh sách thiết bị, số điểm I/O ước tính và hãng PLC/HMI/SCADA',
-        'Sơ đồ mạng hoặc danh sách thiết bị giao tiếp (VFD, đồng hồ đo, Remote I/O)',
+        'Danh sách thiết bị, số điểm I/O ước tính và nền tảng PLC/HMI/SCADA dự kiến',
+        'Sơ đồ mạng và tài liệu truyền thông của thiết bị bên thứ 3 (VFD, đồng hồ đo, Remote I/O, thiết bị thay thế)',
         'Yêu cầu báo cáo, lưu trữ Historian và phân quyền người dùng',
-        'Thông tin mã nguồn hiện hữu (nếu là dự án nâng cấp hoặc mở rộng)',
+        'Tình trạng mã nguồn/backup PLC cũ và thời gian dừng máy cho phép (nếu là dự án nâng cấp)',
         'Tiến độ dự kiến cho FAT, giao hàng và SAT hiện trường',
       ],
       en: [
         'P&ID drawings and process operating philosophy',
         'Equipment list, estimated I/O count and target PLC/HMI/SCADA platform',
-        'Network layout or smart device list (VFDs, meters, Remote I/O)',
+        'Network layout and OEM communication manuals for third-party or replacement devices (VFDs, meters, Remote I/O)',
         'Reporting, Historian retention and user-access requirements',
-        'Existing backup/source status (for upgrades or expansions)',
+        'Existing backup/source status and allowable shutdown window (for upgrades or replacements)',
         'Target milestones for FAT, delivery and site SAT',
       ],
     },
@@ -309,35 +428,35 @@ export const INDUSTRIAL_AUTOMATION_SERVICE: ServicePageData = {
   workflow: {
     heading: { vi: 'Quy trình triển khai tự động hóa', en: 'Automation Delivery Workflow' },
     intro: {
-      vi: 'Sáu giai đoạn kiểm soát chất lượng từ đặc tả chức năng đến nghiệm thu FAT/SAT.',
-      en: 'Six controlled stages from functional specification through FAT/SAT verification.',
+      vi: 'Sáu giai đoạn kiểm soát chất lượng từ đánh giá hiện trạng và FDS đến nghiệm thu FAT/SAT.',
+      en: 'Six controlled stages from assessment and functional specification through FAT/SAT verification.',
     },
     steps: [
-      { number: '01', title: { vi: 'Khảo sát yêu cầu & FDS', en: 'Requirements & FDS' }, description: { vi: 'Thống nhất logic điều khiển, I/O List và kiến trúc mạng.', en: 'Align control philosophy, I/O list and network topology.' } },
-      { number: '02', title: { vi: 'Chuẩn hóa Tag Database', en: 'Tag Database Setup' }, description: { vi: 'Thiết lập quy ước đặt tên tag, cảnh báo và register map.', en: 'Define naming standards, alarms and register maps.' } },
+      { number: '01', title: { vi: 'Khảo sát hiện trạng & FDS', en: 'Assessment & FDS' }, description: { vi: 'Đánh giá hệ cũ (nếu có), thống nhất logic, I/O List và kiến trúc mạng.', en: 'Assess legacy setup, align control philosophy, I/O list and topology.' } },
+      { number: '02', title: { vi: 'Chuẩn hóa Tag Database', en: 'Tag Database Setup' }, description: { vi: 'Thiết lập quy ước đặt tên tag, cảnh báo và register map thiết bị.', en: 'Define naming standards, alarms and device register maps.' } },
       { number: '03', title: { vi: 'Phát triển PLC & truyền thông', en: 'PLC & Comms Coding' }, description: { vi: 'Xây dựng hàm chuẩn, logic trình tự, liên động và kết nối VFD/IO.', en: 'Develop structured blocks, sequences, interlocks and comms.' } },
       { number: '04', title: { vi: 'Thiết kế HMI / SCADA', en: 'HMI / SCADA Build' }, description: { vi: 'Xây dựng màn hình vận hành, faceplate, cảnh báo và báo cáo.', en: 'Build operator screens, faceplates, alarms and reports.' } },
       { number: '05', title: { vi: 'Mô phỏng & kiểm thử FAT', en: 'Simulation & FAT' }, description: { vi: 'Kiểm tra giả lập tín hiệu, liên động và danh mục cảnh báo.', en: 'Verify simulated signals, interlocks and alarm behavior.' } },
-      { number: '06', title: { vi: 'Hỗ trợ SAT & bàn giao', en: 'SAT & Handover' }, description: { vi: 'Phối hợp chạy thử thực tế và hoàn thiện hồ sơ as-built.', en: 'Support site verification and issue updated documentation.' } },
+      { number: '06', title: { vi: 'Hỗ trợ SAT & bàn giao', en: 'SAT & Handover' }, description: { vi: 'Phối hợp cutover/chạy thử thực tế và hoàn thiện hồ sơ as-built.', en: 'Support cutover/site verification and issue updated documentation.' } },
     ],
   },
   challenges: {
     heading: { vi: 'Thách thức phổ biến trong dự án tự động hóa', en: 'Common Automation Challenges' },
     intro: {
-      vi: 'Giảm rủi ro tích hợp giữa các thiết bị khác hãng và bảo đảm dễ bảo trì dài hạn.',
-      en: 'Minimizing multi-vendor integration risks and ensuring long-term software maintainability.',
+      vi: 'Giảm rủi ro tích hợp giữa thiết bị hiện hữu khác hãng và bảo đảm dễ bảo trì dài hạn.',
+      en: 'Minimizing multi-vendor integration risks across existing equipment and ensuring long-term software maintainability.',
     },
     items: [
-      { title: { vi: 'Sai khác định dạng thanh ghi Modbus', en: 'Modbus Register & Byte-Order Gaps' }, description: { vi: 'Đọc sai offset (0-based/1-based) hoặc thứ tự word của số thực REAL 32-bit.', en: 'Misaligned 0-based/1-based offsets or swapped 32-bit float word order.' } },
-      { title: { vi: 'Tràn cảnh báo (Alarm flooding)', en: 'Alarm Flooding on Trips' }, description: { vi: 'Thiếu phân cấp ưu tiên và lọc cảnh báo kéo theo làm người vận hành khó nhận diện lỗi gốc.', en: 'Unprioritized cascading alarms obscure the initiating fault during upsets.' } },
-      { title: { vi: 'Thiếu tài liệu khi nâng cấp', en: 'Undocumented Legacy Logic' }, description: { vi: 'Hệ thống cũ thiếu ghi chú comment, register map hoặc bản vẽ mạng mới nhất.', en: 'Older systems often lack tag comments, register maps or updated network diagrams.' } },
+      { title: { vi: 'Sai khác thanh ghi khi tích hợp thiết bị', en: 'Register & Byte-Order Mismatches' }, description: { vi: 'Đọc sai offset (0-based/1-based) hoặc thứ tự word của số thực 32-bit khi ghép VFD, đồng hồ hoặc thiết bị phân tích.', en: 'Misaligned 0-based/1-based offsets or swapped 32-bit float word order when integrating VFDs, meters or analyzers.' } },
+      { title: { vi: 'Tràn cảnh báo (Alarm flooding)', en: 'Alarm Flooding on Trips' }, description: { vi: 'Thiếu phân cấp ưu tiên và lọc cảnh báo kéo theo làm người vận hành khó nhận diện lỗi gốc.', en: 'Unprioritized cascading alarms obscure the initiating fault during process upsets.' } },
+      { title: { vi: 'Hệ cũ thiếu tài liệu khi nâng cấp', en: 'Undocumented Legacy Systems' }, description: { vi: 'Thiếu mã nguồn mới nhất, comment logic, Control Narrative hoặc sơ đồ mạng làm tăng rủi ro dừng máy khi nâng cấp.', en: 'Missing source backups, logic comments, control narratives or updated network diagrams elevate upgrade downtime risk.' } },
     ],
   },
   industries: {
     heading: { vi: 'Ngành công nghiệp ứng dụng', en: 'Application Industries' },
     intro: {
-      vi: 'Giải pháp PLC, HMI và SCADA phù hợp cho nhiều dây chuyền công nghiệp và trạm phụ trợ.',
-      en: 'PLC, HMI and SCADA solutions suited to diverse industrial processes and utilities.',
+      vi: 'Giải pháp PLC, HMI và SCADA phù hợp cho nhiều dây chuyền công nghiệp, trạm phụ trợ và dự án nâng cấp.',
+      en: 'PLC, HMI and SCADA solutions suited to diverse industrial processes, utilities and modernization projects.',
     },
     items: {
       vi: ['Trạm xử lý nước sạch & nước thải', 'Hệ thống bơm, quạt và chiller công nghiệp', 'Dây chuyền đóng gói & chế biến thực phẩm', 'Hệ thống phối trộn hóa chất / nguyên liệu', 'Lò hơi công nghiệp & quản lý năng lượng', 'Trạm quan trắc môi trường tự động', 'Băng tải & vận chuyển vật liệu rời', 'Dự án nâng cấp PLC/SCADA hiện hữu'],
@@ -347,18 +466,18 @@ export const INDUSTRIAL_AUTOMATION_SERVICE: ServicePageData = {
   engagement: {
     heading: { vi: 'Hình thức hợp tác', en: 'Engagement Options' },
     intro: {
-      vi: 'Hỗ trợ từ xa hoặc phối hợp theo từng giai đoạn FAT/SAT phù hợp với đội ngũ dự án.',
-      en: 'Structured collaboration covering software preparation, remote support or FAT/SAT coordination.',
+      vi: 'Phân gói rõ ràng theo từng nhóm nhu cầu từ lập trình mới, tích hợp thiết bị đến nâng cấp hệ hiện hữu và FAT/SAT.',
+      en: 'Structured options mapped directly to IA-01 through IA-05 covering new builds, upgrades, device integration and FAT/SAT.',
     },
     disclaimer: { vi: 'Phạm vi bàn giao và điều khoản thương mại được xác nhận cụ thể theo từng báo giá.', en: 'Deliverables and commercial terms are confirmed per individual quotation.' },
     options: [
-      { code: 'A', title: { vi: 'Gói lập trình PLC/HMI/SCADA theo FDS', en: 'Fixed-Scope Software Package' }, description: { vi: 'Triển khai trọn gói theo FDS, I/O List và danh mục màn hình đã thống nhất.', en: 'Full implementation against an agreed FDS, I/O List and screen list.' }, fit: { vi: 'Phù hợp cho dự án mới có yêu cầu rõ ràng.', en: 'Best for new projects with defined FDS.' } },
-      { code: 'B', title: { vi: 'Hỗ trợ tích hợp & chuẩn hóa Tag', en: 'Integration & Tag Support' }, description: { vi: 'Bổ sung nhân lực lập Tag Database, Register Map, màn hình HMI hoặc tài liệu FAT/SAT.', en: 'Targeted support for tag databases, register maps, HMI screens or test scripts.' }, fit: { vi: 'Phù hợp cho đơn vị tích hợp cần mở rộng nguồn lực.', en: 'Ideal for integrators scaling delivery capacity.' } },
-      { code: 'C', title: { vi: 'Tư vấn nâng cấp & chuẩn bị migration', en: 'Modernization Assessment' }, description: { vi: 'Phân tích chương trình cũ, lập bản đồ chuyển đổi I/O và hồ sơ chuẩn bị dừng máy.', en: 'Review legacy systems, prepare I/O migration maps and cutover checklists.' }, fit: { vi: 'Phù hợp trước các đợt bảo dưỡng lớn.', en: 'Ideal prior to planned shutdown upgrades.' } },
+      { code: 'A', title: { vi: 'Gói lập trình & hồ sơ tự động hóa (IA-01, IA-03)', en: 'Fixed-Scope Automation Package (IA-01, IA-03)' }, description: { vi: 'Triển khai trọn gói PLC/HMI/SCADA theo FDS, I/O List và tích hợp thiết bị truyền thông đã thống nhất.', en: 'Full PLC/HMI/SCADA implementation and device integration against an agreed FDS and I/O List.' }, fit: { vi: 'Phù hợp cho dự án mới có yêu cầu rõ ràng.', en: 'Best for new projects with defined requirements.' } },
+      { code: 'B', title: { vi: 'Đánh giá hệ cũ & nâng cấp/cutover (IA-02, IA-04)', en: 'Legacy Assessment & Upgrade Plan (IA-02, IA-04)' }, description: { vi: 'Phân tích chương trình cũ, lập bản đồ quy đổi I/O/tag và hồ sơ chuyển đổi giảm rủi ro dừng máy.', en: 'Review existing systems, map I/O and tags, and prepare phased cutover documentation.' }, fit: { vi: 'Phù hợp trước các đợt bảo dưỡng lớn hoặc thay thế thiết bị lỗi thời.', en: 'Ideal prior to planned shutdowns or legacy migrations.' } },
+      { code: 'C', title: { vi: 'Tích hợp truyền thông & FAT/SAT (IA-03, IA-05)', en: 'Integration & FAT/SAT Support (IA-03, IA-05)' }, description: { vi: 'Lập Register Map, kiểm thử tích hợp thiết bị bên thứ 3 và biên soạn/hỗ trợ nghiệm thu FAT/SAT.', en: 'Register mapping, third-party device integration and FAT/SAT script execution support.' }, fit: { vi: 'Phù hợp cho đơn vị tích hợp, OEM và xưởng lắp tủ.', en: 'Ideal for integrators, OEMs and panel builders.' } },
     ],
   },
   whyHailam: {
-    heading: { vi: 'Định hướng kỹ thuật của HAILAM E&C', en: 'Engineering Discipline' },
+    heading: { vi: 'Định hướng kỹ thuật của Hải Lam E&C', en: 'Engineering Discipline' },
     intro: { vi: 'Ưu tiên tính rõ ràng, chuẩn hóa dữ liệu và khả năng bảo trì lâu dài cho đội ngũ vận hành.', en: 'Prioritizing clarity, standardized data and long-term maintainability for plant teams.' },
     items: [
       { title: { vi: 'Tư duy từ thiết bị trường lên SCADA', en: 'Field-to-SCADA Continuity' }, description: { vi: 'Hiểu sâu cả tín hiệu I&C bên dưới lẫn logic phần mềm điều khiển bên trên.', en: 'Strong alignment between physical field instrumentation and supervisory software.' } },
@@ -387,22 +506,22 @@ export const INDUSTRIAL_AUTOMATION_SERVICE: ServicePageData = {
   },
   faq: {
     heading: { vi: 'Câu hỏi thường gặp về PLC / HMI / SCADA', en: 'Automation Engineering FAQs' },
-    intro: { vi: 'Các thông tin thường được quan tâm khi lập phạm vi dự án tự động hóa công nghiệp.', en: 'Common questions when scoping industrial automation projects.' },
+    intro: { vi: 'Các thông tin thường được quan tâm khi lập phạm vi dự án lập trình, tích hợp thiết bị và nâng cấp hệ thống điều khiển.', en: 'Common questions when scoping PLC/HMI/SCADA programming, device integration and modernization projects.' },
     items: [
-      { question: { vi: 'Cần gửi tài liệu gì để nhận báo giá lập trình PLC/SCADA?', en: 'What documents are needed for a PLC/SCADA quote?' }, answer: { vi: 'Tối thiểu gồm P&ID hoặc danh sách thiết bị, số điểm I/O dự kiến, mô tả quy trình vận hành cơ bản, nền tảng PLC/HMI/SCADA mong muốn và yêu cầu kết nối truyền thông.', en: 'Helpful inputs include P&IDs or equipment lists, approximate I/O count, basic operating philosophy, target PLC/HMI/SCADA platform and communication requirements.' } },
-      { question: { vi: 'HAILAM có lập FDS trước khi bắt đầu lập trình không?', en: 'Do you prepare an FDS before coding starts?' }, answer: { vi: 'Có. Với các dự án trọn gói, FDS giúp hai bên thống nhất logic, liên động, cảnh báo và màn hình trước khi viết mã để giảm tối đa thay đổi về sau.', en: 'Yes. For fixed-scope projects, an FDS aligns control logic, interlocks, alarms and HMI screens before implementation to minimize late rework.' } },
-      { question: { vi: 'Có thể tích hợp biến tần (VFD) và đồng hồ đo qua Modbus/PROFINET không?', en: 'Can VFDs and power meters be integrated over Modbus or PROFINET?' }, answer: { vi: 'Có. Chúng tôi lập Communication Register Map rõ ràng, cấu hình trao đổi dữ liệu và thêm logic phát hiện mất kết nối truyền thông.', en: 'Yes. We document register maps, configure cyclic/acyclic exchanges and include communication-loss monitoring.' } },
+      { question: { vi: 'Cần gửi tài liệu gì để nhận báo giá lập trình hoặc nâng cấp PLC/SCADA?', en: 'What documents are needed for a PLC/SCADA or upgrade quote?' }, answer: { vi: 'Tối thiểu gồm P&ID hoặc danh sách thiết bị, số điểm I/O dự kiến, mô tả quy trình vận hành cơ bản, nền tảng PLC/HMI/SCADA mong muốn và bản sao lưu hiện có nếu là dự án nâng cấp.', en: 'Helpful inputs include P&IDs or equipment lists, approximate I/O count, basic operating philosophy, target PLC/HMI/SCADA platform and existing backups for upgrade projects.' } },
+      { question: { vi: 'Hải Lam E&C có lập FDS trước khi bắt đầu lập trình không?', en: 'Does Hải Lam E&C prepare an FDS before coding starts?' }, answer: { vi: 'Có. Với các dự án trọn gói, FDS giúp hai bên thống nhất logic, liên động, cảnh báo và màn hình trước khi viết mã để giảm tối đa thay đổi về sau.', en: 'Yes. For fixed-scope projects, an FDS aligns control logic, interlocks, alarms and HMI screens before implementation to minimize late rework.' } },
+      { question: { vi: 'Có thể tích hợp và thay thế thiết bị (VFD, đồng hồ, Remote I/O) qua Modbus/PROFINET không?', en: 'Can VFDs, meters and replacement devices be integrated over Modbus or PROFINET?' }, answer: { vi: 'Có. Chúng tôi đối chiếu tài liệu thanh ghi của nhà sản xuất, lập Communication Register Map rõ ràng, cấu hình trao đổi dữ liệu và thêm logic phát hiện mất kết nối truyền thông.', en: 'Yes. We review OEM register manuals, document register maps, configure cyclic/acyclic exchanges and include communication-loss monitoring.' } },
       { question: { vi: 'Sự khác biệt giữa FAT và SAT là gì?', en: 'What is the difference between FAT and SAT?' }, answer: { vi: 'FAT được thực hiện bằng mô phỏng/thiết bị thử trước khi bàn giao ra công trường để phát hiện lỗi logic sớm. SAT diễn ra tại nhà máy sau lắp đặt với tín hiệu và thiết bị thực tế.', en: 'FAT validates logic using simulation or test rigs prior to shipment. SAT takes place on-site after installation against real field signals and equipment.' } },
-      { question: { vi: 'Có thể nâng cấp từng phần hệ thống PLC cũ mà không thay toàn bộ SCADA không?', en: 'Can legacy PLCs be upgraded without replacing the whole SCADA?' }, answer: { vi: 'Tùy thuộc giao thức và khả năng hỗ trợ của SCADA hiện hữu. Bước đánh giá ban đầu sẽ kiểm tra khả năng dùng driver/OPC UA hoặc gateway chuyển đổi phù hợp.', en: 'That depends on existing SCADA drivers and protocols. An initial review assesses compatibility via native drivers, OPC UA or protocol gateways.' } },
-      { question: { vi: 'Dữ liệu Historian và báo cáo thường được cấu trúc như thế nào?', en: 'How are Historian trends and reports typically structured?' }, answer: { vi: 'Chỉ chọn các tag vận hành quan trọng kèm chu kỳ ghi hợp lý và deadband để cân bằng độ chi tiết dữ liệu với dung lượng lưu trữ.', en: 'Selected process tags are archived with appropriate sample rates and deadbands to balance diagnostic resolution and storage usage.' } },
-      { question: { vi: 'Khi SCADA mất cập nhật giá trị nhưng PLC vẫn chạy bình thường, nên làm gì trước?', en: 'What should be checked first if SCADA freezes while the PLC updates?' }, answer: { vi: 'Nên kiểm tra trạng thái kết nối driver/OPC UA, cờ chất lượng dữ liệu (Quality), địa chỉ tag mapping và timestamp mà chưa vội tác động vào logic điều khiển đang vận hành.', en: 'Inspect driver/OPC UA link health, tag quality flags, address mapping and timestamps first without altering live control logic.' } },
-      { question: { vi: 'Tài liệu bàn giao có hỗ trợ tiếng Anh cho đối tác quốc tế không?', en: 'Can documentation be delivered in English?' }, answer: { vi: 'Có. Tag Database, FDS, Register Map, kịch bản FAT/SAT và ghi chú HMI có thể thực hiện bằng tiếng Anh, tiếng Việt hoặc song ngữ.', en: 'Yes. Tag databases, FDS documents, register maps, FAT/SAT scripts and HMI labels can be prepared in English, Vietnamese or bilingual formats.' } },
+      { question: { vi: 'Có thể nâng cấp từng phần hệ thống PLC cũ mà không thay toàn bộ SCADA không?', en: 'Can legacy PLCs be upgraded without replacing the whole SCADA?' }, answer: { vi: 'Tùy thuộc giao thức và khả năng hỗ trợ của SCADA hiện hữu. Bước đánh giá hệ thống (IA-02) sẽ kiểm tra khả năng dùng driver/OPC UA hoặc gateway chuyển đổi phù hợp.', en: 'That depends on existing SCADA drivers and protocols. An existing system assessment (IA-02) evaluates compatibility via native drivers, OPC UA or protocol gateways.' } },
+      { question: { vi: 'Dịch vụ có bao gồm gia công tủ điện hay chỉ phần mềm điều khiển?', en: 'Does this scope include panel fabrication or control software engineering?' }, answer: { vi: 'Gói tự động hóa tập trung vào kỹ thuật điều khiển, tích hợp truyền thông, tài liệu và hỗ trợ FAT/SAT. Phần gia công lắp ráp tủ điện hoặc cung ứng phần cứng được tách riêng theo báo giá cụ thể nếu có nhu cầu.', en: 'This service focuses on control software, communications integration, documentation and FAT/SAT support. Panel fabrication and hardware supply are quoted separately when required.' } },
+      { question: { vi: 'Hải Lam E&C có hỗ trợ bẻ khóa mật khẩu PLC cũ khi mất mã nguồn không?', en: 'Do you bypass passwords on locked legacy PLCs?' }, answer: { vi: 'Không. Chúng tôi không thực hiện bẻ khóa hoặc vượt mật khẩu trái phép. Khi thiếu mã nguồn, phương án an toàn là đánh giá hiện trạng I/O và viết lại Control Narrative/logic từ đầu theo xác nhận vận hành của nhà máy.', en: 'No. We never bypass PLC passwords without authorization. When source code is unavailable, the safe approach is auditing I/O and rebuilding the Control Narrative and logic with plant sign-off.' } },
+      { question: { vi: 'Tài liệu bàn giao có hỗ trợ tiếng Anh cho đối tác quốc tế không?', en: 'Can documentation be delivered in English?' }, answer: { vi: 'Có. Tag Database, FDS, Register Map, báo cáo đánh giá, kịch bản FAT/SAT và ghi chú HMI có thể thực hiện bằng tiếng Anh, tiếng Việt hoặc song ngữ.', en: 'Yes. Tag databases, FDS documents, register maps, assessment reports, FAT/SAT scripts and HMI labels can be prepared in English, Vietnamese or bilingual formats.' } },
     ],
   },
   finalCta: {
-    heading: { vi: 'Trao đổi yêu cầu PLC, HMI & SCADA', en: 'Discuss Your PLC, HMI & SCADA Project' },
-    description: { vi: 'Gửi quy mô I/O, mô tả công nghệ và nền tảng điều khiển để HAILAM E&C tư vấn phương án phù hợp.', en: 'Share your I/O count, process intent and control platform to request an engineering proposal.' },
-    primaryCta: { vi: 'Yêu cầu báo giá tự động hóa', en: 'Request an Automation Quote' },
-    secondaryCta: { vi: 'Tư vấn kỹ thuật', en: 'Request Consultation' },
+    heading: { vi: 'Trao đổi dự án PLC, HMI, SCADA & nâng cấp', en: 'Discuss Your PLC, HMI, SCADA & Upgrade Project' },
+    description: { vi: 'Gửi quy mô I/O, danh sách thiết bị cần tích hợp hoặc hiện trạng hệ thống cũ để Hải Lam E&C tư vấn phương án phù hợp.', en: 'Share your I/O count, device list or legacy system status to request an engineering proposal.' },
+    primaryCta: { vi: 'Yêu cầu báo giá Automation', en: 'Request Automation Quote' },
+    secondaryCta: { vi: 'Đánh giá hệ thống', en: 'Request Consultation' },
   },
 };

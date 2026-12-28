@@ -1,10 +1,9 @@
 /// <reference types="vite/client" />
 import React, { Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
+import { initSiteHeader } from './navigation/site-header-controller';
 import { initProjectHubInteractions } from './projects/project-hub-interactions';
 import type { ProjectLang } from './projects/types';
-import './services.css';
-import './project-pages.css';
 
 const ConsentBanner = lazy(() => import('./components/ConsentBanner'));
 const FloatingContact = lazy(() => import('../components/FloatingContact'));
@@ -60,13 +59,18 @@ function initFloatingContact(lang: ProjectLang): void {
 }
 
 function bootProjectPage(): void {
+  const lang = getLang();
+  initSiteHeader({
+    lang,
+    baseUrl: '/',
+    allowProjectRoutes: true,
+  });
   initProjectHubInteractions(document);
 
   if (isPreviewDocument()) {
     return;
   }
 
-  const lang = getLang();
   import('./utils/analytics')
     .then(({ initAnalytics }) => {
       initAnalytics();

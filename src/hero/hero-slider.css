@@ -643,3 +643,8 @@
     transition: none !important;
   }
 }
+
+[data-hl-hero-toggle] svg,
+[data-hl-hero-toggle] svg * {
+  pointer-events: none;
+}

@@ -18,6 +18,23 @@ export type AnalyticsEventName =
   | 'technical_article_search'
   | 'language_switch';
 
+export type CanonicalAnalyticsServiceCategory =
+  | 'instrumentation_control'
+  | 'engineering_outsourcing'
+  | 'industrial_automation'
+  | 'industrial_electrical'
+  | 'environmental_monitoring'
+  | 'commissioning_troubleshooting'
+  | 'plant_maintenance'
+  | 'ei_project_support'
+  | 'smart_dashboard'
+  | 'other_technical_support'
+  | 'general_engineering';
+
+/**
+ * Legacy category union preserved for calculator definitions (`src/engineering/formulas.ts`)
+ * and Knowledge service mapping (`src/knowledge/service-mapping.ts`).
+ */
 export type ServiceCategory =
   | 'plc_scada_automation'
   | 'electrical_epc'
@@ -28,6 +45,13 @@ export type ServiceCategory =
   | 'smart_dashboard'
   | 'other_technical_support'
   | 'general_engineering';
+
+/**
+ * Output category emitted by analytics normalization.
+ * Uses canonical categories for all known slugs and RFQ option values, and retains
+ * `instrumentation_cems` solely when an ambiguous legacy identifier lacks a specific slug.
+ */
+export type AnalyticsServiceCategory = CanonicalAnalyticsServiceCategory | 'instrumentation_cems';
 
 export type ContactChannel = 'phone' | 'zalo' | 'whatsapp' | 'messenger' | 'email';
 
@@ -117,39 +141,104 @@ const ALLOWED_CALCULATOR_TYPES = new Set<CalculatorType>([
   'loop_4_20ma_scaling',
 ]);
 
+export const CANONICAL_ANALYTICS_CATEGORIES: ReadonlySet<CanonicalAnalyticsServiceCategory> =
+  new Set<CanonicalAnalyticsServiceCategory>([
+    'instrumentation_control',
+    'engineering_outsourcing',
+    'industrial_automation',
+    'industrial_electrical',
+    'environmental_monitoring',
+    'commissioning_troubleshooting',
+    'plant_maintenance',
+    'ei_project_support',
+    'smart_dashboard',
+    'other_technical_support',
+    'general_engineering',
+  ]);
+
+export const ALLOWED_EMITTED_SERVICE_CATEGORIES: ReadonlySet<AnalyticsServiceCategory> =
+  new Set<AnalyticsServiceCategory>([
+    ...CANONICAL_ANALYTICS_CATEGORIES,
+    'instrumentation_cems',
+  ]);
+
 /**
- * Deterministic identifier lookup map across VI and EN DOM cards, RFQ select options,
- * and footer anchors so service categories remain identical regardless of UI language.
+ * Authoritative mapping from the 6 public service slugs to canonical analytics categories.
  */
-const EXACT_SERVICE_IDENTIFIER_MAP: Readonly<Record<string, ServiceCategory>> = {
-  // 6 Service card data-label identifiers (identical in VI and EN HTML)
-  'PLC/SCADA & Automation': 'plc_scada_automation',
-  'Turnkey EPC': 'electrical_epc',
-  'I&C and CEMS': 'instrumentation_cems',
-  'Remote Engineering / BIM': 'engineering_outsourcing_bim',
-  'Industrial Maintenance': 'plant_maintenance',
-  'Automation Diagnostics': 'automation_diagnostics',
-  // Exact canonical slugs (passthrough)
-  plc_scada_automation: 'plc_scada_automation',
-  electrical_epc: 'electrical_epc',
-  instrumentation_cems: 'instrumentation_cems',
-  engineering_outsourcing_bim: 'engineering_outsourcing_bim',
+export const PUBLIC_SERVICE_SLUG_MAP: Readonly<Record<string, CanonicalAnalyticsServiceCategory>> = {
+  'instrumentation-control': 'instrumentation_control',
+  'engineering-outsourcing': 'engineering_outsourcing',
+  'industrial-automation': 'industrial_automation',
+  'industrial-electrical': 'industrial_electrical',
+  'environmental-monitoring': 'environmental_monitoring',
+  'commissioning-troubleshooting': 'commissioning_troubleshooting',
+};
+
+/**
+ * Deterministic identifier lookup map across public slugs, 11 technical RFQ option values,
+ * canonical categories, legacy data-label/anchor identifiers, and footer service hrefs.
+ * Language-independent and allowlist-backed.
+ */
+const EXACT_SERVICE_IDENTIFIER_MAP: Readonly<Record<string, AnalyticsServiceCategory>> = {
+  // 1. Public service slugs (canonical priority)
+  ...PUBLIC_SERVICE_SLUG_MAP,
+  // 2. Canonical analytics category passthrough
+  instrumentation_control: 'instrumentation_control',
+  engineering_outsourcing: 'engineering_outsourcing',
+  industrial_automation: 'industrial_automation',
+  industrial_electrical: 'industrial_electrical',
+  environmental_monitoring: 'environmental_monitoring',
+  commissioning_troubleshooting: 'commissioning_troubleshooting',
   plant_maintenance: 'plant_maintenance',
-  automation_diagnostics: 'automation_diagnostics',
+  ei_project_support: 'ei_project_support',
   smart_dashboard: 'smart_dashboard',
   other_technical_support: 'other_technical_support',
-  // RFQ <select id="rfq-service"> exact option values (identical in VI and EN)
-  'PLC / SCADA Programming': 'plc_scada_automation',
-  'Turnkey EPC Project': 'electrical_epc',
-  'Electrical Panel Design': 'electrical_epc',
-  'Instrumentation & Control': 'instrumentation_cems',
-  'Global Remote Engineering / BIM': 'engineering_outsourcing_bim',
+  general_engineering: 'general_engineering',
+  // 3. All 11 RFQ <select id="rfq-service"> technical option values (identical in VI and EN)
+  'Instrumentation & Control': 'instrumentation_control',
+  'Global Remote Engineering / BIM': 'engineering_outsourcing',
+  'PLC / SCADA Programming': 'industrial_automation',
+  'Industrial Electrical Engineering': 'industrial_electrical',
+  'Environmental Monitoring (CEMS/WQMS)': 'environmental_monitoring',
+  'Commissioning & Troubleshooting': 'commissioning_troubleshooting',
   'Annual Maintenance Contract (AMC)': 'plant_maintenance',
-  'Emergency System Troubleshooting': 'automation_diagnostics',
+  'Electrical Panel Design': 'industrial_electrical',
+  'Emergency System Troubleshooting': 'commissioning_troubleshooting',
+  'Turnkey EPC Project': 'ei_project_support',
   'Other Technical Support': 'other_technical_support',
-  // Section anchor targets
-  '#service-epc': 'electrical_epc',
+  // 4. Legacy Service card data-label identifiers
+  'PLC/SCADA & Automation': 'industrial_automation',
+  'Turnkey EPC': 'ei_project_support',
+  'I&C and CEMS': 'instrumentation_cems', // ambiguous legacy (I&C + CEMS combined)
+  'Remote Engineering / BIM': 'engineering_outsourcing',
+  'Industrial Maintenance': 'plant_maintenance',
+  'Automation Diagnostics': 'commissioning_troubleshooting',
+  // 5. Legacy category identifiers (compatibility)
+  plc_scada_automation: 'industrial_automation',
+  electrical_epc: 'industrial_electrical',
+  instrumentation_cems: 'instrumentation_cems', // ambiguous legacy passthrough
+  engineering_outsourcing_bim: 'engineering_outsourcing',
+  automation_diagnostics: 'commissioning_troubleshooting',
+  // 6. Legacy section anchor targets (with and without '#')
+  '#service-epc': 'ei_project_support',
+  'service-epc': 'ei_project_support',
   '#service-instrumentation': 'instrumentation_cems',
+  'service-instrumentation': 'instrumentation_cems',
+  '#smart-dashboard': 'smart_dashboard',
+  'smart-dashboard': 'smart_dashboard',
+  // 7. Bilingual footer service links
+  '/vi/services/instrumentation-control/': 'instrumentation_control',
+  '/en/services/instrumentation-control/': 'instrumentation_control',
+  '/vi/services/engineering-outsourcing/': 'engineering_outsourcing',
+  '/en/services/engineering-outsourcing/': 'engineering_outsourcing',
+  '/vi/services/industrial-automation/': 'industrial_automation',
+  '/en/services/industrial-automation/': 'industrial_automation',
+  '/vi/services/industrial-electrical/': 'industrial_electrical',
+  '/en/services/industrial-electrical/': 'industrial_electrical',
+  '/vi/services/environmental-monitoring/': 'environmental_monitoring',
+  '/en/services/environmental-monitoring/': 'environmental_monitoring',
+  '/vi/services/commissioning-troubleshooting/': 'commissioning_troubleshooting',
+  '/en/services/commissioning-troubleshooting/': 'commissioning_troubleshooting',
 };
 
 const BURST_DEDUP_MS = 800;
@@ -437,8 +526,12 @@ export function sanitizeAnalyticsParams(
     } else if (key === 'page_location') {
       clean.page_location = safeLocation;
     } else if (key === 'service_category') {
-      const safe = sanitizeSafeStringParam(rawValue, 64);
-      if (safe) clean.service_category = safe;
+      if (typeof rawValue === 'string') {
+        const candidate = rawValue.trim();
+        if (ALLOWED_EMITTED_SERVICE_CATEGORIES.has(candidate as AnalyticsServiceCategory)) {
+          clean.service_category = candidate;
+        }
+      }
     } else if (key === 'contact_channel') {
       if (ALLOWED_CONTACT_CHANNELS.has(rawValue as ContactChannel)) {
         clean.contact_channel = rawValue as ContactChannel;
@@ -553,10 +646,45 @@ export function setAnalyticsConsent(granted: boolean): void {
   notifyStatusListeners();
 }
 
-export function normalizeServiceCategory(rawIdentifier: string): ServiceCategory {
+export function normalizeAnalyticsServiceCategory(rawIdentifier: string): AnalyticsServiceCategory {
+  if (typeof rawIdentifier !== 'string') return 'general_engineering';
   const key = rawIdentifier.trim();
+  if (!key) return 'general_engineering';
   if (Object.hasOwn(EXACT_SERVICE_IDENTIFIER_MAP, key)) {
     return EXACT_SERVICE_IDENTIFIER_MAP[key];
+  }
+  return 'general_engineering';
+}
+
+export function normalizeServiceCategory(rawIdentifier: string): AnalyticsServiceCategory {
+  return normalizeAnalyticsServiceCategory(rawIdentifier);
+}
+
+/**
+ * Resolves the analytics service category for a `.service-card` element using strict priority:
+ * 1. Valid `data-service-slug`
+ * 2. Valid legacy `data-service-id`
+ * 3. Valid legacy `.service-img[data-label]`
+ * 4. Valid legacy `serviceCard.id`
+ * 5. Safe fallback `'general_engineering'`
+ */
+export function resolveServiceCardCategory(serviceCard: {
+  getAttribute: (name: string) => string | null;
+  querySelector?: (selector: string) => { getAttribute: (name: string) => string | null } | null;
+  id?: string;
+}): AnalyticsServiceCategory {
+  const candidates: Array<string | null | undefined> = [
+    serviceCard.getAttribute('data-service-slug'),
+    serviceCard.getAttribute('data-service-id'),
+    serviceCard.querySelector?.('.service-img[data-label]')?.getAttribute('data-label'),
+    serviceCard.id,
+  ];
+  for (const raw of candidates) {
+    if (typeof raw !== 'string') continue;
+    const key = raw.trim();
+    if (key && Object.hasOwn(EXACT_SERVICE_IDENTIFIER_MAP, key)) {
+      return EXACT_SERVICE_IDENTIFIER_MAP[key];
+    }
   }
   return 'general_engineering';
 }
@@ -663,21 +791,15 @@ function bindDomEventTracking(): void {
     // 3. Service card CTAs, Dashboard CTA, or Footer Service links
     const serviceCard = anchor.closest('.service-card');
     if (serviceCard && anchor.classList.contains('service-link')) {
-      const labelEl = serviceCard.querySelector<HTMLElement>('.service-img[data-label]');
-      const stableIdentifier =
-        serviceCard.getAttribute('data-service-id') ||
-        labelEl?.getAttribute('data-label') ||
-        serviceCard.id ||
-        '';
       trackEvent('service_interest', {
-        service_category: normalizeServiceCategory(stableIdentifier),
+        service_category: resolveServiceCardCategory(serviceCard),
       });
     } else if (anchor.classList.contains('dashboard-cta-btn')) {
       trackEvent('service_interest', {
         service_category: 'smart_dashboard',
       });
     } else {
-      const hrefAttr = anchor.getAttribute('href') || '';
+      const hrefAttr = (anchor.getAttribute('href') || '').trim();
       if (anchor.closest('footer') && Object.hasOwn(EXACT_SERVICE_IDENTIFIER_MAP, hrefAttr)) {
         trackEvent('service_interest', {
           service_category: EXACT_SERVICE_IDENTIFIER_MAP[hrefAttr],

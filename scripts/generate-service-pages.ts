@@ -23,6 +23,7 @@ import {
 import type { KnowledgeArticle } from '../src/knowledge/types';
 import { ENABLED_SERVICE_PAGES, getRelatedServices } from '../src/services/registry';
 import type { Lang, ServicePageData } from '../src/services/types';
+import { renderSiteHeader, renderSiteHeaderNoJsStyle } from './lib/render-site-header';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 export const GENERATED_SERVICE_MARKER = '<!-- hailam-generated:service-page -->';
@@ -37,63 +38,6 @@ function escapeHtml(raw: string): string {
     .replace(/"/g, '&quot;');
 }
 
-function buildHeader(
-  lang: Lang,
-  peerHref: string,
-  serviceSlug: string,
-  enabledServices: readonly ServicePageData[]
-): string {
-  const homeHref = `/${lang}/`;
-  const knowledgeHref = `/${lang}/knowledge/`;
-  const toolsHref = `/${lang}/tools/`;
-  const servicesHref = `/${lang}/#services`;
-  const quoteHref = `/${lang}/?service=${serviceSlug}&intent=quote#contact`;
-
-  const mobileServiceLinks = enabledServices
-    .map((svc) => {
-      const active = svc.slug === serviceSlug;
-      return `<a href="/${lang}/${svc.routeBase}/" class="px-5 py-2 text-xs ${
-        active ? 'text-[#55E6C1] font-semibold' : 'text-slate-300'
-      } hover:bg-[#124E40]/50">${escapeHtml(svc.breadcrumbLabel[lang])}</a>`;
-    })
-    .join('\n              ');
-
-  return `<header class="bg-[#101B1A] text-[#F5F8F7] border-b border-[#55E6C1]/20 print:hidden">
-      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-4">
-        <a href="${homeHref}" class="inline-flex items-center gap-2 text-sm sm:text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 hover:text-[#55E6C1] transition-colors">
-          <img src="/hailam-ec-logo.png" alt="HAILAM E&amp;C Logo" width="40" height="26" class="h-5 sm:h-6 w-auto object-contain" />
-          <span>HAILAM E&amp;C</span>
-        </a>
-        <nav class="hidden lg:flex items-center lg:gap-6 text-sm font-medium text-slate-300" aria-label="${lang === 'vi' ? 'Điều hướng chính' : 'Primary navigation'}">
-          <a href="${homeHref}" class="hover:text-white transition-colors whitespace-nowrap shrink-0">${lang === 'vi' ? 'Trang chủ' : 'Home'}</a>
-          <a href="${servicesHref}" class="text-[#55E6C1] whitespace-nowrap shrink-0">${lang === 'vi' ? 'Dịch vụ' : 'Services'}</a>
-          <a href="${knowledgeHref}" class="hover:text-white transition-colors whitespace-nowrap shrink-0">${lang === 'vi' ? 'Kiến thức kỹ thuật' : 'Technical Knowledge'}</a>
-          <a href="${toolsHref}" class="hover:text-white transition-colors whitespace-nowrap shrink-0">${lang === 'vi' ? 'Công cụ kỹ thuật' : 'Calculators &amp; Tools'}</a>
-          <a href="${peerHref}" hreflang="${lang === 'vi' ? 'en' : 'vi'}" class="hover:text-white transition-colors whitespace-nowrap shrink-0">${lang === 'vi' ? 'English' : 'Tiếng Việt'}</a>
-        </nav>
-        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          <a href="${peerHref}" hreflang="${lang === 'vi' ? 'en' : 'vi'}" class="hidden sm:inline-flex lg:hidden px-2 py-1 text-xs font-semibold text-[#55E6C1] whitespace-nowrap shrink-0">${lang === 'vi' ? 'EN' : 'VI'}</a>
-          <a href="${escapeHtml(quoteHref)}" class="px-2.5 sm:px-3.5 py-2 min-h-[36px] sm:min-h-[38px] inline-flex items-center text-[11px] sm:text-xs font-semibold text-white bg-[#C81010] hover:bg-[#A30E0E] rounded transition-colors whitespace-nowrap shrink-0">${lang === 'vi' ? 'Báo giá' : 'Request Quote'}</a>
-          <details class="lg:hidden relative">
-            <summary aria-label="${lang === 'vi' ? 'Mở menu điều hướng' : 'Toggle navigation menu'}" class="list-none cursor-pointer inline-flex items-center justify-center w-9 h-9 rounded border border-white/20 text-white hover:border-[#55E6C1]">
-              <svg viewBox="0 0 20 20" fill="none" class="w-5 h-5" aria-hidden="true">
-                <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-              </svg>
-            </summary>
-            <nav aria-label="${lang === 'vi' ? 'Menu di động' : 'Mobile navigation'}" class="absolute right-0 mt-2 w-64 max-h-[80vh] overflow-y-auto rounded-md border border-[#55E6C1]/25 bg-[#101B1A] py-2 shadow-lg z-50 flex flex-col text-sm">
-              <a href="${homeHref}" class="px-4 py-2.5 text-slate-200 hover:bg-[#124E40]/50">${lang === 'vi' ? 'Trang chủ' : 'Home'}</a>
-              <a href="${servicesHref}" class="px-4 py-2.5 text-[#55E6C1] font-semibold hover:bg-[#124E40]/50">${lang === 'vi' ? 'Dịch vụ' : 'Services'}</a>
-              ${mobileServiceLinks}
-              <a href="${knowledgeHref}" class="px-4 py-2.5 border-t border-white/10 mt-1 text-slate-200 hover:bg-[#124E40]/50">${lang === 'vi' ? 'Kiến thức kỹ thuật' : 'Technical Knowledge'}</a>
-              <a href="${toolsHref}" class="px-4 py-2.5 text-slate-200 hover:bg-[#124E40]/50">${lang === 'vi' ? 'Công cụ kỹ thuật' : 'Calculators &amp; Tools'}</a>
-              <a href="${peerHref}" hreflang="${lang === 'vi' ? 'en' : 'vi'}" class="px-4 py-2.5 border-t border-white/10 mt-1 text-[#55E6C1] hover:bg-[#124E40]/50">${lang === 'vi' ? 'English' : 'Tiếng Việt'}</a>
-            </nav>
-          </details>
-        </div>
-      </div>
-    </header>`;
-}
-
 function buildFooter(
   lang: Lang,
   currentSlug: string,
@@ -104,8 +48,8 @@ function buildFooter(
   const toolsHref = `/${lang}/tools/`;
   const tagline =
     lang === 'vi'
-      ? 'Design &amp; Build – Turnkey Engineering Solutions. Đồng hành cùng sự phát triển bền vững của nền công nghiệp Việt Nam.'
-      : "Design &amp; Build – Turnkey Engineering Solutions. Accompanying the sustainable development of Vietnam's industry.";
+      ? 'Đo lường &amp; Điều khiển · Tự động hóa · Điện công nghiệp<br />Giải pháp kỹ thuật dự án và dịch vụ kỹ thuật thuê ngoài.'
+      : 'Instrumentation &amp; Control · Automation · Industrial Electrical<br />Industrial Engineering &amp; Remote Engineering Services.';
   const hqAddress =
     lang === 'vi'
       ? 'The Verosa Park, TP. Hồ Chí Minh, Việt Nam.'
@@ -115,9 +59,7 @@ function buildFooter(
       ? 'TM1-14 Chế Lan Viên, KĐT Đông Bắc K1, Phường Đông Hải, Khánh Hòa, Việt Nam.'
       : 'TM1-14, Che Lan Vien Street, Dong Bac K1 Urban Area, Dong Hai Ward, Khanh Hoa, Vietnam.';
   const copyright =
-    lang === 'vi'
-      ? '&copy; 2023 Hải Lam Engineering &amp; Construction. All Rights Reserved.'
-      : '&copy; 2023 Hai Lam Engineering &amp; Construction. All Rights Reserved.';
+    '&copy; 2023 Hải Lam Engineering &amp; Construction. All Rights Reserved.';
 
   const footerServiceLinks = enabledServices
     .map(
@@ -132,7 +74,7 @@ function buildFooter(
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
           <div>
-            <p class="text-base font-bold text-white">HAILAM E&amp;C</p>
+            <p class="text-base font-bold text-white">Hải Lam E&amp;C</p>
             <p class="mt-2 text-xs leading-relaxed text-slate-300">${tagline}</p>
             <p class="mt-3 text-xs text-slate-400">
               ${lang === 'vi' ? 'Mã số thuế' : 'Tax Code'}: 0319184714
@@ -335,7 +277,7 @@ ${GENERATED_SERVICE_MARKER}
 
   <!-- Open Graph / Social Media -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="HAILAM E&amp;C" />
+  <meta property="og:site_name" content="Hải Lam E&amp;C" />
   <meta property="og:locale" content="${ogLocale}" />
   <meta property="og:url" content="${canonicalUrl}" />
   <meta property="og:title" content="${escapeHtml(service.seo.title[lang])}" />
@@ -365,10 +307,26 @@ ${JSON.stringify(jsonLd, null, 2)}
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
   </noscript>
+  <link rel="stylesheet" href="/src/services.css">
+  <link rel="stylesheet" href="/src/navigation/site-header-base.css">
+  <link rel="stylesheet" href="/src/navigation/navigation.css">
+  <link rel="stylesheet" href="/src/navigation/mobile-drawer.css">
 </head>
 <body class="bg-[#F5F8F7] text-[#172322]">
   <div class="min-h-screen flex flex-col">
-    ${buildHeader(lang, peerHref, service.slug, enabledServices)}
+    ${renderSiteHeader({
+      lang,
+      pageKind: 'service',
+      pathname: `/${lang}/${service.routeBase}/`,
+      baseUrl: '/',
+      alternateHref: peerHref,
+      currentServiceSlug: service.slug,
+      showPortfolioLink: false,
+      includeTopBar: true,
+      includeLegacyFallbackNav: true,
+      includeMobileDrawerDialog: true,
+    })}
+    ${renderSiteHeaderNoJsStyle()}
     <main class="flex-1">
       ${mainContentHtml}
     </main>

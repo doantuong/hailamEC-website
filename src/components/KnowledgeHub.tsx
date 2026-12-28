@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -35,6 +35,7 @@ import KnowledgeCard from './KnowledgeCard';
 
 export interface KnowledgeHubProps {
   lang: Lang;
+  onUrlChange?: () => void;
 }
 
 const VALID_CONTENT_TYPES = new Set<string>(['all', 'video', 'article', 'both']);
@@ -70,7 +71,9 @@ function readInitialQueryParams(
   return { query, category, contentType, collection };
 }
 
-export default function KnowledgeHub({ lang }: KnowledgeHubProps) {
+export default function KnowledgeHub({ lang, onUrlChange }: KnowledgeHubProps) {
+  const onUrlChangeRef = useRef(onUrlChange);
+  onUrlChangeRef.current = onUrlChange;
   const visibleArticles = useMemo(() => getVisibleArticles(), []);
   const activeCategories = useMemo(
     () => getActiveCategories(KNOWLEDGE_CATEGORIES, visibleArticles),
@@ -150,6 +153,7 @@ export default function KnowledgeHub({ lang }: KnowledgeHubProps) {
     const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     if (next !== current) {
       window.history.replaceState(null, '', next);
+      onUrlChangeRef.current?.();
     }
   }, [query, selectedCategory, selectedCollection, contentType]);
 

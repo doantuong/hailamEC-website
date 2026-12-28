@@ -1,6 +1,14 @@
 export const HERO_COLLISION_SAFETY_MARGIN_PX = 12;
 export const FLOATING_CONTACT_HERO_SELECTOR = '#hero.hl-hero';
+export const FLOATING_CONTACT_ABOUT_SELECTOR = '#about.hl-about';
 export const MOBILE_DRAWER_OPEN_CLASS = 'hl-mobile-drawer-open';
+
+export const ABOUT_PROTECTED_SELECTORS = [
+  '.hl-about-pillar-title',
+  '.hl-about-pillar-description',
+  '.about-cta-box a',
+  '.hl-about-pillar-cta',
+].join(', ');
 
 const HERO_CONTROL_SELECTORS = [
   '.hl-hero-nav',
@@ -169,6 +177,41 @@ export function collectVisibleHeroProtectedRects(heroEl: Element): RectLike[] {
   return rects;
 }
 
+export function collectVisibleAboutProtectedRects(aboutEl: Element): RectLike[] {
+  const rects: RectLike[] = [];
+  const seen = new Set<Element>();
+
+  aboutEl.querySelectorAll(ABOUT_PROTECTED_SELECTORS).forEach((el) => {
+    if (seen.has(el)) return;
+    seen.add(el);
+    if (el.getAttribute('aria-hidden') === 'true' || el.hasAttribute('inert')) return;
+    if (!isElementVisible(el)) return;
+
+    // Prefer rendered line-box rects (getClientRects) so Floating Contact does not hide
+    // over empty whitespace beside shorter text lines or across the entire About section.
+    let pushedAny = false;
+    if (typeof el.getClientRects === 'function') {
+      const clientRects = el.getClientRects();
+      for (let i = 0; i < clientRects.length; i += 1) {
+        const lineRect = clientRects[i];
+        if (isRenderableRect(lineRect)) {
+          rects.push(lineRect);
+          pushedAny = true;
+        }
+      }
+    }
+
+    if (!pushedAny) {
+      const boxRect = el.getBoundingClientRect();
+      if (isRenderableRect(boxRect)) {
+        rects.push(boxRect);
+      }
+    }
+  });
+
+  return rects;
+}
+
 function decisionsEqual(
   a: FloatingContactVisibilityDecision,
   b: FloatingContactVisibilityDecision
@@ -196,8 +239,9 @@ export function initFloatingContactVisibility(
   }
 
   const heroEl = document.querySelector<HTMLElement>(FLOATING_CONTACT_HERO_SELECTOR);
-  if (!heroEl) {
-    // No Hero Slider on this page — keep default Floating Contact behavior untouched
+  const aboutEl = document.querySelector<HTMLElement>(FLOATING_CONTACT_ABOUT_SELECTOR);
+  if (!heroEl && !aboutEl) {
+    // Neither Hero Slider nor About section on this page — keep default Floating Contact behavior untouched
     return null;
   }
 
@@ -238,7 +282,13 @@ export function initFloatingContactVisibility(
     if (!drawerOpen) {
       const toggleRect = toggleBtn.getBoundingClientRect();
       if (isRenderableRect(toggleRect)) {
-        const protectedRects = collectVisibleHeroProtectedRects(heroEl);
+        const protectedRects: RectLike[] = [];
+        if (heroEl) {
+          protectedRects.push(...collectVisibleHeroProtectedRects(heroEl));
+        }
+        if (aboutEl) {
+          protectedRects.push(...collectVisibleAboutProtectedRects(aboutEl));
+        }
         collidesWithHero = computeHeroCollision(toggleRect, protectedRects, marginPx);
       }
     }
@@ -288,7 +338,7 @@ export function initFloatingContactVisibility(
     bind(vv, 'scroll', scheduleRecompute, { passive: true });
   }
 
-  // IntersectionObserver on Hero region
+  // IntersectionObserver on Hero and About regions
   const observers: Array<{ disconnect: () => void }> = [];
   if (typeof IntersectionObserver === 'function') {
     const io = new IntersectionObserver(scheduleRecompute, {
@@ -296,29 +346,35 @@ export function initFloatingContactVisibility(
       rootMargin: '120px 0px',
       threshold: [0, 0.25, 0.5, 0.75, 1],
     });
-    io.observe(heroEl);
+    if (heroEl) io.observe(heroEl);
+    if (aboutEl) io.observe(aboutEl);
     observers.push(io);
   }
 
-  // ResizeObserver on Hero, Hero nav, and toggle button
+  // ResizeObserver on Hero, Hero nav, About section, and toggle button
   if (typeof ResizeObserver === 'function') {
     const ro = new ResizeObserver(scheduleRecompute);
-    ro.observe(heroEl);
+    if (heroEl) {
+      ro.observe(heroEl);
+      const heroNav = heroEl.querySelector('.hl-hero-nav');
+      if (heroNav) ro.observe(heroNav);
+    }
+    if (aboutEl) ro.observe(aboutEl);
     ro.observe(toggleBtn);
-    const heroNav = heroEl.querySelector('.hl-hero-nav');
-    if (heroNav) ro.observe(heroNav);
     observers.push(ro);
   }
 
   // Scoped MutationObserver for active Hero slide changes
   if (typeof MutationObserver === 'function') {
-    const heroMo = new MutationObserver(scheduleRecompute);
-    heroMo.observe(heroEl, {
-      subtree: true,
-      attributes: true,
-      attributeFilter: ['class', 'aria-hidden', 'inert'],
-    });
-    observers.push(heroMo);
+    if (heroEl) {
+      const heroMo = new MutationObserver(scheduleRecompute);
+      heroMo.observe(heroEl, {
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['class', 'aria-hidden', 'inert'],
+      });
+      observers.push(heroMo);
+    }
 
     // Scoped MutationObserver on <html> class for Mobile Drawer state changes
     if (document.documentElement) {
@@ -328,6 +384,18 @@ export function initFloatingContactVisibility(
         attributeFilter: ['class'],
       });
       observers.push(htmlMo);
+    }
+
+    // Scoped MutationObserver on About section for dynamic/future CTA elements
+    if (aboutEl) {
+      const aboutMo = new MutationObserver(scheduleRecompute);
+      aboutMo.observe(aboutEl, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['class', 'aria-hidden', 'inert'],
+      });
+      observers.push(aboutMo);
     }
   }
 

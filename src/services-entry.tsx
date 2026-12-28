@@ -1,9 +1,9 @@
 /// <reference types="vite/client" />
 import React, { Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
+import { initSiteHeader } from './navigation/site-header-controller';
 import type { Lang } from './services/types';
 import { initAnalytics } from './utils/analytics';
-import './services.css';
 
 const ConsentBanner = lazy(() => import('./components/ConsentBanner'));
 const FloatingContact = lazy(() => import('../components/FloatingContact'));
@@ -222,6 +222,11 @@ function initDiagramEnlargement(lang: Lang): void {
 function bootServicePage() {
   initAnalytics();
   const lang = getLang();
+  initSiteHeader({
+    lang,
+    baseUrl: '/',
+    allowProjectRoutes: false,
+  });
   initDiagramEnlargement(lang);
   initConsentBanner(lang);
   initFloatingContact(lang);

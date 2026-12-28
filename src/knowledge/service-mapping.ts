@@ -19,8 +19,8 @@ export const CANONICAL_SERVICE_LINKS: Readonly<Record<ServiceSlug, CanonicalServ
   'engineering-outsourcing': {
     routeBase: 'services/engineering-outsourcing',
     label: {
-      vi: 'Thuê ngoài kỹ thuật (E&I, I&C, CAD/BIM)',
-      en: 'Engineering Outsourcing (E&I, I&C, CAD/BIM)',
+      vi: 'Thuê ngoài kỹ thuật (E&I và I&C)',
+      en: 'Engineering Outsourcing (E&I and I&C)',
     },
   },
   'instrumentation-control': {
@@ -357,5 +357,5 @@ export function getRfqIntentCtaLabel(intent: RfqIntent, lang: Lang): string {
   if (intent === 'sample') {
     return lang === 'vi' ? 'Yêu cầu hồ sơ mẫu' : 'Request Sample Deliverable';
   }
-  return lang === 'vi' ? 'Trao đổi với kỹ sư HAILAM E&C' : 'Discuss with HAILAM E&C';
+  return lang === 'vi' ? 'Trao đổi với kỹ sư Hải Lam E&C' : 'Discuss with Hải Lam E&C';
 }

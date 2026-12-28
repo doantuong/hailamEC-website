@@ -254,10 +254,12 @@ function withMockEnv(
   opts: { reducedMotion?: boolean; hidden?: boolean },
   fn: (
     ctx: ReturnType<typeof buildMockHeroDom> & {
-      doc: MockEventTarget & { hidden: boolean };
+      doc: MockEventTarget & { hidden: boolean; activeElement: unknown };
       timers: Map<number, { cb: () => void; delay: number }>;
       runTimerByDelay: (delay: number) => boolean;
       countTimersByDelay: (delay: number) => number;
+      emitMotionChange: (matches: boolean) => void;
+      emitIntersection: (isIntersecting: boolean, intersectionRatio: number) => void;
       storage: ReturnType<typeof createMemoryStorage>;
     }
   ) => void | Promise<void>
@@ -270,6 +272,8 @@ function withMockEnv(
 
   let nextTimerId = 1;
   const timers = new Map<number, { cb: () => void; delay: number }>();
+  const motionListeners: Array<(e: { matches: boolean }) => void> = [];
+  let ioCallback: ((entries: Array<{ isIntersecting: boolean; intersectionRatio: number }>) => void) | null = null;
 
   const doc = Object.assign(new MockEventTarget(), {
     hidden: Boolean(opts.hidden),
@@ -294,17 +298,33 @@ function withMockEnv(
       timers.delete(id);
     },
     matchMedia(query: string) {
+      const isReduce = query.includes('prefers-reduced-motion');
       return {
-        matches: query.includes('prefers-reduced-motion') && Boolean(opts.reducedMotion),
-        addEventListener() {},
-        removeEventListener() {},
+        matches: isReduce && Boolean(opts.reducedMotion),
+        addEventListener(_type: string, cb: (e: { matches: boolean }) => void) {
+          if (isReduce) motionListeners.push(cb);
+        },
+        removeEventListener(_type: string, cb: (e: { matches: boolean }) => void) {
+          const idx = motionListeners.indexOf(cb);
+          if (idx >= 0) motionListeners.splice(idx, 1);
+        },
       };
     },
   });
 
+  class MockIntersectionObserver {
+    constructor(cb: (entries: Array<{ isIntersecting: boolean; intersectionRatio: number }>) => void) {
+      ioCallback = cb;
+    }
+    observe() {}
+    disconnect() {
+      ioCallback = null;
+    }
+  }
+
   (globalThis as Record<string, unknown>).window = win;
   (globalThis as Record<string, unknown>).document = doc;
-  (globalThis as Record<string, unknown>).IntersectionObserver = undefined;
+  (globalThis as Record<string, unknown>).IntersectionObserver = MockIntersectionObserver;
 
   const runTimerByDelay = (delay: number): boolean => {
     for (const [id, entry] of timers.entries()) {
@@ -325,8 +345,27 @@ function withMockEnv(
     return count;
   };
 
+  const emitMotionChange = (matches: boolean) => {
+    motionListeners.forEach((cb) => cb({ matches }));
+  };
+
+  const emitIntersection = (isIntersecting: boolean, intersectionRatio: number) => {
+    ioCallback?.([{ isIntersecting, intersectionRatio }]);
+  };
+
   return Promise.resolve()
-    .then(() => fn({ ...dom, doc, timers, runTimerByDelay, countTimersByDelay, storage }))
+    .then(() =>
+      fn({
+        ...dom,
+        doc,
+        timers,
+        runTimerByDelay,
+        countTimersByDelay,
+        emitMotionChange,
+        emitIntersection,
+        storage,
+      })
+    )
     .finally(() => {
       (globalThis as Record<string, unknown>).window = prevWindow;
       (globalThis as Record<string, unknown>).document = prevDocument;
@@ -621,21 +660,30 @@ async function main() {
     });
   });
 
-  await run('controller preserves deliberate manual pause across hover/visibility events and honors reduced motion', async () => {
+  await run('controller preserves deliberate manual pause, never gets stuck on Play click, and keeps autoplay enabled under reduced motion (Phase 12H.3)', async () => {
     await withMockEnv('en', {}, async (ctx) => {
       const handle = initHeroSlider(ctx.root as unknown as HTMLElement, { storage: ctx.storage });
       assert.ok(handle);
       assert.equal(handle.isManuallyPaused(), false);
+      assert.equal(handle.isPaused(), false);
+      assert.equal(ctx.toggleBtn.getAttribute('aria-pressed'), 'false');
+      assert.equal(ctx.toggleBtn.getAttribute('aria-label'), 'Pause slideshow');
+      assert.equal(ctx.countTimersByDelay(3000), 1);
 
-      // User manually pauses
+      // User manually pauses while hovering/focusing toggle button
+      ctx.toggleBtn.dispatchEvent({ type: 'pointerenter', pointerType: 'mouse' });
+      ctx.doc.activeElement = ctx.toggleBtn;
+      ctx.root.dispatchEvent({ type: 'focusin', target: { matches: (sel: string) => sel === ':focus-visible' } });
       ctx.toggleBtn.dispatchEvent({ type: 'click' });
       assert.equal(handle.isManuallyPaused(), true);
       assert.equal(handle.isPaused(), true);
       assert.equal(ctx.toggleBtn.getAttribute('aria-pressed'), 'true');
+      assert.equal(ctx.toggleBtn.getAttribute('aria-label'), 'Play slideshow');
+      assert.equal(ctx.countTimersByDelay(3000), 0);
 
       // Hovering CTA/control while manually paused must NOT resume manual pause
-      ctx.toggleBtn.dispatchEvent({ type: 'pointerenter', pointerType: 'mouse' });
       ctx.toggleBtn.dispatchEvent({ type: 'pointerleave', pointerType: 'mouse' });
+      ctx.toggleBtn.dispatchEvent({ type: 'pointerenter', pointerType: 'mouse' });
       assert.equal(handle.isManuallyPaused(), true);
       assert.equal(handle.isPaused(), true);
 
@@ -646,11 +694,18 @@ async function main() {
       ctx.doc.dispatchEvent({ type: 'visibilitychange' });
       assert.equal(handle.isManuallyPaused(), true);
 
-      // User manually plays again (even after mouse focus event where :focus-visible is false)
+      // Viewport re-entry must NOT resume manual pause
+      ctx.emitIntersection(false, 0);
+      ctx.emitIntersection(true, 0.5);
+      assert.equal(handle.isManuallyPaused(), true);
+
+      // User clicks Play while STILL hovered and focused on Play button -> must resume immediately
       ctx.toggleBtn.dispatchEvent({ type: 'click' });
       assert.equal(handle.isManuallyPaused(), false);
       assert.equal(handle.isPaused(), false);
       assert.equal(ctx.toggleBtn.getAttribute('aria-pressed'), 'false');
+      assert.equal(ctx.toggleBtn.getAttribute('aria-label'), 'Pause slideshow');
+      assert.equal(ctx.countTimersByDelay(3000), 1);
 
       handle.destroy();
     });
@@ -658,8 +713,63 @@ async function main() {
     await withMockEnv('vi', { reducedMotion: true }, async (ctx) => {
       const handle = initHeroSlider(ctx.root as unknown as HTMLElement, { storage: ctx.storage });
       assert.ok(handle);
-      assert.equal(handle.isManuallyPaused(), true);
+      assert.equal(handle.isManuallyPaused(), false, 'Reduced motion must NOT initialize manuallyPaused=true');
+      assert.equal(handle.isPaused(), false, 'Autoplay must run by default under reduced motion');
+      assert.equal(ctx.toggleBtn.getAttribute('aria-pressed'), 'false');
+      assert.equal(ctx.toggleBtn.getAttribute('aria-label'), 'Tạm dừng chuyển slide');
+      assert.equal(ctx.countTimersByDelay(3000), 1);
+
+      // Runtime media-query change to reduce must NOT pause autoplay
+      ctx.emitMotionChange(true);
+      assert.equal(handle.isManuallyPaused(), false);
+      assert.equal(handle.isPaused(), false);
+
+      // Still advances Slide 01 -> Slide 02 every 3000ms
+      assert.equal(ctx.runTimerByDelay(3000), true);
+      await flushMicrotasks();
+      assert.equal(handle.getCurrentIndex(), 1);
+      assert.equal(ctx.counterCurrent.textContent, '02');
+
+      handle.destroy();
+    });
+
+    // Verify CSS still disables Ken Burns, stagger, transforms, and transitions under reduced motion
+    const heroCss = fs.readFileSync(path.join(ROOT, 'src', 'hero', 'hero-slider.css'), 'utf8');
+    const reducedBlock = heroCss.slice(heroCss.indexOf('@media (prefers-reduced-motion: reduce)'));
+    assert.ok(reducedBlock.includes('transition: none !important;'));
+    assert.ok(reducedBlock.includes('animation: none !important;'));
+    assert.ok(reducedBlock.includes('transform: none !important;'));
+  });
+
+  await run('autoplay pauses and resumes cleanly on document.hidden and viewport IntersectionObserver when not manually paused', async () => {
+    await withMockEnv('vi', {}, async (ctx) => {
+      const handle = initHeroSlider(ctx.root as unknown as HTMLElement, { storage: ctx.storage });
+      assert.ok(handle);
+      assert.equal(handle.isPaused(), false);
+      assert.equal(ctx.countTimersByDelay(3000), 1);
+
+      // document.hidden pauses autoplay; returning resumes automatically
+      ctx.doc.hidden = true;
+      ctx.doc.dispatchEvent({ type: 'visibilitychange' });
       assert.equal(handle.isPaused(), true);
+      assert.equal(handle.isManuallyPaused(), false);
+      assert.equal(ctx.countTimersByDelay(3000), 0);
+
+      ctx.doc.hidden = false;
+      ctx.doc.dispatchEvent({ type: 'visibilitychange' });
+      assert.equal(handle.isPaused(), false);
+      assert.ok(ctx.timers.size > 0);
+
+      // Leaving viewport pauses autoplay; re-entering resumes automatically
+      ctx.emitIntersection(false, 0);
+      assert.equal(handle.isPaused(), true);
+      assert.equal(handle.isManuallyPaused(), false);
+      assert.equal(ctx.countTimersByDelay(3000), 0);
+
+      ctx.emitIntersection(true, 0.5);
+      assert.equal(handle.isPaused(), false);
+      assert.ok(ctx.timers.size > 0);
+
       handle.destroy();
     });
   });
@@ -772,6 +882,156 @@ async function main() {
       assert.equal(freshHandle.getCurrentIndex(), 0);
       freshHandle.destroy();
     });
+  });
+
+  await run('Pause/Play resumes reliably across repeated cycles even with stale hover, focus, or IntersectionObserver state (Phase 12J.2-R1)', async () => {
+    await withMockEnv('vi', {}, async (ctx) => {
+      // Simulate real on-screen Hero geometry at 390x760
+      (globalThis as unknown as { window: { innerHeight: number } }).window.innerHeight = 760;
+      (ctx.root as unknown as { getBoundingClientRect: () => DOMRect }).getBoundingClientRect = () =>
+        ({ top: 0, bottom: 640, left: 0, right: 390, width: 390, height: 640 } as DOMRect);
+
+      const handle = initHeroSlider(ctx.root as unknown as HTMLElement, { storage: ctx.storage });
+      assert.ok(handle);
+      assert.equal(handle.getCurrentIndex(), 0);
+      assert.equal(ctx.countTimersByDelay(3000), 1);
+
+      // Cycle 1: Reproduce Chromium mobile bug — Pause while sibling tab/CTA + toggle have stale hover/focus/IO state
+      ctx.tabs[0].dispatchEvent({ type: 'pointerenter', pointerType: 'mouse' });
+      ctx.toggleBtn.dispatchEvent({ type: 'pointerenter', pointerType: 'mouse' });
+      ctx.doc.activeElement = ctx.tabs[0];
+      ctx.root.dispatchEvent({ type: 'focusin', target: { matches: (sel: string) => sel === ':focus-visible' } });
+      ctx.toggleBtn.dispatchEvent({ type: 'click' });
+      assert.equal(handle.isManuallyPaused(), true);
+      assert.equal(handle.isPaused(), true);
+      assert.equal(ctx.countTimersByDelay(3000), 0);
+
+      // Simulate stale IntersectionObserver false report even though Hero rect is visible on screen
+      ctx.emitIntersection(false, 0);
+
+      // Explicit Play click -> button switches back to Pause, exactly one 3000ms timer, advances 01 -> 02
+      ctx.toggleBtn.dispatchEvent({ type: 'click' });
+      assert.equal(handle.isManuallyPaused(), false);
+      assert.equal(handle.isPaused(), false);
+      assert.equal(ctx.toggleBtn.getAttribute('aria-pressed'), 'false');
+      assert.equal(ctx.toggleBtn.getAttribute('aria-label'), 'Tạm dừng chuyển slide');
+      assert.equal(ctx.countTimersByDelay(3000), 1);
+
+      // Moving pointer outside Hero controls afterwards must keep the timer running
+      ctx.toggleBtn.dispatchEvent({ type: 'pointerleave', pointerType: 'mouse' });
+      ctx.tabs[0].dispatchEvent({ type: 'pointerleave', pointerType: 'mouse' });
+      assert.equal(handle.isPaused(), false);
+      assert.equal(ctx.countTimersByDelay(3000), 1);
+
+      assert.equal(ctx.runTimerByDelay(3000), true);
+      await flushMicrotasks();
+      assert.equal(handle.getCurrentIndex(), 1);
+      assert.equal(ctx.counterCurrent.textContent, '02');
+      assert.equal(ctx.countTimersByDelay(3000), 1);
+
+      // Cycle 2 & 3: Repeat Pause -> Play -> Advance cleanly without duplicate timers
+      for (const expectedIdx of [2, 3]) {
+        ctx.toggleBtn.dispatchEvent({ type: 'pointerenter', pointerType: 'mouse' });
+        ctx.toggleBtn.dispatchEvent({ type: 'click' });
+        assert.equal(handle.isManuallyPaused(), true);
+        assert.equal(ctx.countTimersByDelay(3000), 0);
+
+        ctx.toggleBtn.dispatchEvent({ type: 'click' });
+        assert.equal(handle.isManuallyPaused(), false);
+        assert.equal(handle.isPaused(), false);
+        assert.equal(ctx.countTimersByDelay(3000), 1);
+
+        assert.equal(ctx.runTimerByDelay(3000), true);
+        await flushMicrotasks();
+        assert.equal(handle.getCurrentIndex(), expectedIdx);
+        assert.equal(ctx.counterCurrent.textContent, String(expectedIdx + 1).padStart(2, '0'));
+        assert.equal(ctx.countTimersByDelay(3000), 1);
+      }
+
+      handle.destroy();
+      assert.equal(ctx.timers.size, 0);
+    });
+  });
+
+  await run('stale hovered control whose :hover state is false is pruned when timer checks autoplay state (Phase 12J.2-R1)', async () => {
+    await withMockEnv('vi', {}, async (ctx) => {
+      let isHovered = true;
+      (ctx.nextBtn as unknown as { isConnected: boolean; matches: (sel: string) => boolean }).isConnected = true;
+      (ctx.nextBtn as unknown as { matches: (sel: string) => boolean }).matches = (sel: string) =>
+        sel === ':hover' ? isHovered : false;
+
+      const handle = initHeroSlider(ctx.root as unknown as HTMLElement, { storage: ctx.storage });
+      assert.ok(handle);
+
+      ctx.nextBtn.dispatchEvent({ type: 'pointerenter', pointerType: 'mouse' });
+      assert.equal(handle.isPaused(), true);
+
+      // Pointer left without firing pointerleave -> :hover is now false
+      isHovered = false;
+      handle.play(false);
+      assert.equal(handle.isPaused(), false);
+      assert.equal(ctx.countTimersByDelay(3000), 1);
+
+      handle.destroy();
+    });
+  });
+
+  await run('image load fallback timer is cleared once slide image resolves (Phase 12J.2-R1)', async () => {
+    await withMockEnv('vi', {}, async (ctx) => {
+      ctx.imgs[1].complete = false;
+      ctx.imgs[1].decode = () => Promise.resolve();
+
+      const handle = initHeroSlider(ctx.root as unknown as HTMLElement, { storage: ctx.storage });
+      assert.ok(handle);
+
+      // Trigger advance to Slide 02 (starts 3000ms fallback load timer)
+      assert.equal(ctx.runTimerByDelay(3000), true);
+      await flushMicrotasks();
+      assert.equal(ctx.countTimersByDelay(3000), 1, 'Expected only the image fallback timeout while loading');
+
+      // Fire load -> fallback timer must be cleared and replaced by exactly one autoplay timer
+      ctx.imgs[1].dispatchEvent({ type: 'load' });
+      await flushMicrotasks();
+      assert.equal(handle.getCurrentIndex(), 1);
+      assert.equal(ctx.countTimersByDelay(3000), 1, 'Fallback timer must not leak alongside autoplay timer');
+
+      handle.destroy();
+      assert.equal(ctx.timers.size, 0);
+    });
+  });
+
+  await run('toggle SVG pointer-events: none keeps hit testing on the interactive button (Phase 12J.2-R2)', () => {
+    const heroCss = fs.readFileSync(path.join(ROOT, 'src', 'hero', 'hero-slider.css'), 'utf8');
+    const ruleMatch = heroCss.match(
+      /\[data-hl-hero-toggle\]\s+svg\s*,\s*\[data-hl-hero-toggle\]\s+svg\s+\*\s*\{([^}]*)\}/
+    );
+    assert.ok(ruleMatch, 'hero-slider.css must scope pointer-events: none to [data-hl-hero-toggle] svg and descendants');
+    const body = ruleMatch[1].trim();
+    assert.equal(body, 'pointer-events: none;', 'Rule body must be exactly pointer-events: none; without !important');
+
+    // Confirm toggle button itself is never disabled with pointer-events: none
+    assert.doesNotMatch(
+      heroCss,
+      /\[data-hl-hero-toggle\]\s*\{[^}]*pointer-events\s*:\s*none/i,
+      'Toggle button itself must not set pointer-events: none'
+    );
+    assert.doesNotMatch(
+      heroCss,
+      /\.hl-hero-ctrl-btn\s*\{[^}]*pointer-events\s*:\s*none/i,
+      '.hl-hero-ctrl-btn must remain interactive'
+    );
+
+    // Confirm only the expected scoped toggle SVG selectors and existing hidden-layer selectors use pointer-events: none
+    const pointerNoneSelectors = [...heroCss.matchAll(/([^{}]+)\{[^}]*pointer-events\s*:\s*none[^}]*\}/g)].map((m) =>
+      m[1].trim()
+    );
+    const toggleMatches = pointerNoneSelectors.filter((sel) => sel.includes('data-hl-hero-toggle'));
+    assert.equal(toggleMatches.length, 1, 'Expected exactly one toggle-related pointer-events: none rule');
+    assert.match(toggleMatches[0], /\[data-hl-hero-toggle\]\s+svg,\s*\[data-hl-hero-toggle\]\s+svg\s+\*/);
+    assert.ok(
+      heroCss.includes('.hl-hero-ctrl-btn:focus-visible'),
+      'Toggle button must preserve keyboard focus-visible styling'
+    );
   });
 
   console.log(`\nALL ${passed} HERO SLIDER TESTS PASSED`);
