@@ -241,6 +241,28 @@ export function ServiceDeliverables({ service, lang }: ServiceDeliverablesProps)
               </ul>
             </div>
           )}
+
+          {(service.slug === 'instrumentation-control' ||
+            service.slug === 'engineering-outsourcing') && (
+            <div
+              className="mt-6 rounded-md border border-[#DCE6E2] border-l-4 border-l-[#2F7D62] bg-white p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+              data-service-portfolio-cta={service.slug}
+            >
+              <p className="text-sm leading-relaxed text-[#202B29] max-w-2xl">
+                {lang === 'vi'
+                  ? 'Tham khảo cấu trúc hồ sơ và cách đối chiếu dữ liệu giữa các tài liệu I&C liên quan.'
+                  : 'Explore sample deliverables and see how related I&C engineering records are reconciled.'}
+              </p>
+              <a
+                href={`/${lang}/engineering-samples/#sample-documents`}
+                className="svc-interactive self-start sm:self-auto inline-flex items-center justify-center min-h-[42px] px-5 py-2.5 rounded-md bg-[#0F2420] text-sm font-semibold text-white hover:bg-[#2F7D62] transition-colors max-w-full whitespace-normal text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F65]"
+              >
+                {lang === 'vi'
+                  ? 'Xem bộ hồ sơ kỹ thuật mẫu →'
+                  : 'Explore Engineering Document Samples →'}
+              </a>
+            </div>
+          )}
         </div>
       </section>
     </>

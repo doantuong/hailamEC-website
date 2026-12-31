@@ -257,9 +257,9 @@ const tests: Array<[string, () => void]> = [
     }
   }],
 
-  ['16. Exactly 8 detailed previews per language', () => {
-    assert.equal((viMain.match(/<article class="hl-doc-frame"/g) ?? []).length, 8);
-    assert.equal((enMain.match(/<article class="hl-doc-frame"/g) ?? []).length, 8);
+  ['16. Exactly 9 detailed previews per language', () => {
+    assert.equal((viMain.match(/<article class="hl-doc-frame"/g) ?? []).length, 9);
+    assert.equal((enMain.match(/<article class="hl-doc-frame"/g) ?? []).length, 9);
   }],
 
   ['17. Exactly 9 sample documents in dataset and register', () => {

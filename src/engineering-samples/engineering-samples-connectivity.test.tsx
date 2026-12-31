@@ -484,45 +484,47 @@ const tests: Array<[string, () => void]> = [
     }
   }],
 
-  ['30. All 16 document RFQ links across ES-01..ES-08 x VI/EN resolve validly', () => {
-    const expected: Array<['vi' | 'en', string, string]> = [
-      ['vi', 'ES-01', 'engineering-outsourcing'],
-      ['en', 'ES-01', 'engineering-outsourcing'],
-      ['vi', 'ES-02', 'engineering-outsourcing'],
-      ['en', 'ES-02', 'engineering-outsourcing'],
-      ['vi', 'ES-03', 'engineering-outsourcing'],
-      ['en', 'ES-03', 'engineering-outsourcing'],
-      ['vi', 'ES-04', 'instrumentation-control'],
-      ['en', 'ES-04', 'instrumentation-control'],
-      ['vi', 'ES-05', 'instrumentation-control'],
-      ['en', 'ES-05', 'instrumentation-control'],
-      ['vi', 'ES-06', 'engineering-outsourcing'],
-      ['en', 'ES-06', 'engineering-outsourcing'],
-      ['vi', 'ES-07', 'engineering-outsourcing'],
-      ['en', 'ES-07', 'engineering-outsourcing'],
-      ['vi', 'ES-08', 'engineering-outsourcing'],
-      ['en', 'ES-08', 'engineering-outsourcing'],
+  ['30. All 18 document RFQ links across ES-01..ES-09 x VI/EN resolve validly', () => {
+    const expected: Array<['vi' | 'en', string, string, 'quote' | 'consultation']> = [
+      ['vi', 'ES-01', 'engineering-outsourcing', 'quote'],
+      ['en', 'ES-01', 'engineering-outsourcing', 'quote'],
+      ['vi', 'ES-02', 'engineering-outsourcing', 'quote'],
+      ['en', 'ES-02', 'engineering-outsourcing', 'quote'],
+      ['vi', 'ES-03', 'engineering-outsourcing', 'quote'],
+      ['en', 'ES-03', 'engineering-outsourcing', 'quote'],
+      ['vi', 'ES-04', 'instrumentation-control', 'quote'],
+      ['en', 'ES-04', 'instrumentation-control', 'quote'],
+      ['vi', 'ES-05', 'instrumentation-control', 'quote'],
+      ['en', 'ES-05', 'instrumentation-control', 'quote'],
+      ['vi', 'ES-06', 'engineering-outsourcing', 'quote'],
+      ['en', 'ES-06', 'engineering-outsourcing', 'quote'],
+      ['vi', 'ES-07', 'engineering-outsourcing', 'quote'],
+      ['en', 'ES-07', 'engineering-outsourcing', 'quote'],
+      ['vi', 'ES-08', 'engineering-outsourcing', 'quote'],
+      ['en', 'ES-08', 'engineering-outsourcing', 'quote'],
+      ['vi', 'ES-09', 'engineering-outsourcing', 'consultation'],
+      ['en', 'ES-09', 'engineering-outsourcing', 'consultation'],
     ];
-    for (const [lang, docId, expectedService] of expected) {
+    for (const [lang, docId, expectedService, expectedIntent] of expected) {
       const frame = extractFrame(lang === 'vi' ? viMain : enMain, docId);
       const m = frame.match(/href="([^"]+)" class="hl-doc-cta"/);
       assert.ok(m, `Missing RFQ CTA in ${lang} ${docId}`);
       const href = m[1].replace(/&amp;/g, '&');
       const prefill = resolveRfqQueryPrefill(href.slice(href.indexOf('?'), href.indexOf('#')), lang);
       assert.equal(prefill?.serviceKey, expectedService);
-      assert.equal(prefill?.intent, 'quote');
+      assert.equal(prefill?.intent, expectedIntent);
     }
   }],
 
-  ['31. Register has 9 docs, 9 native closed <details>, 8 detailed previews, 1 summary-only', () => {
+  ['31. Register has 9 docs, 9 native closed <details>, 9 detailed previews, 0 summary-only', () => {
     for (const main of [viMain, enMain]) {
       assert.equal((main.match(/<li id="register-es-0[1-9]"/g) ?? []).length, 9);
       assert.equal((main.match(/<details class="hl-samples-reg-details">/g) ?? []).length, 9);
       assert.ok(!/<details class="hl-samples-reg-details"[^>]*\bopen\b/.test(main));
-      assert.equal((main.match(/<article class="hl-doc-frame"/g) ?? []).length, 8);
-      assert.equal((main.match(/class="hl-samples-reg-note"/g) ?? []).length, 1);
+      assert.equal((main.match(/<article class="hl-doc-frame"/g) ?? []).length, 9);
+      assert.equal((main.match(/class="hl-samples-reg-note"/g) ?? []).length, 0);
       assert.ok(main.includes('data-document-id="ES-08"'));
-      assert.ok(!main.includes('data-document-id="ES-09"'));
+      assert.ok(main.includes('data-document-id="ES-09"'));
     }
   }],
 

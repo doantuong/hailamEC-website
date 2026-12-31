@@ -310,9 +310,9 @@ const tests: Array<[string, () => void]> = [
     assert.ok(!forbidden.test(enMain));
   }],
 
-  ['31. Zero CSV/PDF/download controls present in Phase 12L.2B', () => {
-    assert.ok(!/download|export\s+csv|export\s+pdf/i.test(viMain));
-    assert.ok(!/download|export\s+csv|export\s+pdf/i.test(enMain));
+  ['31. No downloads outside the dedicated files section', () => {
+    assert.ok(!/download|export\s+csv|export\s+pdf/i.test(viMain.replace(/<section class="hl-es-files"[^>]*>[\s\S]*?<\/section>/, '')));
+    assert.ok(!/download|export\s+csv|export\s+pdf/i.test(enMain.replace(/<section class="hl-es-files"[^>]*>[\s\S]*?<\/section>/, '')));
   }],
 
   ['32. Intro and disclaimer appear exactly once inside each <main>', () => {

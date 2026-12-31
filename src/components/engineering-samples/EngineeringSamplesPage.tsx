@@ -133,6 +133,27 @@ export function EngineeringSamplesPage({
         instruments={INSTRUMENT_RECORDS}
       />
 
+      <section className="hl-es-files" aria-labelledby="sample-files-title">
+        <h2 id="sample-files-title">{lang === 'vi' ? 'Tải hồ sơ mẫu' : 'Download sample files'}</h2>
+        <p>{lang === 'vi'
+          ? 'HL-DEMO-WTP-001 · R01 · Dữ liệu minh họa, không dùng để thi công.'
+          : 'HL-DEMO-WTP-001 · R01 · Illustrative data, not for construction.'}</p>
+        <div>
+          {[
+            ['Portfolio', 'pdf', 'Tổng hợp 9 hồ sơ', 'Portfolio summary', 'PDF · 9'],
+            ['Review', 'pdf', 'Báo cáo rà soát', 'Review report', 'PDF · 2'],
+            ['Engineering', 'xlsx', 'Bảng dữ liệu kỹ thuật', 'Engineering workbook', 'XLSX · 9'],
+            ['CSV', 'zip', 'Dữ liệu CSV', 'CSV tables', 'ZIP · 9'],
+          ].map(([file, ext, vi, en, format]) => (
+            <a key={file} download href={`/engineering-samples/HaiLam-${file}-${lang.toUpperCase()}-R01.${ext}`}>
+              {lang === 'vi' ? vi : en}
+              <span>{format} {ext === 'pdf' ? (lang === 'vi' ? 'trang' : 'pages')
+                : ext === 'zip' ? (lang === 'vi' ? 'tệp' : 'files') : (lang === 'vi' ? 'bảng' : 'sheets')} ↓</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
       <SampleTraceability
         lang={lang}
         instrument={instrument}

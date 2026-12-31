@@ -359,21 +359,21 @@ const tests: Array<[string, () => void]> = [
     }
   }],
 
-  ['26. Total of 16 document RFQ links across ES-01..ES-08 in VI and EN resolve validly', () => {
+  ['26. Total of 18 document RFQ links across ES-01..ES-09 in VI and EN resolve validly', () => {
     let totalValid = 0;
     for (const [lang, main] of [['vi', viMain], ['en', enMain]] as const) {
-      for (const docId of ['ES-01', 'ES-02', 'ES-03', 'ES-04', 'ES-05', 'ES-06', 'ES-07', 'ES-08']) {
+      for (const docId of ['ES-01', 'ES-02', 'ES-03', 'ES-04', 'ES-05', 'ES-06', 'ES-07', 'ES-08', 'ES-09']) {
         const frame = extractFrame(main, docId);
         const m = frame.match(/href="([^"]+)" class="hl-doc-cta"/);
         assert.ok(m, `Missing CTA in ${lang} ${docId}`);
         const href = m[1].replace(/&amp;/g, '&');
         const prefill = resolveRfqQueryPrefill(href.slice(href.indexOf('?'), href.indexOf('#')), lang);
         assert.ok(prefill);
-        assert.equal(prefill.intent, 'quote');
+        assert.equal(prefill.intent, docId === 'ES-09' ? 'consultation' : 'quote');
         totalValid += 1;
       }
     }
-    assert.equal(totalValid, 16);
+    assert.equal(totalValid, 18);
   }],
 
   ['27. Register preserves exactly 9 total sample documents (ES-01..ES-09)', () => {
@@ -383,19 +383,19 @@ const tests: Array<[string, () => void]> = [
     }
   }],
 
-  ['28. Register renders exactly 8 detailed EngineeringDocumentFrame previews (ES-01..ES-08)', () => {
+  ['28. Register renders all 9 detailed EngineeringDocumentFrame previews (ES-01..ES-09)', () => {
     for (const main of [viMain, enMain]) {
-      assert.equal((main.match(/<article class="hl-doc-frame"/g) ?? []).length, 8);
-      for (const id of ['ES-01', 'ES-02', 'ES-03', 'ES-04', 'ES-05', 'ES-06', 'ES-07', 'ES-08']) {
+      assert.equal((main.match(/<article class="hl-doc-frame"/g) ?? []).length, 9);
+      for (const id of ['ES-01', 'ES-02', 'ES-03', 'ES-04', 'ES-05', 'ES-06', 'ES-07', 'ES-08', 'ES-09']) {
         assert.ok(main.includes(`data-document-id="${id}"`), `Missing preview ${id}`);
       }
     }
   }],
 
-  ['29. ES-09 remains summary-only (no EngineeringDocumentFrame)', () => {
+  ['29. ES-09 now renders detailed preview with zero summary-only entries', () => {
     for (const main of [viMain, enMain]) {
-      assert.ok(!main.includes('data-document-id="ES-09"'));
-      assert.equal((main.match(/class="hl-samples-reg-note"/g) ?? []).length, 1);
+      assert.ok(main.includes('data-document-id="ES-09"'));
+      assert.equal((main.match(/class="hl-samples-reg-note"/g) ?? []).length, 0);
     }
   }],
 

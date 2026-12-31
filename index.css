@@ -2480,6 +2480,170 @@ header.site-header img.site-logo {
   }
 }
 
+/* ===========================
+ * Phase 12L.5A — Homepage Static Engineering Samples Portfolio
+ * =========================== */
+.hl-hp-portfolio {
+  background-color: #F1F6F4;
+  border-top: 1px solid #DCE6E2;
+  border-bottom: 1px solid #DCE6E2;
+  padding: 56px 0;
+}
+
+.hl-hp-portfolio-inner {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.hl-hp-portfolio-head {
+  max-width: 720px;
+}
+
+.hl-hp-portfolio-rule {
+  display: block;
+  width: 44px;
+  height: 3px;
+  background-color: #2F7D62;
+  margin-bottom: 14px;
+}
+
+.hl-hp-portfolio-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #0F2420;
+}
+
+.hl-hp-portfolio-desc {
+  margin: 12px 0 0;
+  font-size: 0.96875rem;
+  line-height: 1.65;
+  color: #202B29;
+}
+
+.hl-hp-portfolio-grid {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 900px) {
+  .hl-hp-portfolio {
+    padding: 72px 0;
+  }
+
+  .hl-hp-portfolio-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+.hl-hp-portfolio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  background-color: #FFFFFF;
+  border: 1px solid #DCE6E2;
+  border-top: 3px solid #0F2420;
+  border-radius: 6px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.hl-hp-portfolio-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hl-hp-portfolio-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #2F7D62;
+  letter-spacing: 0.04em;
+}
+
+.hl-hp-portfolio-icon {
+  color: #0F2420;
+  flex-shrink: 0;
+}
+
+.hl-hp-portfolio-card-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #0F2420;
+}
+
+.hl-hp-portfolio-card-copy {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #3D4E4A;
+}
+
+.hl-hp-portfolio-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.hl-hp-portfolio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+}
+
+.hl-hp-portfolio-btn--primary {
+  background-color: #C81010;
+  color: #FFFFFF;
+}
+
+.hl-hp-portfolio-btn--primary:hover,
+.hl-hp-portfolio-btn--primary:focus-visible {
+  background-color: #A10D0D;
+}
+
+.hl-hp-portfolio-btn--secondary {
+  background-color: #FFFFFF;
+  color: #0F2420;
+  border-color: #0F2420;
+}
+
+.hl-hp-portfolio-btn--secondary:hover,
+.hl-hp-portfolio-btn--secondary:focus-visible {
+  background-color: #0F2420;
+  color: #FFFFFF;
+}
+
+.hl-hp-portfolio-note {
+  margin: 14px 0 0;
+  font-size: 0.8125rem;
+  color: #4A5D58;
+}
+
 /* =========================================
    PHASE 12J.2 — PREMIUM CORPORATE ABOUT SECTION
    Two Strategic Business Pillars (Scoped to #about.hl-about)

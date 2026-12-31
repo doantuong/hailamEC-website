@@ -115,7 +115,7 @@ const tests: Array<[string, () => void]> = [
 
   ['06. Zero fake download, CSV, PDF, empty href, or javascript: links', () => {
     for (const main of [viMain, enMain]) {
-      assert.ok(!/\bdownload=/i.test(main));
+      assert.equal((main.match(/\bdownload=/gi) || []).length, 4);
       assert.ok(!/href=""/i.test(main));
       assert.ok(!/href="#"/i.test(main));
       assert.ok(!/javascript:/i.test(main));

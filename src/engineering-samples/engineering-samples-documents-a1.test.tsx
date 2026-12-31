@@ -292,9 +292,9 @@ const tests: Array<[string, () => void]> = [
     }
   }],
 
-  ['20. Detailed EngineeringDocumentFrame preview count is exactly 8 (ES-01..ES-08)', () => {
+  ['20. Detailed EngineeringDocumentFrame preview count is exactly 9 (ES-01..ES-09)', () => {
     for (const main of [viMain, enMain]) {
-      assert.equal((main.match(/<article class="hl-doc-frame"/g) ?? []).length, 8);
+      assert.equal((main.match(/<article class="hl-doc-frame"/g) ?? []).length, 9);
     }
   }],
 
@@ -363,10 +363,10 @@ const tests: Array<[string, () => void]> = [
     assert.equal(countTags(viEs01, /<circle\b/g), countTags(enEs01, /<circle\b/g));
   }],
 
-  ['26. ES-09 remains unchanged summary-only register entry', () => {
+  ['26. ES-09 renders detailed preview with zero summary-only entries remaining', () => {
     for (const main of [viMain, enMain]) {
-      assert.ok(!main.includes('data-document-id="ES-09"'), 'Unexpected detail frame for ES-09');
-      assert.equal((main.match(/class="hl-samples-reg-note"/g) ?? []).length, 1);
+      assert.ok(main.includes('data-document-id="ES-09"'), 'Missing detail frame for ES-09');
+      assert.equal((main.match(/class="hl-samples-reg-note"/g) ?? []).length, 0);
     }
   }],
 

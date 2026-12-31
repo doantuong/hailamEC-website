@@ -167,9 +167,9 @@ const tests: Array<[string, () => void]> = [
     assert.ok(enMain.includes(SAMPLE_PROJECT.revision));
     assert.ok(enMain.includes(escapeText(SAMPLE_PROJECT.disclaimer.en)));
 
-    // Phase 12L.2B has no CSV/PDF export controls yet (SVG diagram added in 12L.2B)
-    assert.ok(!/download|export\s+csv|export\s+pdf/i.test(viMain));
-    assert.ok(!/download|export\s+csv|export\s+pdf/i.test(enMain));
+    // Downloads belong only in the sample files section.
+    assert.ok(!/download|export\s+csv|export\s+pdf/i.test(viMain.replace(/<section class="hl-es-files"[^>]*>[\s\S]*?<\/section>/, '')));
+    assert.ok(!/download|export\s+csv|export\s+pdf/i.test(enMain.replace(/<section class="hl-es-files"[^>]*>[\s\S]*?<\/section>/, '')));
   }],
 
   ['06. public/sitemap.xml excludes engineering-samples URLs in Phase 12L.2A', () => {

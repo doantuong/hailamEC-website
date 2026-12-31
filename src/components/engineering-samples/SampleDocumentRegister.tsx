@@ -8,6 +8,8 @@ import {
   IO_SIGNAL_RECORDS,
   JUNCTION_BOX_RECORDS,
   LOOP_REFERENCES,
+  RECONCILED_FINDINGS_R01,
+  RECONCILED_SAMPLE_R01,
   SAMPLE_PROJECT,
 } from '../../engineering-samples';
 import type {
@@ -26,6 +28,7 @@ import type {
 } from '../../engineering-samples/types';
 import { SampleCableSchedule } from './SampleCableSchedule';
 import { SampleDiscrepancyRegister } from './SampleDiscrepancyRegister';
+import { SampleEngineeringReviewReport } from './SampleEngineeringReviewReport';
 import { SampleInstrumentDatasheet } from './SampleInstrumentDatasheet';
 import { SampleInstrumentIndex } from './SampleInstrumentIndex';
 import { SampleInstrumentLoopDiagram } from './SampleInstrumentLoopDiagram';
@@ -46,6 +49,8 @@ export interface SampleDocumentRegisterProps {
   readonly junctionBoxRecords?: readonly JunctionBoxRecord[];
   readonly asReceivedDataset?: EngineeringSampleDataset;
   readonly asReceivedFindings?: readonly ReviewFinding[];
+  readonly reconciledDataset?: EngineeringSampleDataset;
+  readonly reconciledFindings?: readonly ReviewFinding[];
 }
 
 const SERVICE_LABELS: Readonly<Record<string, Readonly<Record<SampleLanguage, string>>>> = {
@@ -216,6 +221,8 @@ export function SampleDocumentRegister({
   junctionBoxRecords = JUNCTION_BOX_RECORDS,
   asReceivedDataset = AS_RECEIVED_SAMPLE,
   asReceivedFindings = AS_RECEIVED_FINDINGS,
+  reconciledDataset = RECONCILED_SAMPLE_R01,
+  reconciledFindings = RECONCILED_FINDINGS_R01,
 }: SampleDocumentRegisterProps): React.ReactElement {
   const copy = REGISTER_COPY[lang];
   const docById = new Map(documents.map((d) => [d.id, d]));
@@ -261,7 +268,8 @@ export function SampleDocumentRegister({
                 doc.id === 'ES-05' ||
                 doc.id === 'ES-06' ||
                 doc.id === 'ES-07' ||
-                doc.id === 'ES-08';
+                doc.id === 'ES-08' ||
+                doc.id === 'ES-09';
 
               return (
                 <li key={doc.id} id={itemId} className="hl-samples-reg-item">
@@ -479,6 +487,19 @@ export function SampleDocumentRegister({
                           allDocuments={documents}
                           dataset={asReceivedDataset}
                           findings={asReceivedFindings}
+                        />
+                      )}
+
+                      {doc.id === 'ES-09' && (
+                        <SampleEngineeringReviewReport
+                          lang={lang}
+                          document={doc}
+                          project={project}
+                          allDocuments={documents}
+                          asReceivedDataset={asReceivedDataset}
+                          asReceivedFindings={asReceivedFindings}
+                          reconciledDataset={reconciledDataset}
+                          reconciledFindings={reconciledFindings}
                         />
                       )}
 

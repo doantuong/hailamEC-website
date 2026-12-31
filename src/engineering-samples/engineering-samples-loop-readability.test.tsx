@@ -250,19 +250,19 @@ const tests: Array<[string, () => void]> = [
     }
   }],
 
-  ['19. Eight detailed previews preserved and dataset counts unchanged', () => {
+  ['19. Nine detailed previews preserved and dataset counts unchanged', () => {
     for (const main of [viMain, enMain]) {
-      assert.equal((main.match(/<article class="hl-doc-frame"/g) ?? []).length, 8);
+      assert.equal((main.match(/<article class="hl-doc-frame"/g) ?? []).length, 9);
     }
     assert.equal(CABLE_RECORDS.length, 5);
     assert.equal(JUNCTION_BOX_RECORDS.length, 6);
   }],
 
-  ['20. Only ES-09 remains summary-only register entry', () => {
+  ['20. ES-09 detailed preview included with zero summary-only entries remaining', () => {
     for (const main of [viMain, enMain]) {
       assert.ok(main.includes('data-document-id="ES-08"'));
-      assert.ok(!main.includes('data-document-id="ES-09"'));
-      assert.equal((main.match(/class="hl-samples-reg-note"/g) ?? []).length, 1);
+      assert.ok(main.includes('data-document-id="ES-09"'));
+      assert.equal((main.match(/class="hl-samples-reg-note"/g) ?? []).length, 0);
     }
   }],
 ];

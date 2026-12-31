@@ -140,7 +140,7 @@ const DISCREPANCY_COPY: Readonly<
     },
     dr002Example: {
       heading: 'Minh họa ảnh hưởng quy đổi tuyến tính (4–20 mA)',
-      note: 'Số liệu dưới đây thể hiện chênh lệch giá trị quy đổi giữa hai cấu hình dải đo minh họa, không phải sai số của thiết bị đo.',
+      note: 'Số liệu trên thể hiện chênh lệch giá trị quy đổi giữa hai cấu hình dải đo minh họa. Đây không phải sai số của thiết bị đo.',
       inputLabel: 'Tín hiệu đầu vào',
       valueALabel: 'Giá trị quy đổi A (ES-04)',
       valueBLabel: 'Giá trị quy đổi B (ES-03)',
@@ -196,7 +196,7 @@ const DISCREPANCY_COPY: Readonly<
     },
     dr002Example: {
       heading: 'Linear Scaling Conversion Summary (4–20 mA)',
-      note: 'Values below represent the converted engineering difference between two illustrative scaling configurations, not an instrument accuracy error.',
+      note: 'The values above illustrate the difference between two scaling configurations. They do not represent instrument accuracy error.',
       inputLabel: 'Input signal',
       valueALabel: 'Engineering value A (ES-04)',
       valueBLabel: 'Engineering value B (ES-03)',

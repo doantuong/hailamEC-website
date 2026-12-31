@@ -459,14 +459,13 @@ const tests: Array<[string, () => void]> = [
     }
   }],
 
-  ['30. Detailed preview count is exactly 8 (ES-01..ES-08) and only ES-09 remains summary-only', () => {
+  ['30. Detailed preview count is exactly 9 (ES-01..ES-09) with zero summary-only entries', () => {
     for (const main of [viMain, enMain]) {
-      assert.equal((main.match(/<article class="hl-doc-frame"/g) ?? []).length, 8);
-      for (const id of ['ES-01', 'ES-02', 'ES-03', 'ES-04', 'ES-05', 'ES-06', 'ES-07', 'ES-08']) {
+      assert.equal((main.match(/<article class="hl-doc-frame"/g) ?? []).length, 9);
+      for (const id of ['ES-01', 'ES-02', 'ES-03', 'ES-04', 'ES-05', 'ES-06', 'ES-07', 'ES-08', 'ES-09']) {
         assert.ok(main.includes(`data-document-id="${id}"`));
       }
-      assert.ok(!main.includes('data-document-id="ES-09"'));
-      assert.equal((main.match(/class="hl-samples-reg-note"/g) ?? []).length, 1);
+      assert.equal((main.match(/class="hl-samples-reg-note"/g) ?? []).length, 0);
     }
   }],
 
