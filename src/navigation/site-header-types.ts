@@ -19,7 +19,8 @@ export type SiteHeaderPageKind =
   | 'tools-hub'
   | 'calculator'
   | 'project-hub'
-  | 'project-detail';
+  | 'project-detail'
+  | 'engineering-samples';
 
 export type SiteHeaderActiveNav =
   | 'about'

@@ -119,6 +119,21 @@ function discoverServiceInputs(): Record<string, string> {
   return inputs;
 }
 
+const GENERATED_ENGINEERING_SAMPLES_MARKER = '<!-- hailam-generated:engineering-samples -->';
+
+function discoverEngineeringSampleInputs(): Record<string, string> {
+  const inputs: Record<string, string> = {};
+  for (const lang of ['vi', 'en'] as const) {
+    const htmlPath = path.resolve(__dirname, lang, 'engineering-samples', 'index.html');
+    if (!fs.existsSync(htmlPath)) continue;
+    const html = fs.readFileSync(htmlPath, 'utf-8');
+    if (html.includes(GENERATED_ENGINEERING_SAMPLES_MARKER)) {
+      inputs[`${lang}EngineeringSamples`] = htmlPath;
+    }
+  }
+  return inputs;
+}
+
 function getAllowedHosts(env: Record<string, string>): string[] | undefined {
     const hosts = new Set<string>();
     const appUrl = env.APP_URL || process.env.APP_URL;
@@ -202,6 +217,7 @@ export default defineConfig(({ mode }) => {
             ...discoverServiceInputs(),
             ...discoverKnowledgeDetailInputs(),
             ...discoverProjectInputs(),
+            ...discoverEngineeringSampleInputs(),
           }
         }
       }

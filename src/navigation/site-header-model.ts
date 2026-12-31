@@ -134,6 +134,7 @@ export function resolveSiteHeaderActiveNav(pageKind: SiteHeaderPageKind): SiteHe
     case 'project-detail':
       return 'projects';
     case 'home':
+    case 'engineering-samples':
     default:
       return null;
   }

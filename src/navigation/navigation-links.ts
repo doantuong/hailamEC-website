@@ -40,6 +40,14 @@ export const NAVIGATION_SHARED_PUBLIC_ANCHORS: ReadonlySet<string> = new Set<str
   'contact',
 ]);
 
+export const NAVIGATION_ENGINEERING_SAMPLES_ANCHORS: ReadonlySet<string> = new Set<string>([
+  'sample-overview',
+  'sample-documents',
+  'sample-traceability',
+  'sample-review',
+  'sample-enquiry',
+]);
+
 export const NAVIGATION_ALLOWED_SERVICE_SLUGS: ReadonlySet<string> = new Set<string>(
   NAVIGATION_SERVICE_SLUGS
 );
@@ -129,13 +137,16 @@ export function isInternalSafeHref(href: string): boolean {
   return href.startsWith('/') && !href.startsWith('//');
 }
 
-export function normalizeSafeAnchor(rawHash?: string | null): string {
+export function normalizeSafeAnchor(
+  rawHash?: string | null,
+  allowedAnchors: ReadonlySet<string> = NAVIGATION_SHARED_PUBLIC_ANCHORS
+): string {
   if (!rawHash || rawHash === '#') return '';
+  if (CONTROL_CHAR_PATTERN.test(rawHash)) return '';
   const cleaned = rawHash.trim();
-  if (CONTROL_CHAR_PATTERN.test(cleaned)) return '';
   const id = cleaned.startsWith('#') ? cleaned.slice(1) : cleaned;
   if (!id || id.includes('#')) return '';
-  return NAVIGATION_SHARED_PUBLIC_ANCHORS.has(id) ? `#${id}` : '';
+  return allowedAnchors.has(id) ? `#${id}` : '';
 }
 
 export function normalizeSafeAlternateHref(
@@ -497,6 +508,15 @@ export function resolveLanguageSwitchHref(input: LanguageSwitchInput): string {
       return `${baseUrl}${targetLang}/projects/`;
     }
     return `${baseUrl}${targetLang}/projects/${safeHash}`;
+  }
+
+  // 8b. Engineering Samples routes (/(vi|en)/engineering-samples/)
+  if (/^\/(?:vi|en)\/engineering-samples\/?(?:index\.html)?$/.test(relPath)) {
+    const sampleHash = normalizeSafeAnchor(
+      input.hash,
+      NAVIGATION_ENGINEERING_SAMPLES_ANCHORS
+    );
+    return `${baseUrl}${targetLang}/engineering-samples/${sampleHash}`;
   }
 
   // 9. Safe fallback for any unrecognized path
